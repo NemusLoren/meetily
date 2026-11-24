@@ -11,6 +11,7 @@ import { PreferenceSettings } from '@/components/PreferenceSettings';
 import { SummaryModelSettings } from '@/components/SummaryModelSettings';
 import { BetaSettings } from '@/components/BetaSettings';
 import { BackupSettings } from '@/components/BackupSettings';
+import { ClinicalApproachSettings } from '@/components/ClinicalApproachSettings';
 import { useConfig } from '@/contexts/ConfigContext';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
@@ -31,6 +32,18 @@ export default function SettingsPage() {
 
   // Animation state for tabs
   const [activeTab, setActiveTab] = useState('general');
+  // il promemoria del backup apre direttamente la scheda giusta
+  useEffect(() => {
+    try {
+      const wanted = sessionStorage.getItem('settingsTab');
+      if (wanted) {
+        sessionStorage.removeItem('settingsTab');
+        setActiveTab(wanted);
+      }
+    } catch {
+      // resta la scheda predefinita
+    }
+  }, []);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [underlineStyle, setUnderlineStyle] = useState({ left: 0, width: 0 });
 
@@ -113,6 +126,7 @@ export default function SettingsPage() {
             </TabsList>
 
             <TabsContent value="general">
+              <ClinicalApproachSettings />
               <PreferenceSettings />
             </TabsContent>
             <TabsContent value="recording">

@@ -364,6 +364,15 @@ async fn run_import<R: Runtime>(
 
     info!("Copied audio to: {}", dest_path.display());
 
+    // la copia nella cartella della seduta viene cifrata subito (la decodifica la legge tramite secure_file)
+    if crate::secure_file::encryption_active() {
+        let enc_path = dest_path.clone();
+        tokio::task::spawn_blocking(move || crate::secure_file::encrypt_file_in_place(&enc_path))
+            .await
+            .map_err(|e| anyhow!("Encrypt task join error: {}", e))?
+            .map_err(|e| anyhow!("Failed to protect audio file: {}", e))?;
+    }
+
     // Check for cancellation
     if IMPORT_CANCELLED.load(Ordering::SeqCst) {
         // Cleanup: remove the meeting folder
@@ -886,7 +895,6 @@ fn write_import_metadata(
     source: &str,
 ) -> Result<()> {
     let metadata_path = folder.join("metadata.json");
-    let temp_path = folder.join(".metadata.json.tmp");
     let now = chrono::Utc::now().to_rfc3339();
 
     let json = serde_json::json!({
@@ -903,8 +911,7 @@ fn write_import_metadata(
     });
 
     let json_string = serde_json::to_string_pretty(&json)?;
-    std::fs::write(&temp_path, &json_string)?;
-    std::fs::rename(&temp_path, &metadata_path)?;
+    crate::secure_file::write_atomic(&metadata_path, json_string.as_bytes())?;
 
     info!("Wrote metadata.json to {}", metadata_path.display());
     Ok(())

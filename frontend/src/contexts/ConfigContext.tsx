@@ -90,6 +90,10 @@ interface ConfigContextType {
 const ConfigContext = createContext<ConfigContextType | undefined>(undefined);
 
 
+/** Lingua di trascrizione predefinita: italiano. Si può cambiare e la scelta resta. */
+const DEFAULT_TRANSCRIPTION_LANGUAGE = 'it';
+const LANGUAGE_STORAGE_KEY = 'transcriptionLanguage';
+
 export function ConfigProvider({ children }: { children: ReactNode }) {
   // Model configuration state
   const [modelConfig, setModelConfig] = useState<ModelConfig>({
@@ -121,10 +125,11 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
   // Language preference state
   const [selectedLanguage, setSelectedLanguage] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('primaryLanguage');
-      return saved || 'auto';
+      // chiave nuova: la vecchia scelta ("auto", che era solo il predefinito) non vale più
+      const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      return saved || DEFAULT_TRANSCRIPTION_LANGUAGE;
     }
-    return 'auto';
+    return DEFAULT_TRANSCRIPTION_LANGUAGE;
   });
 
   // UI preferences state
@@ -140,9 +145,10 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
   const [isAutoSummary, setisAutoSummary] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('isAutoSummary');
-      return saved !== null ? saved === 'true' : false
+      // acceso per impostazione predefinita
+      return saved !== null ? saved === 'true' : true;
     }
-    return false;
+    return true;
   });
 
   // Beta features state (localStorage)
@@ -166,7 +172,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
         setModels(modelList);
         setError('');
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load Ollama models');
+        setError(err instanceof Error ? err.message : t("Failed to load Ollama models"));
         console.error('Error loading models:', err);
       }
     };
@@ -381,7 +387,7 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
   const handleSetSelectedLanguage = useCallback((lang: string) => {
     setSelectedLanguage(lang);
     if (typeof window !== 'undefined') {
-      localStorage.setItem('primaryLanguage', lang);
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
     }
     // Sync with Rust in-memory state for live recording
     invoke('set_language_preference', { language: lang }).catch(err =>

@@ -339,7 +339,7 @@ export function useRecordingStop(
           toast.success(t("Recording saved successfully!"), {
             description: t("{v1} transcript segments saved.", { v1: freshTranscripts.length }),
             action: {
-              label: 'View Meeting',
+              label: t("View Meeting"),
               onClick: () => {
                 router.push(`/meeting-details?id=${meetingId}`);
                 Analytics.trackButtonClick('view_meeting_from_toast', 'recording_complete');
@@ -360,9 +360,9 @@ export function useRecordingStop(
 
         } catch (saveError) {
           console.error('Failed to save meeting to database:', saveError);
-          setStatus(RecordingStatus.ERROR, saveError instanceof Error ? saveError.message : 'Unknown error');
+          setStatus(RecordingStatus.ERROR, saveError instanceof Error ? saveError.message : t("Unknown error"));
           toast.error(t("Failed to save meeting"), {
-            description: saveError instanceof Error ? saveError.message : 'Unknown error'
+            description: saveError instanceof Error ? saveError.message : t("Unknown error")
           });
           throw saveError;
         }
@@ -376,7 +376,7 @@ export function useRecordingStop(
       setIsRecordingDisabled(false);
     } catch (error) {
       console.error('Error in handleRecordingStop:', error);
-      setStatus(RecordingStatus.ERROR, error instanceof Error ? error.message : 'Unknown error');
+      setStatus(RecordingStatus.ERROR, error instanceof Error ? error.message : t("Unknown error"));
       // isRecording already set to false at function start
       setIsRecordingDisabled(false);
     } finally {

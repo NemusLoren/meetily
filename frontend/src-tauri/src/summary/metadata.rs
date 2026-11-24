@@ -42,8 +42,7 @@ fn read_language_field_from_metadata(folder: &Path, field: &str) -> Result<Optio
         return Ok(None);
     }
 
-    let raw = std::fs::read_to_string(&metadata_path)
-        .with_context(|| format!("Failed to read {}", metadata_path.display()))?;
+    let raw = read_metadata_text(&metadata_path)?;
     let value = parse_metadata_json(&raw)?;
 
     let Some(language) = value.get(field) else {
@@ -63,11 +62,8 @@ fn write_language_field_to_metadata(
 ) -> Result<()> {
     let _guard = METADATA_WRITE_LOCK.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
     let metadata_path = metadata_path(folder);
-    let temp_path = metadata_temp_path(folder);
-
     let mut value = if metadata_path.exists() {
-        let raw = std::fs::read_to_string(&metadata_path)
-            .with_context(|| format!("Failed to read {}", metadata_path.display()))?;
+        let raw = read_metadata_text(&metadata_path)?;
         parse_metadata_json(&raw)?
     } else {
         Value::Object(serde_json::Map::new())
@@ -90,17 +86,18 @@ fn write_language_field_to_metadata(
 
     let json_string = serde_json::to_string_pretty(&value)
         .context("Failed to serialize metadata.json")?;
-    std::fs::write(&temp_path, json_string)
-        .with_context(|| format!("Failed to write {}", temp_path.display()))?;
-    std::fs::rename(&temp_path, &metadata_path).with_context(|| {
-        format!(
-            "Failed to replace {} with {}",
-            metadata_path.display(),
-            temp_path.display()
-        )
-    })?;
+    // scrittura atomica; cifrata se la protezione dei dati è attiva
+    crate::secure_file::write_atomic(&metadata_path, json_string.as_bytes())
+        .with_context(|| format!("Failed to write {}", metadata_path.display()))?;
 
     Ok(())
+}
+
+/// Legge metadata.json (cifrato o in chiaro) come testo.
+fn read_metadata_text(path: &Path) -> Result<String> {
+    let bytes = crate::secure_file::read_all(path)
+        .with_context(|| format!("Failed to read {}", path.display()))?;
+    String::from_utf8(bytes).with_context(|| format!("{} is not valid UTF-8", path.display()))
 }
 
 fn metadata_path(folder: &Path) -> PathBuf {

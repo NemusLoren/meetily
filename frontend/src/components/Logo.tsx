@@ -1,55 +1,28 @@
 import React from "react";
 import Image from "next/image";
-import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
-import { VisuallyHidden } from "./ui/visually-hidden";
-import { About } from "./About";
+import { useRouter } from "next/navigation";
 
 import { t } from '@/i18n';
 interface LogoProps {
   isCollapsed: boolean;
 }
 
+/** Il logo riporta alla home (elenco dei pazienti). */
 const Logo = React.forwardRef<HTMLButtonElement, LogoProps>(
   ({ isCollapsed }, ref) => {
+    const router = useRouter();
+    const size = isCollapsed ? 40 : 64;
     return (
-      <Dialog aria-describedby={undefined}>
-        {isCollapsed ? (
-          <DialogTrigger asChild>
-            <button
-              ref={ref}
-              type="button"
-              className="flex items-center justify-center mb-2 cursor-pointer bg-transparent border-none p-0 hover:opacity-80 transition-opacity"
-              aria-label={t("About Trascrivi Seduta")}
-            >
-                <Image
-                  src="/logo-collapsed.png"
-                  alt={t("Trascrivi Seduta")}
-                  width={40}
-                  height={40}
-                  className="object-contain"
-                  priority
-                />
-            </button>
-          </DialogTrigger>
-        ) : (
-          <DialogTrigger asChild>
-            <button
-              ref={ref}
-              type="button"
-              className="w-full text-lg text-center border rounded-full bg-blue-50 border-white font-semibold text-gray-700 mb-2 block items-center cursor-pointer hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              aria-label={t("About Trascrivi Seduta")}
-            >
-              <span>{t("Trascrivi Seduta")}</span>
-            </button>
-          </DialogTrigger>
-        )}
-        <DialogContent>
-          <VisuallyHidden>
-            <DialogTitle>{t("About Trascrivi Seduta")}</DialogTitle>
-          </VisuallyHidden>
-          <About />
-        </DialogContent>
-      </Dialog>
+      <button
+        ref={ref}
+        type="button"
+        onClick={() => router.push('/')}
+        className={`${isCollapsed ? '' : 'mx-auto '}mb-2 flex cursor-pointer items-center justify-center border-none bg-transparent p-0 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring`}
+        aria-label={t("Home")}
+        title={t("Home")}
+      >
+        <Image src="/logo-collapsed.png" alt={t("Trascrivi Seduta")} width={size} height={size} className="object-contain" priority />
+      </button>
     );
   },
 );

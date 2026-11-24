@@ -3,7 +3,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: \n"
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:223
+#: src/components/MeetingDetails/SummaryPanel.tsx:225
 msgid " (saved on this device)"
 msgstr ""
 
@@ -28,15 +28,21 @@ msgstr ""
 msgid "\". Try a different search term."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:530
+#: src/components/BackupSettings.tsx:532
 msgid "{count} patient folders restored."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:214
+#: src/app/patient/page.tsx:253
+#: src/components/BackupSettings.tsx:215
+#: src/components/Patients/PatientFolderCard.tsx:65
 msgid "{count} sessions"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:359
+#: src/components/Patients/HighlightsCard.tsx:67
+msgid "{count} sessions could not be analysed: the model did not answer in the expected way. Try again or choose another model."
+msgstr ""
+
+#: src/components/BackupSettings.tsx:361
 msgid "{count} sessions, {audio} audio files, {size}"
 msgstr ""
 
@@ -45,15 +51,40 @@ msgstr ""
 msgid "{displayName} deleted"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:227
+#: src/hooks/meeting-details/useSummaryGeneration.ts:254
 msgid "{errorMessage}. Your previous summary has been restored."
+msgstr ""
+
+#: src/services/patientService.ts:341
+msgid "{h} h {m}"
+msgstr ""
+
+#: src/services/patientService.ts:340
+msgid "{n} min"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:169
+msgid "{n} sessions are dated in the future and are not in the total to date."
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:77
+msgid "{n} sessions without length"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:83
+msgid "{n} sessions without price"
+msgstr ""
+
+#: src/components/Patients/PatientFolderCard.tsx:50
+#: src/components/Patients/PatientFolderCard.tsx:91
+msgid "{name}, locked folder"
 msgstr ""
 
 #: src/components/ModelSettingsModal.tsx:371
 msgid "{recommendedModel} is already downloading"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:524
+#: src/components/BackupSettings.tsx:526
 msgid "{restored} sessions restored, {audio} audio files, {skipped} already present and left untouched."
 msgstr ""
 
@@ -66,7 +97,7 @@ msgstr ""
 msgid "{v1} download cancelled"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:352
+#: src/hooks/meeting-details/useSummaryGeneration.ts:379
 msgid "{v1} summary..."
 msgstr ""
 
@@ -96,7 +127,7 @@ msgstr ""
 
 #: src/components/Sidebar/SidebarProvider.tsx:85
 #: src/components/Sidebar/SidebarProvider.tsx:167
-#: src/components/Sidebar/index.tsx:355
+#: src/components/Sidebar/index.tsx:363
 msgid "+ New Call"
 msgstr ""
 
@@ -124,7 +155,29 @@ msgstr ""
 msgid "🏠 Local Whisper (High Accuracy)"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:384
+#: src/app/patient/page.tsx:253
+#: src/components/Patients/PatientFolderCard.tsx:64
+#: src/components/Patients/PatientFolderCard.tsx:96
+msgid "1 session"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:57
+msgid "30–44 min"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:58
+msgid "45–59 min"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:59
+msgid "60–89 min"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:60
+msgid "90 min or more"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:386
 msgid "A backup is always encrypted with your master password. Create one now to continue."
 msgstr ""
 
@@ -132,8 +185,20 @@ msgstr ""
 msgid "A library of on-device AI agents-automating follow-ups, action tracking, and more."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:76
+#: src/components/BackupSettings.tsx:77
 msgid "A master password is required to create backups."
+msgstr ""
+
+#: src/app/page.tsx:116
+msgid "A recording is in progress. Click to go back to it."
+msgstr ""
+
+#: src/services/updateService.ts:33
+msgid "A recording is in progress. Stop it before updating."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:595
+msgid "A Word document with the sessions of this period, amounts and what is paid"
 msgstr ""
 
 #: src/components/SettingTabs.tsx:40
@@ -148,9 +213,9 @@ msgstr ""
 msgid "About system audio selection"
 msgstr ""
 
-#: src/components/Logo.tsx:22
-#: src/components/Logo.tsx:40
-#: src/components/Logo.tsx:48
+#: src/components/Sidebar/index.tsx:815
+#: src/components/Sidebar/index.tsx:816
+#: src/components/Sidebar/index.tsx:818
 msgid "About Trascrivi Seduta"
 msgstr ""
 
@@ -162,7 +227,11 @@ msgstr ""
 msgid "Access Granted"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:59
+#: src/lib/clinicalApproaches.ts:56
+msgid "ACT (Acceptance and Commitment)"
+msgstr ""
+
+#: src/components/AISummary/index.tsx:60
 msgid "Action Items"
 msgstr ""
 
@@ -171,11 +240,11 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/components/MeetingDetails/TranscriptPanel.tsx:105
+#: src/components/MeetingDetails/TranscriptPanel.tsx:108
 msgid "Add context for AI summary. For example people involved, meeting overview, objective etc..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:93
+#: src/components/BackupSettings.tsx:94
 msgid "Adding audio {done} of {total}..."
 msgstr ""
 
@@ -183,7 +252,7 @@ msgstr ""
 msgid "Advanced Models"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:329
+#: src/components/ImportAudio/ImportAudioDialog.tsx:334
 msgid "Advanced Options"
 msgstr ""
 
@@ -195,7 +264,7 @@ msgstr ""
 msgid "After installing Ollama, restart this application and click \"Fetch Models\" to continue."
 msgstr ""
 
-#: src/components/AISummary/index.tsx:57
+#: src/components/AISummary/index.tsx:58
 msgid "Agenda"
 msgstr ""
 
@@ -207,6 +276,19 @@ msgstr ""
 msgid "AI Model Configuration"
 msgstr ""
 
+#: src/components/Patients/ExportWordDialog.tsx:18
+msgid "AI recap"
+msgstr ""
+
+#: src/app/patient/page.tsx:350
+#: src/components/Patients/PatientTabs.tsx:442
+msgid "AI settings"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:425
+msgid "AI settings saved"
+msgstr ""
+
 #: src/components/SettingTabs.tsx:38
 msgid "Ai Summary"
 msgstr ""
@@ -215,7 +297,11 @@ msgstr ""
 msgid "Albanian"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:350
+#: src/components/Patients/PatientTabs.tsx:288
+msgid "All ({count})"
+msgstr ""
+
+#: src/components/Sidebar/index.tsx:358
 msgid "All associated data has been removed"
 msgstr ""
 
@@ -227,32 +313,73 @@ msgstr ""
 msgid "All Languages"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:254
+#: src/app/stats/page.tsx:61
+#: src/app/stats/page.tsx:102
+msgid "All patients"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:255
 msgid "All patients and sessions ({count} sessions)"
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:66
+msgid "All sessions have already been analysed."
+msgstr ""
+
+#: src/lib/dateRange.ts:51
+msgid "All time"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:92
 msgid "Amharic"
 msgstr ""
 
+#: src/components/Patients/PatientStatsView.tsx:142
+msgid "Amount"
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:71
+msgid "An analysis is already running."
+msgstr ""
+
 #: src/components/BuiltInModelManager.tsx:436
 msgid "An error occurred"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:259
+#: src/components/ImportAudio/ImportAudioDialog.tsx:264
 msgid "An error occurred during import"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:295
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:300
 msgid "An error occurred during retranscription"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:630
+#: src/components/Patients/HighlightsCard.tsx:100
+msgid "Analyse all again"
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:96
+msgid "Analyse new sessions"
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:96
+msgid "Analysing..."
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:68
+msgid "Analysis complete"
+msgstr ""
+
+#: src/components/AISummary/index.tsx:637
 msgid "Analyzing your transcript..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:390
-#: src/components/LockScreen.tsx:139
+#: src/services/patientService.ts:168
+msgid "Another recap is already being generated. Wait for it to finish."
+msgstr ""
+
+#: src/components/BackupSettings.tsx:392
+#: src/components/LockScreen.tsx:144
 #: src/components/onboarding/steps/SecurityStep.tsx:127
 msgid "Answer"
 msgstr ""
@@ -261,9 +388,9 @@ msgstr ""
 msgid "Answer the secret question and choose a new password. Your data is not touched."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:390
-#: src/components/LockScreen.tsx:142
-#: src/components/onboarding/steps/SecurityStep.tsx:131
+#: src/components/BackupSettings.tsx:392
+#: src/components/DataProtectionNotice.tsx:133
+#: src/components/DataProtectionNotice.tsx:189
 msgid "Answer to the secret question"
 msgstr ""
 
@@ -275,29 +402,67 @@ msgstr ""
 msgid "Arabic"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:213
+#: src/app/patient/page.tsx:329
+msgid "Archive"
+msgstr ""
+
 #: src/components/Patients/PatientTree.tsx:214
+#: src/components/Patients/PatientTree.tsx:215
 msgid "Archive patient"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:190
+#: src/components/Patients/PatientTree.tsx:191
 msgid "archived"
+msgstr ""
+
+#: src/app/stats/page.tsx:118
+#: src/components/Patients/PatientFolderCard.tsx:70
+#: src/components/Patients/PatientFolderCard.tsx:94
+msgid "Archived"
 msgstr ""
 
 #: src/components/onboarding/steps/SecurityStep.tsx:75
 msgid "are not encrypted yet"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:858
+#: src/components/Sidebar/index.tsx:835
 msgid "Are you sure you want to delete this meeting? This action cannot be undone."
+msgstr ""
+
+#: src/components/TranscriptRecovery/TranscriptRecovery.tsx:99
+msgid "Are you sure you want to delete this meeting? This cannot be undone."
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:70
 msgid "Armenian"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:549
+msgid "As in the general Settings"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:108
 msgid "Assamese"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:86
+msgid "Assessment / first interview"
+msgstr ""
+
+#: src/services/patientService.ts:254
+msgid "at {time}"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:71
+msgid "Attachment and mentalization"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:72
+msgid "Attachment patterns, mental states of self and others, reflective capacity."
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:77
+msgid "Attempted solutions, exceptions, concrete goal, prescriptions."
 msgstr ""
 
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:157
@@ -321,7 +486,7 @@ msgstr ""
 msgid "Audio recording is disabled. Enable \"Save Audio Recordings\" to automatically save your meeting audio."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:405
+#: src/components/BackupSettings.tsx:407
 msgid "Audio recordings"
 msgstr ""
 
@@ -354,6 +519,10 @@ msgstr ""
 msgid "Available Ollama Models"
 msgstr ""
 
+#: src/components/Patients/PatientStatsView.tsx:78
+msgid "Average length"
+msgstr ""
+
 #: src/components/About.tsx:48
 msgid "Avoid pay-per-minute bills by running models locally (or pay only for the calls you choose)."
 msgstr ""
@@ -363,35 +532,77 @@ msgid "Azerbaijani"
 msgstr ""
 
 #: src/app/feedback/page.tsx:31
-#: src/app/patients/page.tsx:37
-#: src/app/settings/page.tsx:79
+#: src/app/settings/page.tsx:92
+#: src/components/BackupSettings.tsx:379
 msgid "Back"
 msgstr ""
 
-#: src/app/settings/page.tsx:24
+#: src/app/meeting-details/page-content.tsx:227
+msgid "Back to \"No patient\""
+msgstr ""
+
+#: src/app/meeting-details/page-content.tsx:227
+msgid "Back to {name}"
+msgstr ""
+
+#: src/app/meeting-details/page-content.tsx:227
+#: src/app/patient/page.tsx:100
+#: src/app/patient/page.tsx:236
+msgid "Back to patients"
+msgstr ""
+
+#: src/components/BackupReminder.tsx:56
+msgid "Back up now"
+msgstr ""
+
+#: src/app/settings/page.tsx:25
 msgid "Backup"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:342
-#: src/components/BackupSettings.tsx:356
+#: src/components/BackupSettings.tsx:344
+#: src/components/BackupSettings.tsx:358
 msgid "Backup created"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:567
+#: src/components/BackupSettings.tsx:569
 msgid "Backup created on {date}, with {count} sessions."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:510
-#: src/components/BackupSettings.tsx:522
+#: src/components/BackupSettings.tsx:512
+#: src/components/BackupSettings.tsx:524
 msgid "Backup restored"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:616
+#: src/components/BackupSettings.tsx:618
 msgid "Backups are encrypted with your master password. Save them where you like: only someone who knows the password can open them."
+msgstr ""
+
+#: src/lib/whisper.ts:186
+msgid "Balanced"
+msgstr ""
+
+#: src/lib/whisper.ts:69
+msgid "Balanced accuracy and speed. Good for most use cases."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:358
+msgid "balanced, very good"
+msgstr ""
+
+#: src/lib/whisper.ts:184
+msgid "Balanced+"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:40
+msgid "Bar chart of sessions"
 msgstr ""
 
 #: src/components/About.tsx:66
 msgid "Based on Meetily (Zackriya Solutions), MIT license"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:311
+msgid "Based on the last {count} sessions, generated on {date}"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:113
@@ -410,7 +621,13 @@ msgstr ""
 msgid "Bengali"
 msgstr ""
 
-#: src/app/settings/page.tsx:25
+#: src/lib/whisper.ts:63
+msgid "Best accuracy with improved speed."
+msgstr ""
+
+#: src/app/settings/page.tsx:26
+#: src/components/ImportAudio/ImportAudioDialog.tsx:256
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:292
 msgid "Beta"
 msgstr ""
 
@@ -418,7 +635,7 @@ msgstr ""
 msgid "BETA"
 msgstr ""
 
-#: src/app/layout.tsx:150
+#: src/app/layout.tsx:155
 #: src/contexts/ImportDialogContext.tsx:31
 msgid "Beta feature disabled"
 msgstr ""
@@ -431,7 +648,7 @@ msgstr ""
 msgid "Big section heading"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:47
+#: src/hooks/meeting-details/useSummaryGeneration.ts:53
 msgid "Bilingual transcript detected"
 msgstr ""
 
@@ -451,8 +668,16 @@ msgstr ""
 msgid "Breton"
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:76
+msgid "Brief strategic / solution-focused"
+msgstr ""
+
 #: src/components/DatabaseImport/LegacyDatabaseImport.tsx:153
 msgid "Browse for Database"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:399
+msgid "built in"
 msgstr ""
 
 #: src/app/_components/SettingsModal.tsx:107
@@ -461,6 +686,10 @@ msgstr ""
 
 #: src/components/ModelSettingsModal.tsx:520
 msgid "Built-in AI (Offline, No API needed)"
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:519
+msgid "Built-in AI model is not ready. Please check model settings."
 msgstr ""
 
 #: src/components/BuiltInModelManager.tsx:280
@@ -491,7 +720,7 @@ msgstr ""
 msgid "Cancellation requested"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:437
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:526
 msgid "Cancelled"
 msgstr ""
 
@@ -505,11 +734,16 @@ msgstr ""
 msgid "Cancelling…"
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:92
+msgid "Case presented, question, reflections and practical indications."
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:28
 msgid "Catalan"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:193
+#: src/app/patient/page.tsx:312
+#: src/components/Patients/PatientDialogs.tsx:241
 msgid "Change password"
 msgstr ""
 
@@ -517,8 +751,21 @@ msgstr ""
 msgid "Changes saved successfully"
 msgstr ""
 
-#: src/components/LockScreen.tsx:117
-#: src/components/LockScreen.tsx:170
+#: src/components/UpdateSettings.tsx:50
+msgid "Check for a new version when the app starts. Only the version number is requested from GitHub: no data about you or your sessions is sent."
+msgstr ""
+
+#: src/components/UpdateSettings.tsx:53
+msgid "Check for updates"
+msgstr ""
+
+#: src/components/UpdateSettings.tsx:57
+msgid "Check now"
+msgstr ""
+
+#: src/components/LockScreen.tsx:122
+#: src/components/LockScreen.tsx:175
+#: src/components/UpdateSettings.tsx:57
 msgid "Checking..."
 msgstr ""
 
@@ -526,11 +773,15 @@ msgstr ""
 msgid "Chinese"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:443
+msgid "Choices for this patient only. Everything else follows the general Settings."
+msgstr ""
+
 #: src/components/DeviceSelection.tsx:289
 msgid "Choose a mic to record. Default follows your system’s selected microphone."
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:353
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:366
 msgid "Choose a transcription model"
 msgstr ""
 
@@ -538,23 +789,23 @@ msgstr ""
 msgid "Choose audio to record. Default follows your system’s selected output."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:550
+#: src/components/BackupSettings.tsx:552
 msgid "Choose backup file"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:301
+#: src/components/ImportAudio/ImportAudioDialog.tsx:306
 msgid "Choose Different File"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:377
+#: src/components/Patients/PatientDialogs.tsx:425
 msgid "Choose the patient and the day of this session."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:628
+#: src/components/BackupSettings.tsx:630
 msgid "Choose what to include: everything, only some patients, only some sessions, or only some types of files."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:449
+#: src/components/BackupSettings.tsx:451
 msgid "Choose where to save and create backup"
 msgstr ""
 
@@ -595,8 +846,14 @@ msgstr ""
 msgid "Click to unset as default"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:453
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:406
+#: src/components/ClinicalApproachSettings.tsx:84
+#: src/components/Patients/PatientTabs.tsx:458
+msgid "Clinical approach"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:152
+#: src/components/DataProtectionNotice.tsx:162
+#: src/components/ImportAudio/ImportAudioDialog.tsx:464
 msgid "Close"
 msgstr ""
 
@@ -604,11 +861,15 @@ msgstr ""
 msgid "Close alert"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:60
+#: src/components/AISummary/index.tsx:61
 msgid "Closing Remarks"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:92
+#: src/lib/clinicalApproaches.ts:26
+msgid "Cognitive-behavioural (CBT)"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:93
 msgid "Collecting sessions and transcripts..."
 msgstr ""
 
@@ -636,13 +897,26 @@ msgstr ""
 msgid "Configure your audio routing in Audio MIDI Setup"
 msgstr ""
 
+#: src/components/ClinicalApproachPrompt.tsx:64
+#: src/components/DataProtectionNotice.tsx:195
+msgid "Confirm"
+msgstr ""
+
 #: src/components/ConfirmationModel/confirmation-modal.tsx:17
 msgid "Confirm Delete"
 msgstr ""
 
-#: src/app/_components/TranscriptPanel.tsx:69
-#: src/components/AISummary/index.tsx:689
-#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:61
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:640
+msgid "Continue"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:246
+msgid "Copied"
+msgstr ""
+
+#: src/app/_components/TranscriptPanel.tsx:70
+#: src/components/AISummary/index.tsx:696
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:63
 msgid "Copy"
 msgstr ""
 
@@ -650,12 +924,12 @@ msgstr ""
 msgid "Copy address"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:53
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:55
 msgid "Copy Summary"
 msgstr ""
 
-#: src/app/_components/TranscriptPanel.tsx:66
-#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:53
+#: src/app/_components/TranscriptPanel.tsx:67
+#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:55
 msgid "Copy Transcript"
 msgstr ""
 
@@ -667,10 +941,18 @@ msgstr ""
 msgid "Cost-Smart"
 msgstr ""
 
-#: src/hooks/useImportAudio.ts:118
+#: src/lib/applyTranscriptionQuality.ts:67
+msgid "Could not activate the transcription model."
+msgstr ""
+
+#: src/hooks/useImportAudio.ts:120
 #: src/hooks/useRecordingStop.ts:286
 #: src/hooks/useTranscriptRecovery.ts:192
 msgid "Could not apply default summary language"
+msgstr ""
+
+#: src/services/updateService.ts:116
+msgid "Could not check for updates. Check your internet connection and try again."
 msgstr ""
 
 #: src/app/feedback/page.tsx:16
@@ -685,12 +967,12 @@ msgstr ""
 msgid "Could not load recording preferences"
 msgstr ""
 
-#: src/contexts/ConfigContext.tsx:275
+#: src/contexts/ConfigContext.tsx:281
 msgid "Could not load saved recording devices"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:128
-#: src/hooks/meeting-details/useSummaryGeneration.ts:32
+#: src/components/MeetingDetails/SummaryPanel.tsx:130
+#: src/hooks/meeting-details/useSummaryGeneration.ts:38
 msgid "Could not load saved summary language"
 msgstr ""
 
@@ -698,20 +980,36 @@ msgstr ""
 msgid "Could not open this link. Please check your default browser and try again."
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:81
+msgid "Couple and family therapy"
+msgstr ""
+
 #: src/components/AISummary/Block.tsx:43
 msgid "Create a bulleted list"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:379
-#: src/components/BackupSettings.tsx:627
+#: src/components/BackupSettings.tsx:381
+#: src/components/BackupSettings.tsx:629
 msgid "Create encrypted backup"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:631
+#: src/components/Patients/PatientDialogs.tsx:141
+msgid "Create folder"
+msgstr ""
+
+#: src/app/page.tsx:160
+msgid "Create the first folder: you can protect it with its own password."
+msgstr ""
+
+#: src/components/Patients/ExportWordDialog.tsx:43
+msgid "Creates a .docx document with the patient's sessions in date order. The file is not encrypted: keep it somewhere safe."
+msgstr ""
+
+#: src/components/AISummary/index.tsx:638
 msgid "Creating a detailed summary of your meeting..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:449
+#: src/components/BackupSettings.tsx:451
 msgid "Creating backup..."
 msgstr ""
 
@@ -719,7 +1017,7 @@ msgstr ""
 msgid "Croatian"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:179
+#: src/components/Patients/PatientDialogs.tsx:227
 msgid "Current password"
 msgstr ""
 
@@ -731,6 +1029,18 @@ msgstr ""
 msgid "Custom Endpoint (optional)"
 msgstr ""
 
+#: src/components/Patients/DateRangePicker.tsx:30
+msgid "Custom range"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:290
+msgid "Custom..."
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:26
+msgid "Customised"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:41
 msgid "Czech"
 msgstr ""
@@ -739,12 +1049,16 @@ msgstr ""
 msgid "Danish"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:186
+#: src/components/PreferenceSettings.tsx:189
 msgid "Data Storage Locations"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:238
+#: src/components/PreferenceSettings.tsx:241
 msgid "Database and models are stored together in your application data directory for unified management."
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:181
+msgid "Database and recordings are now protected with your master password. To be able to reset the password with the secret question, write the answer again once. Without it, if you forget the password your data cannot be recovered."
 msgstr ""
 
 #: src/components/DatabaseImport/LegacyDatabaseImport.tsx:165
@@ -760,8 +1074,24 @@ msgstr ""
 msgid "Database initialized successfully! Starting app..."
 msgstr ""
 
-#: src/components/AISummary/index.tsx:58
+#: src/lib/clinicalApproaches.ts:61
+msgid "DBT (Dialectical Behaviour Therapy)"
+msgstr ""
+
+#: src/components/ClinicalApproachPrompt.tsx:63
+msgid "Decide later"
+msgstr ""
+
+#: src/components/AISummary/index.tsx:59
 msgid "Decisions"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:486
+msgid "Default (session note)"
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:89
+msgid "Default approach"
 msgstr ""
 
 #: src/components/RecordingSettings.tsx:248
@@ -772,8 +1102,17 @@ msgstr ""
 msgid "Default folder"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:466
+#: src/components/Patients/PatientTabs.tsx:499
+msgid "Default from Settings ({model})"
+msgstr ""
+
 #: src/components/DeviceSelection.tsx:302
 msgid "Default Microphone"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:107
+msgid "Default price per session (€)"
 msgstr ""
 
 #: src/components/DeviceSelection.tsx:389
@@ -781,17 +1120,19 @@ msgid "Default System Audio"
 msgstr ""
 
 #: src/components/AISummary/Section.tsx:80
-#: src/components/AISummary/index.tsx:696
+#: src/components/AISummary/index.tsx:710
 #: src/components/BuiltInModelManager.tsx:407
 msgid "Delete"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:318
+#: src/app/patient/page.tsx:335
+#: src/components/Patients/PatientDialogs.tsx:366
 msgid "Delete folder"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:161
-#: src/components/Sidebar/index.tsx:647
+#: src/app/patient/page.tsx:215
+#: src/app/patient/page.tsx:216
+#: src/components/Patients/PatientTree.tsx:162
 msgid "Delete meeting"
 msgstr ""
 
@@ -804,8 +1145,8 @@ msgstr ""
 msgid "Delete model to free up space"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:310
-#: src/components/Patients/PatientTree.tsx:219
+#: src/components/Patients/PatientDialogs.tsx:358
+#: src/components/Patients/PatientTree.tsx:220
 msgid "Delete patient folder"
 msgstr ""
 
@@ -813,12 +1154,29 @@ msgstr ""
 msgid "Delete section"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:312
+#: src/components/Patients/PatientDialogs.tsx:360
 msgid "Delete the folder \"{name}\"? Its {count} sessions are NOT deleted: they move to \"No patient\". You can assign them to another patient later."
+msgstr ""
+
+#: src/app/patient/page.tsx:410
+msgid "Delete this session? Its transcript, summary and recording will be removed. This cannot be undone."
 msgstr ""
 
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:273
 msgid "Deleting..."
+msgstr ""
+
+#: src/app/patient/page.tsx:345
+#: src/components/Patients/PatientTabs.tsx:67
+msgid "Details"
+msgstr ""
+
+#: src/components/Patients/ExportWordDialog.tsx:16
+msgid "Details (notes, contacts)"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:54
+msgid "Details saved"
 msgstr ""
 
 #: src/components/DatabaseImport/LegacyDatabaseImport.tsx:148
@@ -862,10 +1220,28 @@ msgstr ""
 msgid "Do you have data from a previous Meetily installation?"
 msgstr ""
 
+#: src/components/Patients/PatientDialogs.tsx:117
+msgid "Do you want a password for this folder?"
+msgstr ""
+
+#: src/components/Patients/ExportWordDialog.tsx:28
+#: src/components/Patients/PatientTabs.tsx:599
+#: src/components/Patients/SessionWordButton.tsx:29
+msgid "Document saved"
+msgstr ""
+
+#: src/lib/recordingNotification.tsx:37
+msgid "Don't show this again"
+msgstr ""
+
 #: src/app/_components/SettingsModal.tsx:157
 #: src/app/_components/SettingsModal.tsx:197
 #: src/app/_components/SettingsModal.tsx:231
 msgid "Done"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:64
+msgid "Done. You can now reset the password with the secret question."
 msgstr ""
 
 #: src/components/BuiltInModelManager.tsx:356
@@ -874,7 +1250,11 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:472
+#: src/services/updateService.ts:62
+msgid "Download by hand"
+msgstr ""
+
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:561
 #: src/components/shared/DownloadProgressToast.tsx:95
 msgid "Download cancelled"
 msgstr ""
@@ -883,10 +1263,12 @@ msgstr ""
 msgid "Download complete"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:472
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:561
 msgid "Download Error"
 msgstr ""
 
+#: src/components/ImportAudio/PreferredModelNotice.tsx:36
+#: src/components/ImportAudio/PreferredModelNotice.tsx:54
 #: src/components/shared/DownloadProgressToast.tsx:91
 msgid "Download failed"
 msgstr ""
@@ -899,6 +1281,10 @@ msgstr ""
 msgid "Download gemma3:1b (Recommended, ~800MB)"
 msgstr ""
 
+#: src/components/ImportAudio/PreferredModelNotice.tsx:66
+msgid "Download large-v3"
+msgstr ""
+
 #: src/components/BuiltInModelManager.tsx:236
 msgid "Download of {modelName} cancelled"
 msgstr ""
@@ -907,19 +1293,19 @@ msgstr ""
 msgid "Download Ollama"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:96
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:113
 msgid "Download retry failed"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:39
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:40
 msgid "Download Summarization Engine"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:34
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:35
 msgid "Download Transcription Engine"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:531
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:622
 msgid "Download will continue in the background."
 msgstr ""
 
@@ -936,13 +1322,30 @@ msgstr ""
 msgid "Downloading gemma3:1b..."
 msgstr ""
 
+#: src/lib/applyTranscriptionQuality.ts:43
+#: src/lib/applyTranscriptionQuality.ts:53
+msgid "Downloading the model for \"{choice}\" ({size})"
+msgstr ""
+
+#: src/services/updateService.ts:49
+msgid "Downloading version {version}: {percent}%"
+msgstr ""
+
+#: src/services/updateService.ts:39
+msgid "Downloading version {version}..."
+msgstr ""
+
 #: src/components/BuiltInModelManager.tsx:449
 #: src/components/ModelDownloadProgress.tsx:41
 #: src/components/ModelSettingsModal.tsx:785
 msgid "Downloading..."
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:374
+#: src/components/ImportAudio/PreferredModelNotice.tsx:66
+msgid "Downloading... {percent}%"
+msgstr ""
+
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:462
 msgid "Downloads will continue in the background"
 msgstr ""
 
@@ -954,17 +1357,21 @@ msgstr ""
 msgid "Dutch"
 msgstr ""
 
-#: src/app/patients/page.tsx:63
-msgid "Each patient has a folder, and inside it one subfolder per session day. A folder can have its own password: it locks the folder in the app, it does not yet encrypt files on disk."
+#: src/components/Patients/PatientTabs.tsx:108
+msgid "e.g. 60"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:156
-#: src/components/Sidebar/index.tsx:637
+#: src/components/Patients/PatientTabs.tsx:529
+msgid "e.g. Pay attention to the work-related anxiety and to changes in sleep. Use a concise, neutral tone."
+msgstr ""
+
+#: src/components/Patients/PatientTree.tsx:157
+#: src/components/Sidebar/index.tsx:660
 msgid "Edit meeting title"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:869
-#: src/components/Sidebar/index.tsx:872
+#: src/components/Sidebar/index.tsx:846
+#: src/components/Sidebar/index.tsx:849
 msgid "Edit Meeting Title"
 msgstr ""
 
@@ -976,20 +1383,40 @@ msgstr ""
 msgid "Editor Output"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:116
+msgid "Email"
+msgstr ""
+
 #: src/app/feedback/page.tsx:13
 msgid "Email address copied"
 msgstr ""
 
-#: src/app/layout.tsx:151
+#: src/lib/clinicalApproaches.ts:51
+msgid "EMDR / trauma-focused"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:62
+msgid "Emotion regulation, target behaviours, skills and chain analysis."
+msgstr ""
+
+#: src/app/layout.tsx:156
 #: src/contexts/ImportDialogContext.tsx:32
 msgid "Enable \"Import Audio & Retranscribe\" in Settings > Beta to use this feature."
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:178
+#: src/components/PreferenceSettings.tsx:179
 msgid "Enable or disable notifications of start and end of meeting"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:94
+#: src/components/DataProtectionNotice.tsx:137
+msgid "Encrypt my data"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:161
+msgid "Encrypt now"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:95
 msgid "Encrypting and saving..."
 msgstr ""
 
@@ -1005,20 +1432,20 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:258
+#: src/hooks/meeting-details/useSummaryGeneration.ts:285
 msgid "English normalization failed, so the original sanitized summary was kept."
 msgstr ""
 
-#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:85
+#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:101
 msgid "Enhance"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:297
-#: src/components/Sidebar/index.tsx:890
+#: src/components/ImportAudio/ImportAudioDialog.tsx:302
+#: src/components/Sidebar/index.tsx:867
 msgid "Enter meeting title"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:555
+#: src/components/BackupSettings.tsx:557
 msgid "Enter the master password that was in use when the backup was made."
 msgstr ""
 
@@ -1026,7 +1453,7 @@ msgstr ""
 msgid "Enter the master password to open the app."
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:249
+#: src/components/Patients/PatientDialogs.tsx:297
 msgid "Enter the password of the folder \"{name}\"."
 msgstr ""
 
@@ -1034,7 +1461,7 @@ msgstr ""
 msgid "Enter your API key"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:428
+#: src/components/BackupSettings.tsx:430
 msgid "Enter your master password: it encrypts the backup."
 msgstr ""
 
@@ -1042,7 +1469,7 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:613
+#: src/components/AISummary/index.tsx:620
 msgid "Error Generating Summary"
 msgstr ""
 
@@ -1058,12 +1485,26 @@ msgstr ""
 msgid "Estonian"
 msgstr ""
 
+#: src/components/Patients/ExportWordDialog.tsx:56
+msgid "Export"
+msgstr ""
+
+#: src/app/_components/TranscriptPanel.tsx:85
+#: src/app/patient/page.tsx:332
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:70
+msgid "Export to Word"
+msgstr ""
+
+#: src/components/Patients/ExportWordDialog.tsx:56
+msgid "Exporting..."
+msgstr ""
+
 #: src/components/ChunkProgressDisplay.tsx:174
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:434
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:523
 msgid "Failed"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:165
+#: src/hooks/meeting-details/useSummaryGeneration.ts:192
 msgid "Failed to {v1} summary"
 msgstr ""
 
@@ -1076,11 +1517,15 @@ msgstr ""
 msgid "Failed to change backend. Please try again."
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:395
+#: src/hooks/usePermissionCheck.ts:58
+msgid "Failed to check permissions"
+msgstr ""
+
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:483
 msgid "Failed to complete setup"
 msgstr ""
 
-#: src/hooks/meeting-details/useCopyOperations.ts:194
+#: src/hooks/meeting-details/useCopyOperations.ts:202
 msgid "Failed to copy summary"
 msgstr ""
 
@@ -1093,7 +1538,7 @@ msgstr ""
 msgid "Failed to delete {modelName}"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:360
+#: src/components/Sidebar/index.tsx:368
 msgid "Failed to delete meeting"
 msgstr ""
 
@@ -1106,11 +1551,11 @@ msgstr ""
 msgid "Failed to download {modelName}"
 msgstr ""
 
-#: src/hooks/meeting-details/useCopyOperations.ts:56
+#: src/hooks/meeting-details/useCopyOperations.ts:57
 msgid "Failed to fetch transcripts for copying"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:432
+#: src/hooks/meeting-details/useSummaryGeneration.ts:459
 msgid "Failed to fetch transcripts for summary generation"
 msgstr ""
 
@@ -1144,8 +1589,12 @@ msgstr ""
 
 #: src/components/BuiltInModelManager.tsx:66
 #: src/components/ParakeetModelManager.tsx:394
-#: src/components/WhisperModelManager.tsx:477
+#: src/components/WhisperModelManager.tsx:177
 msgid "Failed to load models"
+msgstr ""
+
+#: src/contexts/ConfigContext.tsx:175
+msgid "Failed to load Ollama models"
 msgstr ""
 
 #: src/components/ParakeetModelManager.tsx:76
@@ -1157,15 +1606,19 @@ msgstr ""
 msgid "Failed to load transcripts"
 msgstr ""
 
+#: src/hooks/meeting-details/useMeetingOperations.ts:20
+msgid "Failed to open recording folder"
+msgstr ""
+
 #: src/hooks/useAudioPlayer.ts:236
 msgid "Failed to play audio"
 msgstr ""
 
-#: src/app/page.tsx:157
+#: src/app/record/page.tsx:157
 msgid "Failed to recover meeting"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:226
+#: src/hooks/meeting-details/useSummaryGeneration.ts:253
 msgid "Failed to regenerate summary"
 msgstr ""
 
@@ -1189,7 +1642,7 @@ msgstr ""
 msgid "Failed to save model config: Unknown error"
 msgstr ""
 
-#: src/app/meeting-details/page-content.tsx:116
+#: src/app/meeting-details/page-content.tsx:142
 #: src/components/SummaryModelSettings.tsx:103
 msgid "Failed to save model settings"
 msgstr ""
@@ -1198,7 +1651,7 @@ msgstr ""
 msgid "Failed to save preference"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:179
+#: src/components/MeetingDetails/SummaryPanel.tsx:181
 msgid "Failed to save summary language"
 msgstr ""
 
@@ -1210,16 +1663,41 @@ msgstr ""
 msgid "Failed to start audio level monitoring"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:581
+#: src/hooks/useRecordingStart.ts:282
+#: src/hooks/useRecordingStart.ts:380
+msgid "Failed to start recording.\n\n{errorMsg}"
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:628
 msgid "Failed to stop summary generation"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:423
+#: src/components/Sidebar/index.tsx:431
 msgid "Failed to update meeting title"
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:526
+msgid "Failed to validate summary model. Please check model settings."
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:96
 msgid "Faroese"
+msgstr ""
+
+#: src/lib/whisper.ts:188
+msgid "Fast"
+msgstr ""
+
+#: src/lib/whisper.ts:75
+msgid "Fast processing with good quality. Great for quick transcription."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:357
+msgid "fast, good"
+msgstr ""
+
+#: src/lib/whisper.ts:87
+msgid "Fastest processing, good for real-time use."
 msgstr ""
 
 #: src/components/FeedbackLink.tsx:16
@@ -1260,17 +1738,23 @@ msgstr ""
 msgid "Finnish"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:281
+#: src/app/patient/page.tsx:400
+#: src/components/Patients/PatientTree.tsx:282
 msgid "Folder deleted. Its sessions are now under \"No patient\"."
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:173
-#: src/components/Patients/PatientTree.tsx:198
+#: src/components/Patients/PatientDialogs.tsx:221
+#: src/components/Patients/PatientTree.tsx:199
 msgid "Folder password"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:271
+#: src/app/patient/page.tsx:387
+#: src/components/Patients/PatientTree.tsx:272
 msgid "Folder password updated"
+msgstr ""
+
+#: src/app/page.tsx:136
+msgid "Folders"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:217
@@ -1286,20 +1770,45 @@ msgstr ""
 msgid "for transcription"
 msgstr ""
 
-#: src/components/LockScreen.tsx:123
+#: src/components/ImportAudio/PreferredModelNotice.tsx:60
+msgid "For uploaded files we recommend Whisper large-v3"
+msgstr ""
+
+#: src/components/LockScreen.tsx:128
 msgid "Forgot your password?"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:196
+msgid "Free notes on this patient. They are saved automatically."
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:23
 msgid "French"
 msgstr ""
 
+#: src/services/patientService.ts:245
+msgid "Friday"
+msgstr ""
+
+#: src/components/Patients/DateRangePicker.tsx:37
+msgid "From"
+msgstr ""
+
+#: src/lib/parakeet.ts:148
+#: src/lib/whisper.ts:182
+msgid "Full Precision"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:77
 msgid "Galician"
 msgstr ""
 
-#: src/app/settings/page.tsx:20
+#: src/app/settings/page.tsx:21
 msgid "General"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:297
+msgid "Generate again"
 msgstr ""
 
 #: src/components/MeetingDetails/SummaryGeneratorButtonGroup.tsx:114
@@ -1310,24 +1819,33 @@ msgstr ""
 msgid "Generate an AI-powered summary of your meeting transcript to get key points, action items, and decisions."
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:297
+msgid "Generate recap"
+msgstr ""
+
 #: src/components/EmptyStateSummary.tsx:56
 #: src/components/MeetingDetails/SummaryGeneratorButtonGroup.tsx:125
 msgid "Generate Summary"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:287
+#: src/components/Patients/PatientTabs.tsx:454
+msgid "Generate the summary automatically at the end of each session"
+msgstr ""
+
+#: src/components/MeetingDetails/SummaryPanel.tsx:290
 msgid "Generating AI Summary..."
 msgstr ""
 
-#: src/components/AISummary/index.tsx:626
+#: src/components/AISummary/index.tsx:633
 msgid "Generating Summary"
 msgstr ""
 
 #: src/components/EmptyStateSummary.tsx:56
+#: src/components/Patients/PatientTabs.tsx:297
 msgid "Generating..."
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:582
+#: src/hooks/meeting-details/useSummaryGeneration.ts:629
 msgid "Generation is still running; waiting for its latest status."
 msgstr ""
 
@@ -1339,20 +1857,28 @@ msgstr ""
 msgid "German"
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:46
+msgid "Gestalt"
+msgstr ""
+
 #: src/components/onboarding/steps/WelcomeStep.tsx:59
 msgid "Get Started"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:493
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:582
 msgid "Getting things ready"
 msgstr ""
 
-#: src/components/LockScreen.tsx:179
+#: src/components/LockScreen.tsx:184
 msgid "Go back"
 msgstr ""
 
-#: src/app/meeting-details/page.tsx:259
+#: src/app/meeting-details/page.tsx:267
 msgid "Go Back"
+msgstr ""
+
+#: src/lib/whisper.ts:81
+msgid "Good balance of speed and accuracy."
 msgstr ""
 
 #: src/components/About.tsx:52
@@ -1399,17 +1925,38 @@ msgstr ""
 msgid "Hebrew"
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:47
+msgid "Here-and-now, contact, awareness and experiments."
+msgstr ""
+
 #: src/components/onboarding/steps/SecurityStep.tsx:100
 msgid "Hide password"
+msgstr ""
+
+#: src/lib/whisper.ts:57
+msgid "Highest accuracy, best for important meetings. Slower processing."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:340
+msgid "Highlight recurring themes across sessions."
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:34
 msgid "Hindi"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:480
-#: src/components/Sidebar/index.tsx:741
+#: src/components/Logo.tsx:21
+#: src/components/Logo.tsx:22
+#: src/components/Sidebar/index.tsx:488
 msgid "Home"
+msgstr ""
+
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:58
+msgid "How do you want to transcribe?"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:41
+msgid "Humanistic / person-centred"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:44
@@ -1420,40 +1967,61 @@ msgstr ""
 msgid "ℹ️ Parakeet Language Support"
 msgstr ""
 
+#: src/lib/applyTranscriptionQuality.ts:44
+#: src/lib/applyTranscriptionQuality.ts:54
+msgid "I will tell you when it is ready and active."
+msgstr ""
+
 #: src/components/onboarding/steps/PermissionsStep.tsx:156
 msgid "I'll do this later"
+msgstr ""
+
+#: src/lib/recordingNotification.tsx:52
+msgid "I've informed everyone"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:69
 msgid "Icelandic"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:442
+#: src/components/ImportAudio/ImportAudioDialog.tsx:453
 msgid "Import"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:260
+#: src/components/ImportAudio/ImportAudioDialog.tsx:265
 msgid "Import an audio file to create a new meeting with transcripts"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:514
-#: src/components/Sidebar/index.tsx:836
+#: src/app/patient/page.tsx:281
+msgid "Import audio"
+msgstr ""
+
+#: src/components/Sidebar/index.tsx:537
+#: src/components/Sidebar/index.tsx:798
 msgid "Import Audio"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:251
+#: src/types/betaFeatures.ts:38
+msgid "Import Audio & Retranscribe"
+msgstr ""
+
+#: src/components/ImportAudio/ImportAudioDialog.tsx:255
 msgid "Import Audio File"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:203
+#: src/types/betaFeatures.ts:45
+msgid "Import audio files to transcribe or retranscribe existing sessions with a different language or model. Beta feature: check the result."
+msgstr ""
+
+#: src/components/ImportAudio/ImportAudioDialog.tsx:207
 msgid "Import cancelled"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:247
+#: src/components/ImportAudio/ImportAudioDialog.tsx:251
 msgid "Import Complete"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:99
+#: src/components/ImportAudio/ImportAudioDialog.tsx:103
 msgid "Import complete! {v1} segments created."
 msgstr ""
 
@@ -1461,11 +2029,11 @@ msgstr ""
 msgid "Import Database"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:109
+#: src/components/ImportAudio/ImportAudioDialog.tsx:113
 msgid "Import failed"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:243
+#: src/components/ImportAudio/ImportAudioDialog.tsx:247
 msgid "Import Failed"
 msgstr ""
 
@@ -1474,7 +2042,11 @@ msgstr ""
 msgid "Import failed: {error}"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:239
+#: src/components/Patients/HighlightsCard.tsx:88
+msgid "Important things according to the AI"
+msgstr ""
+
+#: src/components/ImportAudio/ImportAudioDialog.tsx:243
 msgid "Importing Audio..."
 msgstr ""
 
@@ -1503,12 +2075,29 @@ msgstr ""
 msgid "Install a virtual audio device (e.g., BlackHole 2ch)"
 msgstr ""
 
+#: src/components/UpdateChecker.tsx:26
+#: src/components/UpdateSettings.tsx:73
+msgid "Install and restart"
+msgstr ""
+
+#: src/services/updateService.ts:52
+msgid "Installing..."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:507
+msgid "Instructions for the AI"
+msgstr ""
+
+#: src/lib/parakeet.ts:150
+msgid "Int8 Quantized"
+msgstr ""
+
 #: src/components/onboarding/steps/WelcomeStep.tsx:18
 msgid "Intelligent summaries & insights"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:155
-#: src/components/PreferenceSettings.tsx:161
+#: src/components/PreferenceSettings.tsx:156
+#: src/components/PreferenceSettings.tsx:162
 msgid "Interface language"
 msgstr ""
 
@@ -1518,6 +2107,39 @@ msgstr ""
 
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:123
 msgid "interrupted. Select a meeting to preview and recover it."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:109
+msgid "It applies to every session without its own price. You can change the price of a single session in the history."
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:108
+#: src/components/Patients/PatientTabs.tsx:304
+msgid "It can take a few minutes with a local model."
+msgstr ""
+
+#: src/components/BackupReminder.tsx:53
+msgid "It has been a while since your last backup. It takes a minute and protects your sessions."
+msgstr ""
+
+#: src/components/ImportAudio/PreferredModelNotice.tsx:62
+msgid "It is the most accurate model and time is not a problem for a file. It is not installed yet: the download is about 3 GB."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:50
+msgid "It needs less memory and time. Download of about 1 GB."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:59
+msgid "It needs less power. Download of about 670 MB. A little less accurate."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:41
+msgid "It needs more time and a more powerful computer. Download of about 1.5 GB."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:477
+msgid "It shapes summaries and recaps for this patient. You can edit the texts in Settings, and add your own instructions below."
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:32
@@ -1552,13 +2174,13 @@ msgstr ""
 msgid "Korean"
 msgstr ""
 
-#: src/app/_components/TranscriptPanel.tsx:78
-#: src/app/_components/TranscriptPanel.tsx:81
-#: src/components/ImportAudio/ImportAudioDialog.tsx:344
+#: src/app/_components/TranscriptPanel.tsx:96
+#: src/app/_components/TranscriptPanel.tsx:99
+#: src/components/ImportAudio/ImportAudioDialog.tsx:349
 msgid "Language"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:156
+#: src/components/PreferenceSettings.tsx:157
 msgid "Language of menus and messages. The app reloads to apply it."
 msgstr ""
 
@@ -1566,8 +2188,8 @@ msgstr ""
 msgid "Language preference saved"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:365
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:329
+#: src/components/ImportAudio/ImportAudioDialog.tsx:370
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:334
 msgid "Language selection isn't supported for Parakeet. It always uses automatic detection."
 msgstr ""
 
@@ -1579,7 +2201,33 @@ msgstr ""
 msgid "Lao"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:263
+msgid "Last"
+msgstr ""
+
+#: src/lib/dateRange.ts:45
+msgid "Last 3 months"
+msgstr ""
+
+#: src/app/stats/page.tsx:92
+msgid "Last 30 days"
+msgstr ""
+
+#: src/lib/dateRange.ts:48
+msgid "Last quarter"
+msgstr ""
+
+#: src/components/Patients/PatientFolderCard.tsx:68
+msgid "Last session: {day}"
+msgstr ""
+
+#: src/lib/dateRange.ts:50
+msgid "Last year"
+msgstr ""
+
 #: src/components/ComplianceNotification.tsx:108
+#: src/components/DataProtectionNotice.tsx:136
+#: src/components/DataProtectionNotice.tsx:194
 msgid "Later"
 msgstr ""
 
@@ -1599,12 +2247,32 @@ msgstr ""
 msgid "Leave empty or enter a custom endpoint (e.g., http://x.yy.zz:11434)"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:94
+#: src/components/Patients/PatientStatsView.tsx:61
+msgid "Length not available"
+msgstr ""
+
+#: src/app/patient/page.tsx:192
+msgid "Length of the session, from the transcript"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:117
+msgid "Length of the sessions"
+msgstr ""
+
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:127
 msgid "Let's Go"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:111
 msgid "Lingala"
+msgstr ""
+
+#: src/app/page.tsx:145
+msgid "List"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:341
+msgid "List the topics to bring up in the next session."
 msgstr ""
 
 #: src/components/TranscriptView.tsx:364
@@ -1622,7 +2290,11 @@ msgstr ""
 msgid "Lithuanian"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:462
+#: src/lib/clinicalApproaches.ts:42
+msgid "Lived experience, needs, resources and the therapeutic relationship."
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:489
 msgid "Loading model configuration, please wait..."
 msgstr ""
 
@@ -1631,8 +2303,8 @@ msgid "Loading model configuration..."
 msgstr ""
 
 #: src/components/BuiltInModelManager.tsx:262
-#: src/components/ImportAudio/ImportAudioDialog.tsx:383
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:343
+#: src/components/ImportAudio/ImportAudioDialog.tsx:394
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:356
 msgid "Loading models..."
 msgstr ""
 
@@ -1641,8 +2313,8 @@ msgstr ""
 msgid "Loading more..."
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:138
-#: src/components/PreferenceSettings.tsx:143
+#: src/components/PreferenceSettings.tsx:139
+#: src/components/PreferenceSettings.tsx:144
 msgid "Loading Preferences..."
 msgstr ""
 
@@ -1650,21 +2322,41 @@ msgstr ""
 msgid "Loading preview..."
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:225
+#: src/app/patient/page.tsx:94
+#: src/app/patient/page.tsx:353
+#: src/app/patient/page.tsx:430
 msgid "Loading..."
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:204
 #: src/components/Patients/PatientTree.tsx:205
+#: src/components/Patients/PatientTree.tsx:206
 msgid "Lock folder now"
+msgstr ""
+
+#: src/app/patient/page.tsx:320
+msgid "Lock now"
 msgstr ""
 
 #: src/components/TranscriptSettings.tsx:176
 msgid "Lock to prevent editing"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:183
+#: src/components/Patients/PatientFolderCard.tsx:60
+#: src/components/Patients/PatientFolderCard.tsx:96
+msgid "Locked"
+msgstr ""
+
+#: src/app/stats/page.tsx:116
+#: src/components/Patients/PatientTree.tsx:184
 msgid "Locked folder"
+msgstr ""
+
+#: src/app/stats/page.tsx:130
+msgid "Locked folders are not included: unlock them from the patient list to see their numbers."
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:78
+msgid "longest {len}"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:103
@@ -1699,60 +2391,73 @@ msgstr ""
 msgid "Marathi"
 msgstr ""
 
+#: src/components/Patients/SessionPrice.tsx:45
+msgid "Mark this session as paid"
+msgstr ""
+
 #: src/components/BlockNoteEditor/BasicBlockNoteTest.tsx:37
 msgid "Markdown Input"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:387
-#: src/components/BackupSettings.tsx:427
-#: src/components/BackupSettings.tsx:430
+#: src/components/BackupSettings.tsx:389
+#: src/components/BackupSettings.tsx:429
+#: src/components/BackupSettings.tsx:432
 msgid "Master password"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:658
+#: src/components/Sidebar/index.tsx:681
 msgid "Match:"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:391
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:348
+#: src/lib/transcriptionChoice.ts:37
+msgid "Maximum accuracy"
+msgstr ""
+
+#: src/components/ImportAudio/ImportAudioDialog.tsx:402
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:361
 msgid "MB)"
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:46
+msgid "Medium accuracy"
 msgstr ""
 
 #: src/components/AISummary/Block.tsx:57
 msgid "Medium section heading"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:349
+#: src/app/patient/page.tsx:126
+#: src/components/Sidebar/index.tsx:357
 msgid "Meeting deleted successfully"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:202
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:206
 msgid "Meeting folder path not available"
 msgstr ""
 
 #: src/components/Sidebar/SidebarProvider.tsx:151
-#: src/components/Sidebar/index.tsx:533
+#: src/components/Sidebar/index.tsx:556
 msgid "Meeting Notes"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:223
+#: src/components/PreferenceSettings.tsx:226
 msgid "Meeting Recordings"
 msgstr ""
 
-#: src/app/page.tsx:128
+#: src/app/record/page.tsx:128
 msgid "Meeting recovered successfully!"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:290
-#: src/components/Sidebar/index.tsx:875
+#: src/components/ImportAudio/ImportAudioDialog.tsx:295
+#: src/components/Sidebar/index.tsx:852
 msgid "Meeting Title"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:391
+#: src/components/Sidebar/index.tsx:399
 msgid "Meeting title cannot be empty"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:416
+#: src/components/Sidebar/index.tsx:424
 msgid "Meeting title updated successfully"
 msgstr ""
 
@@ -1810,8 +2515,8 @@ msgstr ""
 msgid "Microphone: {micDevice}, System Audio: {systemDevice}"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:375
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:339
+#: src/components/ImportAudio/ImportAudioDialog.tsx:386
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:352
 msgid "Model"
 msgstr ""
 
@@ -1857,7 +2562,7 @@ msgstr ""
 msgid "Model Settings"
 msgstr ""
 
-#: src/app/meeting-details/page-content.tsx:113
+#: src/app/meeting-details/page-content.tsx:139
 #: src/components/SummaryModelSettings.tsx:100
 msgid "Model settings saved successfully"
 msgstr ""
@@ -1870,25 +2575,38 @@ msgstr ""
 msgid "Modified:"
 msgstr ""
 
+#: src/services/patientService.ts:245
+msgid "Monday"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:72
 msgid "Mongolian"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:139
+msgid "Month"
 msgstr ""
 
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:241
 msgid "more transcript"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:405
+#: src/components/Patients/PatientDialogs.tsx:453
 msgid "Move"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:376
-#: src/components/Patients/PatientTree.tsx:146
+#: src/components/Patients/PatientDialogs.tsx:424
 #: src/components/Patients/PatientTree.tsx:147
+#: src/components/Patients/PatientTree.tsx:148
 msgid "Move session"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:318
+#: src/app/patient/page.tsx:206
+#: src/app/patient/page.tsx:207
+msgid "Move to another folder or day"
+msgstr ""
+
+#: src/components/ImportAudio/ImportAudioDialog.tsx:323
 msgid "MP4, WAV, MP3, FLAC, OGG, MKV, WebM, WMA"
 msgstr ""
 
@@ -1896,8 +2614,8 @@ msgstr ""
 msgid "Myanmar"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:76
-#: src/components/Patients/PatientDialogs.tsx:77
+#: src/components/Patients/PatientDialogs.tsx:102
+#: src/components/Patients/PatientDialogs.tsx:103
 msgid "Name or initials"
 msgstr ""
 
@@ -1905,19 +2623,27 @@ msgstr ""
 msgid "Nepali"
 msgstr ""
 
-#: src/components/LockScreen.tsx:147
-#: src/components/LockScreen.tsx:150
-#: src/components/Patients/PatientDialogs.tsx:181
+#: src/components/ClinicalApproachPrompt.tsx:49
+msgid "Neutral summaries, without a specific approach."
+msgstr ""
+
+#: src/components/LockScreen.tsx:152
+#: src/components/LockScreen.tsx:155
+#: src/components/Patients/PatientDialogs.tsx:229
 msgid "New password"
 msgstr ""
 
-#: src/app/patients/page.tsx:43
-#: src/components/Patients/PatientDialogs.tsx:68
-#: src/components/Patients/PatientPicker.tsx:81
+#: src/app/page.tsx:105
+#: src/app/page.tsx:163
+#: src/components/Patients/PatientDialogs.tsx:94
 msgid "New patient"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:545
+#: src/app/patient/page.tsx:289
+msgid "New recording"
+msgstr ""
+
+#: src/components/AISummary/index.tsx:552
 msgid "New Section"
 msgstr ""
 
@@ -1926,19 +2652,31 @@ msgstr ""
 msgid "No audio"
 msgstr ""
 
+#: src/hooks/meeting-details/useSummaryGeneration.ts:510
+msgid "No built-in AI model selected. Please select a model in settings."
+msgstr ""
+
 #: src/components/DatabaseImport/LegacyDatabaseImport.tsx:46
 msgid "No database found at selected location. Please select the Meetily folder, backend folder, or the database file directly."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:551
+#: src/components/BackupSettings.tsx:553
 msgid "No file chosen"
+msgstr ""
+
+#: src/hooks/useTranscriptRecovery.ts:161
+msgid "No folder path available"
+msgstr ""
+
+#: src/app/page.tsx:245
+msgid "No folders found."
 msgstr ""
 
 #: src/components/LanguagePickerPopover.tsx:171
 msgid "No matches"
 msgstr ""
 
-#: src/app/meeting-details/page.tsx:183
+#: src/app/meeting-details/page.tsx:191
 msgid "No meeting selected"
 msgstr ""
 
@@ -1970,39 +2708,55 @@ msgstr ""
 msgid "No models found. Download a recommended model or click \"Fetch Models\" to load available Ollama models."
 msgstr ""
 
+#: src/hooks/meeting-details/useSummaryGeneration.ts:504
+msgid "No Ollama models found. Please download gemma3:1b from Model Settings."
+msgstr ""
+
 #: src/components/PermissionWarning.tsx:105
 msgid "No other app is exclusively using the microphone"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:187
-#: src/components/Patients/PatientDialogs.tsx:386
-#: src/components/Patients/PatientPicker.tsx:70
+#: src/app/page.tsx:59
+#: src/app/page.tsx:72
+#: src/app/page.tsx:185
 msgid "No patient"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:208
+#: src/app/page.tsx:159
+#: src/app/stats/page.tsx:82
+msgid "No patient folders yet."
+msgstr ""
+
+#: src/components/BackupSettings.tsx:209
 msgid "No patients found."
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:256
+#: src/components/Patients/PatientTree.tsx:257
 msgid "No patients or sessions yet."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:154
-#: src/components/Patients/PatientTree.tsx:256
+#: src/components/BackupSettings.tsx:155
+#: src/components/Patients/PatientTree.tsx:257
 msgid "No sessions found."
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:229
+#: src/components/Patients/PatientFolderCard.tsx:62
+msgid "No sessions yet"
+msgstr ""
+
+#: src/app/patient/page.tsx:166
+#: src/components/Patients/PatientStatsView.tsx:134
+#: src/components/Patients/PatientTree.tsx:230
 msgid "No sessions yet."
 msgstr ""
 
-#: src/hooks/meeting-details/useCopyOperations.ts:112
-#: src/hooks/meeting-details/useCopyOperations.ts:161
+#: src/hooks/meeting-details/useCopyOperations.ts:160
+#: src/hooks/meeting-details/useCopyOperations.ts:169
+#: src/hooks/meeting-details/useCopyOperations.ts:208
 msgid "No summary content available to copy"
 msgstr ""
 
-#: src/components/AISummary/index.tsx:653
+#: src/components/AISummary/index.tsx:660
 msgid "No summary content available."
 msgstr ""
 
@@ -2014,12 +2768,21 @@ msgstr ""
 msgid "No system audio devices found"
 msgstr ""
 
-#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:53
+#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:55
+#: src/hooks/meeting-details/useCopyOperations.ts:223
 msgid "No transcript available"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:524
+#: src/hooks/meeting-details/useSummaryGeneration.ts:494
+msgid "No transcripts available for summary"
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:571
 msgid "No transcripts available for summary regeneration"
+msgstr ""
+
+#: src/hooks/meeting-details/useCopyOperations.ts:69
+msgid "No transcripts available to copy"
 msgstr ""
 
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:246
@@ -2030,6 +2793,20 @@ msgstr ""
 msgid "No, Browse Manually"
 msgstr ""
 
+#: src/components/Patients/PatientDialogs.tsx:120
+msgid "No, open it without a password"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:467
+msgid "None"
+msgstr ""
+
+#: src/components/ClinicalApproachPrompt.tsx:48
+#: src/components/ClinicalApproachSettings.tsx:102
+#: src/components/Patients/PatientTabs.tsx:470
+msgid "None in particular"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:46
 msgid "Norwegian"
 msgstr ""
@@ -2038,22 +2815,60 @@ msgstr ""
 msgid "Norwegian Nynorsk"
 msgstr ""
 
+#: src/components/ClinicalApproachSettings.tsx:101
+msgid "Not chosen yet"
+msgstr ""
+
+#: src/components/BackupReminder.tsx:66
+#: src/components/UpdateChecker.tsx:30
+msgid "Not now"
+msgstr ""
+
+#: src/components/MeetingDetails/TextSessionPanel.tsx:66
+#: src/components/Patients/PatientTabs.tsx:199
+msgid "Not saved"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:81
+#: src/components/Patients/PatientTabs.tsx:95
+msgid "Not set"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:342
+msgid "Note changes in mood, sleep and anxiety."
+msgstr ""
+
+#: src/app/notes/[id]/page.tsx:133
+msgid "Note not found"
+msgstr ""
+
 #: src/components/BetaSettings.tsx:65
-#: src/components/PreferenceSettings.tsx:238
+#: src/components/PreferenceSettings.tsx:241
 msgid "Note:"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:404
+#: src/app/patient/page.tsx:349
+#: src/components/BackupSettings.tsx:406
+#: src/components/Patients/ExportWordDialog.tsx:17
 msgid "Notes"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:83
-#: src/components/Patients/PatientDialogs.tsx:84
+#: src/components/Patients/PatientDialogs.tsx:109
+#: src/components/Patients/PatientDialogs.tsx:110
 msgid "Notes (optional)"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:177
+#: src/components/Patients/HighlightsCard.tsx:112
+msgid "Nothing yet. Press \"Analyse new sessions\"."
+msgstr ""
+
+#: src/components/PreferenceSettings.tsx:178
 msgid "Notifications"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:272
+#: src/components/Patients/PatientTabs.tsx:285
+msgid "Number of sessions"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:86
@@ -2073,27 +2888,27 @@ msgstr ""
 msgid "Ollama is not installed or not running. Please download and install Ollama to use local models."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:258
+#: src/components/BackupSettings.tsx:259
 msgid "Only some patients"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:262
+#: src/components/BackupSettings.tsx:263
 msgid "Only some sessions"
 msgstr ""
 
-#: src/components/LockScreen.tsx:117
+#: src/components/LockScreen.tsx:122
 msgid "Open"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:637
+#: src/components/BackupSettings.tsx:639
 msgid "Open a backup file and bring back the sessions you choose."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:558
+#: src/components/BackupSettings.tsx:560
 msgid "Open backup"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:231
+#: src/components/PreferenceSettings.tsx:234
 #: src/components/RecordingSettings.tsx:210
 msgid "Open Folder"
 msgstr ""
@@ -2102,7 +2917,7 @@ msgstr ""
 msgid "Open Microphone Settings"
 msgstr ""
 
-#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:67
+#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:83
 msgid "Open Recording Folder"
 msgstr ""
 
@@ -2110,12 +2925,21 @@ msgstr ""
 msgid "Open Screen Recording Settings"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:558
+#: src/app/stats/page.tsx:140
+msgid "Open the patient folder"
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:122
+msgid "Open the session"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:560
 msgid "Opening..."
 msgstr ""
 
-#: src/services/appLockService.ts:16
-#: src/services/patientService.ts:85
+#: src/components/Patients/PatientTabs.tsx:248
+#: src/components/UpdateSettings.tsx:27
+#: src/lib/exportWord.ts:19
 msgid "Operation failed. Please try again."
 msgstr ""
 
@@ -2123,31 +2947,45 @@ msgstr ""
 msgid "Other Languages"
 msgstr ""
 
+#: src/components/Patients/PatientStatsView.tsx:89
+#: src/components/Patients/PatientStatsView.tsx:143
+#: src/components/Patients/SessionPrice.tsx:50
+msgid "Paid"
+msgstr ""
+
+#: src/components/Patients/SessionPrice.tsx:45
+msgid "Paid: click to mark as not paid"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:205
 msgid "Parakeet currently only supports automatic language detection. Manual language selection is not available. Use Whisper if you need to specify a particular language."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:58
+msgid "Parakeet: the text appears while you record."
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:98
 msgid "Pashto"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:181
-#: src/components/Patients/PatientDialogs.tsx:258
-#: src/components/Patients/PatientDialogs.tsx:259
+#: src/components/Patients/PatientDialogs.tsx:128
+#: src/components/Patients/PatientDialogs.tsx:229
+#: src/components/Patients/PatientDialogs.tsx:306
 msgid "Password"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:380
+#: src/app/stats/page.tsx:90
+#: src/components/Patients/PatientDialogs.tsx:428
 #: src/components/Patients/PatientPicker.tsx:67
 msgid "Patient"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:754
+#: src/app/page.tsx:98
 msgid "Patients"
 msgstr ""
 
-#: src/app/patients/page.tsx:40
-#: src/components/Sidebar/index.tsx:827
+#: src/components/Sidebar/index.tsx:789
 msgid "Patients and sessions"
 msgstr ""
 
@@ -2172,6 +3010,11 @@ msgstr ""
 msgid "Pending"
 msgstr ""
 
+#: src/components/Patients/DateRangePicker.tsx:21
+#: src/components/Patients/DateRangePicker.tsx:28
+msgid "Period"
+msgstr ""
+
 #: src/components/RecordingControls.tsx:136
 msgid "Permission Required"
 msgstr ""
@@ -2184,7 +3027,11 @@ msgstr ""
 msgid "Persian"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:48
+#: src/components/Patients/PatientTabs.tsx:112
+msgid "Phone"
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:54
 msgid "Pick a summary language manually if Auto chooses the wrong fallback."
 msgstr ""
 
@@ -2196,12 +3043,12 @@ msgstr ""
 msgid "Pin one language as the default for new meetings. Unpinned languages remain as quick-switch options in the summary generator. Auto uses the dominant transcript language."
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:97
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:145
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:114
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:225
 msgid "Please check your connection and try again."
 msgstr ""
 
-#: src/components/AISummary/index.tsx:616
+#: src/components/AISummary/index.tsx:623
 msgid "Please check your model configuration and API keys, or try again."
 msgstr ""
 
@@ -2209,7 +3056,7 @@ msgstr ""
 msgid "Please check:"
 msgstr ""
 
-#: src/app/layout.tsx:129
+#: src/app/layout.tsx:134
 msgid "Please complete setup first"
 msgstr ""
 
@@ -2223,11 +3070,12 @@ msgstr ""
 msgid "Please download and install Ollama before downloading models."
 msgstr ""
 
-#: src/app/layout.tsx:167
+#: src/app/layout.tsx:172
 msgid "Please drop an audio file"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:360
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:425
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:448
 msgid "Please retry the download before continuing."
 msgstr ""
 
@@ -2236,7 +3084,7 @@ msgstr ""
 msgid "Please select a model in Settings first"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:396
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:484
 msgid "Please try again."
 msgstr ""
 
@@ -2267,7 +3115,7 @@ msgstr ""
 msgid "Preferences"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:91
+#: src/components/BackupSettings.tsx:92
 msgid "Preparing..."
 msgstr ""
 
@@ -2288,8 +3136,8 @@ msgstr ""
 msgid "Processing"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:257
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:293
+#: src/components/ImportAudio/ImportAudioDialog.tsx:262
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:298
 msgid "Processing audio..."
 msgstr ""
 
@@ -2305,7 +3153,7 @@ msgstr ""
 msgid "Processing recording..."
 msgstr ""
 
-#: src/components/AISummary/index.tsx:626
+#: src/components/AISummary/index.tsx:633
 msgid "Processing Transcript"
 msgstr ""
 
@@ -2325,12 +3173,68 @@ msgstr ""
 msgid "Protect access"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:173
+#: src/components/Patients/PatientDialogs.tsx:221
 msgid "Protect folder with a password"
+msgstr ""
+
+#: src/app/patient/page.tsx:312
+msgid "Protect with a password"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:125
+msgid "Protect your data with a password"
+msgstr ""
+
+#: src/app/patient/page.tsx:242
+msgid "Protected folder"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:145
+msgid "Protecting your recordings: {done} of {total}"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:137
+msgid "Protecting..."
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:97
+msgid "Prudent, neutral summary for a doctor, school or service."
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:31
+msgid "Psychodynamic / psychoanalytic"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:79
 msgid "Punjabi"
+msgstr ""
+
+#: src/lib/whisper.ts:101
+msgid "Quantized base model, good speed/accuracy balance."
+msgstr ""
+
+#: src/lib/whisper.ts:127
+msgid "Quantized large model, best balance of speed and accuracy."
+msgstr ""
+
+#: src/lib/whisper.ts:121
+msgid "Quantized large turbo model, best balance."
+msgstr ""
+
+#: src/lib/whisper.ts:115
+msgid "Quantized medium model, professional quality with better speed."
+msgstr ""
+
+#: src/lib/whisper.ts:107
+msgid "Quantized small model, faster than f16 version."
+msgstr ""
+
+#: src/lib/whisper.ts:95
+msgid "Quantized tiny model, ~50% faster processing."
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:90
+msgid "Quotes and moments worth your attention, picked by the chosen model from each session. They are suggestions: check them in the session."
 msgstr ""
 
 #: src/components/ParakeetModelManager.tsx:623
@@ -2338,7 +3242,7 @@ msgstr ""
 msgid "Re-download"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:296
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:301
 msgid "Re-process the audio with different language settings"
 msgstr ""
 
@@ -2348,8 +3252,26 @@ msgstr ""
 msgid "Ready"
 msgstr ""
 
+#: src/lib/parakeet.ts:81
+msgid "Real time on M4 Max, optimized for speed"
+msgstr ""
+
 #: src/components/About.tsx:30
 msgid "Real-time notes and summaries that never leave your machine."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:55
+msgid "Real-time transcription"
+msgstr ""
+
+#: src/app/patient/page.tsx:348
+#: src/components/Patients/PatientTabs.tsx:254
+#: src/components/Patients/PatientTabs.tsx:322
+msgid "Recap"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:234
+msgid "Recap ready"
 msgstr ""
 
 #: src/components/ChunkProgressDisplay.tsx:191
@@ -2366,14 +3288,19 @@ msgstr ""
 
 #: src/components/ParakeetModelManager.tsx:528
 #: src/components/WhisperModelManager.tsx:623
+#: src/lib/transcriptionChoice.ts:38
 msgid "Recommended"
+msgstr ""
+
+#: src/app/page.tsx:101
+msgid "Record without a patient"
 msgstr ""
 
 #: src/components/onboarding/steps/WelcomeStep.tsx:29
 msgid "Record. Transcribe. Summarize. All on your device."
 msgstr ""
 
-#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:70
+#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:86
 #: src/components/RecordingStatusBar.tsx:44
 msgid "Recording"
 msgstr ""
@@ -2382,8 +3309,8 @@ msgstr ""
 msgid "Recording Failed"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:499
-#: src/components/Sidebar/index.tsx:812
+#: src/components/Sidebar/index.tsx:522
+#: src/components/Sidebar/index.tsx:774
 msgid "Recording in progress..."
 msgstr ""
 
@@ -2416,6 +3343,10 @@ msgstr ""
 msgid "Recording start timed out — please try again"
 msgstr ""
 
+#: src/lib/recordingNotification.tsx:23
+msgid "Recording started"
+msgstr ""
+
 #: src/app/_components/SettingsModal.tsx:300
 msgid "Recording Stopped"
 msgstr ""
@@ -2424,7 +3355,7 @@ msgstr ""
 msgid "Recording won't work without permissions. You can grant them later in settings."
 msgstr ""
 
-#: src/app/settings/page.tsx:21
+#: src/app/settings/page.tsx:22
 msgid "Recordings"
 msgstr ""
 
@@ -2452,6 +3383,10 @@ msgstr ""
 msgid "Recovering..."
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:32
+msgid "Recurring themes, defences, transference, associations and dreams."
+msgstr ""
+
 #: src/components/MeetingDetails/SummaryGeneratorButtonGroup.tsx:114
 msgid "Regenerate AI Summary"
 msgstr ""
@@ -2460,39 +3395,64 @@ msgstr ""
 msgid "Regenerate Summary"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:534
+#: src/lib/clinicalApproaches.ts:37
+msgid "Relationships, family patterns, role of the symptom in the system."
+msgstr ""
+
+#: src/components/BackupSettings.tsx:536
 msgid "Reload the app"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:189
+#: src/lib/recordingNotification.tsx:27
+msgid "Remember to tell everyone present that the session is being recorded."
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:132
+#: src/components/Patients/HighlightsCard.tsx:133
+msgid "Remove"
+msgstr ""
+
+#: src/components/Patients/PatientDialogs.tsx:237
 msgid "Remove password"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:68
-#: src/components/Patients/PatientTree.tsx:195
+#: src/app/patient/page.tsx:309
+msgid "Rename"
+msgstr ""
+
+#: src/components/Patients/PatientDialogs.tsx:94
+#: src/components/Patients/PatientTree.tsx:196
 msgid "Rename patient"
 msgstr ""
 
-#: src/components/LockScreen.tsx:155
-#: src/components/LockScreen.tsx:158
+#: src/components/LockScreen.tsx:160
+#: src/components/LockScreen.tsx:163
 msgid "Repeat the new password"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:388
-#: src/components/Patients/PatientDialogs.tsx:182
-#: src/components/onboarding/steps/SecurityStep.tsx:107
+#: src/components/BackupSettings.tsx:390
+#: src/components/DataProtectionNotice.tsx:131
+#: src/components/Patients/PatientDialogs.tsx:129
 msgid "Repeat the password"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:102
+#: src/lib/clinicalApproaches.ts:96
+msgid "Report for third parties"
+msgstr ""
+
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:135
 msgid "Report issues on GitHub"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:87
+msgid "Request, history, context, goals and hypotheses to verify."
 msgstr ""
 
 #: src/components/onboarding/steps/PermissionsStep.tsx:131
 msgid "Required to capture your voice during meetings"
 msgstr ""
 
-#: src/components/LockScreen.tsx:170
+#: src/components/LockScreen.tsx:175
 msgid "Reset and open"
 msgstr ""
 
@@ -2500,27 +3460,39 @@ msgstr ""
 msgid "Resize transcript and summary"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:589
+#: src/app/patient/page.tsx:329
+msgid "Restore"
+msgstr ""
+
 #: src/components/BackupSettings.tsx:591
-#: src/components/BackupSettings.tsx:592
+#: src/components/BackupSettings.tsx:593
+#: src/components/BackupSettings.tsx:594
 msgid "Restore {count} sessions"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:546
-#: src/components/BackupSettings.tsx:636
+#: src/components/BackupSettings.tsx:548
+#: src/components/BackupSettings.tsx:638
 msgid "Restore from a backup"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:213
+#: src/components/ClinicalApproachSettings.tsx:57
+msgid "Restore original"
+msgstr ""
+
 #: src/components/Patients/PatientTree.tsx:214
+#: src/components/Patients/PatientTree.tsx:215
 msgid "Restore patient"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:93
+#: src/components/ClinicalApproachSettings.tsx:55
+msgid "Restored"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:94
 msgid "Restoring audio {done}..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:587
+#: src/components/BackupSettings.tsx:589
 msgid "Restoring..."
 msgstr ""
 
@@ -2536,27 +3508,27 @@ msgstr ""
 msgid "Resuming..."
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:287
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:291
 msgid "Retranscribe Meeting"
 msgstr ""
 
-#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:82
+#: src/components/MeetingDetails/TranscriptButtonGroup.tsx:98
 msgid "Retranscribe to enhance your recorded audio"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:279
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:283
 msgid "Retranscribing..."
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:240
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:244
 msgid "Retranscription cancelled"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:158
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:162
 msgid "Retranscription complete! {v1} segments created."
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:283
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:287
 msgid "Retranscription Failed"
 msgstr ""
 
@@ -2564,6 +3536,11 @@ msgstr ""
 #: src/components/BuiltInModelManager.tsx:397
 #: src/components/ParakeetModelManager.tsx:217
 msgid "Retry"
+msgstr ""
+
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:110
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:221
+msgid "Retry failed"
 msgstr ""
 
 #: src/components/EmptyStateSummary.tsx:56
@@ -2582,9 +3559,13 @@ msgstr ""
 msgid "Sanskrit"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:44
+#: src/services/patientService.ts:245
+msgid "Saturday"
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:49
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:46
 #: src/components/ModelSettingsModal.tsx:847
-#: src/components/Patients/PatientDialogs.tsx:93
 msgid "Save"
 msgstr ""
 
@@ -2592,7 +3573,7 @@ msgstr ""
 msgid "Save Audio Recordings"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:29
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:31
 msgid "Save Changes"
 msgstr ""
 
@@ -2600,13 +3581,28 @@ msgstr ""
 msgid "Save Location"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:29
+#: src/components/ClinicalApproachSettings.tsx:44
+#: src/components/ClinicalApproachSettings.tsx:97
+#: src/components/MeetingDetails/TextSessionPanel.tsx:66
+msgid "Saved"
+msgstr ""
+
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:31
 msgid "Saving"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:39
-#: src/components/onboarding/steps/SecurityStep.tsx:146
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:41
+#: src/components/MeetingDetails/TextSessionPanel.tsx:66
+#: src/components/Patients/PatientTabs.tsx:199
 msgid "Saving..."
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:66
+msgid "Schema Therapy"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:67
+msgid "Schemas, modes, unmet needs and limited reparenting."
 msgstr ""
 
 #: src/components/LanguagePickerPopover.tsx:96
@@ -2618,29 +3614,28 @@ msgstr ""
 msgid "Search models..."
 msgstr ""
 
-#: src/app/patients/page.tsx:52
-#: src/app/patients/page.tsx:53
-#: src/components/Sidebar/index.tsx:709
+#: src/app/page.tsx:126
+#: src/app/page.tsx:127
 msgid "Search patients and sessions..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:199
+#: src/components/BackupSettings.tsx:200
 msgid "Search patients..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:134
 #: src/components/BackupSettings.tsx:135
+#: src/components/BackupSettings.tsx:136
 msgid "Search sessions..."
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:613
-#: src/components/Sidebar/index.tsx:756
+#: src/app/page.tsx:220
+#: src/components/Sidebar/index.tsx:636
 msgid "Searching..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:389
+#: src/components/BackupSettings.tsx:391
+#: src/components/DataProtectionNotice.tsx:132
 #: src/components/onboarding/steps/SecurityStep.tsx:119
-#: src/components/onboarding/steps/SecurityStep.tsx:122
 msgid "Secret question"
 msgstr ""
 
@@ -2652,21 +3647,21 @@ msgstr ""
 msgid "Select a meeting to preview"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:320
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:325
 msgid "Select a specific language to improve accuracy, or use auto-detect"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:143
-#: src/components/BackupSettings.tsx:201
+#: src/components/BackupSettings.tsx:144
+#: src/components/BackupSettings.tsx:202
 msgid "Select all"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:314
+#: src/components/ImportAudio/ImportAudioDialog.tsx:319
 msgid "Select Audio File"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:348
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:310
+#: src/components/ImportAudio/ImportAudioDialog.tsx:353
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:315
 msgid "Select language"
 msgstr ""
 
@@ -2674,8 +3669,8 @@ msgstr ""
 msgid "Select Microphone"
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:383
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:343
+#: src/components/ImportAudio/ImportAudioDialog.tsx:394
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:356
 msgid "Select model"
 msgstr ""
 
@@ -2683,8 +3678,8 @@ msgstr ""
 msgid "Select model..."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:150
-#: src/components/BackupSettings.tsx:204
+#: src/components/BackupSettings.tsx:151
+#: src/components/BackupSettings.tsx:205
 msgid "Select none"
 msgstr ""
 
@@ -2717,26 +3712,83 @@ msgstr ""
 msgid "Serbian"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:393
+#: src/components/Patients/PatientTabs.tsx:293
+msgid "session"
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:107
+msgid "Session {done} of {total}"
+msgstr ""
+
+#: src/app/patient/page.tsx:262
+#: src/components/Patients/PatientDialogs.tsx:441
 #: src/components/Patients/PatientPicker.tsx:87
 msgid "Session day"
 msgstr ""
 
-#: src/components/Patients/PatientTree.tsx:289
+#: src/app/patient/page.tsx:346
+msgid "Session history"
+msgstr ""
+
+#: src/app/patient/page.tsx:421
+#: src/components/Patients/PatientTree.tsx:290
 msgid "Session moved"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:570
+#: src/components/MeetingDetails/TextSessionPanel.tsx:62
+#: src/components/MeetingDetails/TextSessionPanel.tsx:73
+msgid "Session notes"
+msgstr ""
+
+#: src/components/Patients/ExportWordDialog.tsx:19
+msgid "Session summaries"
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:79
+msgid "Session types"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:293
+msgid "sessions"
+msgstr ""
+
+#: src/app/stats/page.tsx:91
+#: src/components/Patients/PatientStatsView.tsx:76
+#: src/components/Patients/PatientStatsView.tsx:140
+msgid "Sessions"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:572
 msgid "Sessions already in the app are never overwritten."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:391
-#: src/components/Patients/PatientDialogs.tsx:193
+#: src/components/Patients/PatientStatsView.tsx:96
+msgid "Sessions per day"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:132
+msgid "Sessions per month"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:107
+msgid "Sessions per week"
+msgstr ""
+
+#: src/app/page.tsx:220
+msgid "Sessions with this text"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:84
+msgid "Set a price to see the total"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:393
+#: src/components/Patients/PatientDialogs.tsx:241
 #: src/components/onboarding/steps/SecurityStep.tsx:146
 msgid "Set password"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:224
+#: src/components/MeetingDetails/SummaryPanel.tsx:226
 msgid "Set summary language"
 msgstr ""
 
@@ -2744,13 +3796,13 @@ msgstr ""
 msgid "Set your preferred microphone and system audio devices for recording. These will be automatically selected when starting new recordings."
 msgstr ""
 
-#: src/app/settings/page.tsx:81
-#: src/components/Sidebar/index.tsx:548
-#: src/components/Sidebar/index.tsx:845
+#: src/app/settings/page.tsx:94
+#: src/components/Sidebar/index.tsx:571
+#: src/components/Sidebar/index.tsx:807
 msgid "Settings"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:49
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:50
 msgid "Setup Overview"
 msgstr ""
 
@@ -2758,8 +3810,12 @@ msgstr ""
 msgid "Shona"
 msgstr ""
 
-#: src/app/patients/page.tsx:59
-#: src/components/Sidebar/index.tsx:769
+#: src/components/Patients/PatientTabs.tsx:120
+msgid "Short note"
+msgstr ""
+
+#: src/app/page.tsx:153
+#: src/app/stats/page.tsx:70
 msgid "Show archived"
 msgstr ""
 
@@ -2788,6 +3844,10 @@ msgstr ""
 msgid "Showing first"
 msgstr ""
 
+#: src/components/Patients/PatientStatsView.tsx:76
+msgid "since {day}"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:90
 msgid "Sindhi"
 msgstr ""
@@ -2813,6 +3873,10 @@ msgstr ""
 msgid "Slovenian"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:359
+msgid "slow, excellent"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:84
 msgid "Somali"
 msgstr ""
@@ -2830,6 +3894,11 @@ msgstr ""
 msgid "Speech Recognition Setup Required"
 msgstr ""
 
+#: src/lib/parakeet.ts:152
+#: src/lib/whisper.ts:190
+msgid "Standard"
+msgstr ""
+
 #: src/components/DatabaseImport/LegacyDatabaseImport.tsx:222
 msgid "Start Fresh (No Import)"
 msgstr ""
@@ -2838,8 +3907,8 @@ msgstr ""
 msgid "Start recording"
 msgstr ""
 
-#: src/components/Sidebar/index.tsx:499
-#: src/components/Sidebar/index.tsx:817
+#: src/components/Sidebar/index.tsx:522
+#: src/components/Sidebar/index.tsx:779
 msgid "Start Recording"
 msgstr ""
 
@@ -2848,15 +3917,41 @@ msgstr ""
 msgid "Start recording to see live transcription"
 msgstr ""
 
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:395
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:408
 msgid "Start Retranscription"
+msgstr ""
+
+#: src/app/patient/page.tsx:166
+msgid "Start the first recording with the button above."
 msgstr ""
 
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:181
 msgid "Started"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:65
+#: src/contexts/RecordingStateContext.tsx:163
+msgid "Starting recording..."
+msgstr ""
+
+#: src/components/Patients/HighlightsCard.tsx:107
+msgid "Starting..."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:603
+msgid "Statement for the period (Word)"
+msgstr ""
+
+#: src/app/patient/page.tsx:347
+#: src/app/stats/page.tsx:67
+#: src/components/Sidebar/index.tsx:496
+msgid "Statistics"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:607
+msgid "Statistics are not available."
+msgstr ""
+
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:98
 msgid "Step"
 msgstr ""
 
@@ -2872,6 +3967,10 @@ msgstr ""
 msgid "Stop summary generation"
 msgstr ""
 
+#: src/contexts/RecordingStateContext.tsx:171
+msgid "Stopping recording..."
+msgstr ""
+
 #: src/components/RecordingControls.tsx:459
 msgid "Stopping..."
 msgstr ""
@@ -2880,7 +3979,7 @@ msgstr ""
 msgid "Success!"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:403
+#: src/components/BackupSettings.tsx:405
 msgid "Summaries"
 msgstr ""
 
@@ -2889,29 +3988,46 @@ msgstr ""
 msgid "Summarization Model"
 msgstr ""
 
-#: src/app/settings/page.tsx:23
+#: src/app/settings/page.tsx:24
+#: src/components/AISummary/index.tsx:532
 #: src/components/MeetingDetails/MeetingDetailsSplitView.tsx:14
 msgid "Summary"
 msgstr ""
 
-#: src/hooks/meeting-details/useCopyOperations.ts:185
+#: src/components/Patients/SessionWordButton.tsx:56
+msgid "Summary and transcript"
+msgstr ""
+
+#: src/hooks/meeting-details/useCopyOperations.ts:193
 msgid "Summary copied to clipboard"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:261
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:600
+msgid "Summary Engine"
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:288
 msgid "Summary generated successfully!"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:257
+#: src/hooks/meeting-details/useSummaryGeneration.ts:284
 msgid "Summary generated with fallback"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:544
-#: src/hooks/meeting-details/useSummaryGeneration.ts:566
+#: src/hooks/meeting-details/useSummaryGeneration.ts:269
+msgid "Summary generation completed without visible content. Please retry."
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:414
+msgid "Summary generation failed."
+msgstr ""
+
+#: src/hooks/meeting-details/useSummaryGeneration.ts:591
+#: src/hooks/meeting-details/useSummaryGeneration.ts:613
 msgid "Summary generation stopped"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:571
+#: src/hooks/meeting-details/useSummaryGeneration.ts:618
 msgid "Summary is already finishing"
 msgstr ""
 
@@ -2919,15 +4035,19 @@ msgstr ""
 msgid "Summary Language"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:161
+#: src/components/MeetingDetails/SummaryPanel.tsx:163
 msgid "Summary language saved on this device"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:492
+msgid "Summary model"
 msgstr ""
 
 #: src/components/SummaryModelSettings.tsx:122
 msgid "Summary Model Configuration"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:144
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:224
 msgid "Summary model download retry failed"
 msgstr ""
 
@@ -2939,11 +4059,23 @@ msgstr ""
 msgid "Summary settings Saved successfully"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:479
+msgid "Summary template"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:115
 msgid "Sundanese"
 msgstr ""
 
-#: src/app/layout.tsx:168
+#: src/services/patientService.ts:245
+msgid "Sunday"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:91
+msgid "Supervision / peer consultation"
+msgstr ""
+
+#: src/app/layout.tsx:173
 msgid "Supported formats: {v1}"
 msgstr ""
 
@@ -2989,6 +4121,10 @@ msgstr ""
 msgid "System Audio:"
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:36
+msgid "Systemic-relational"
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:106
 msgid "Tagalog"
 msgstr ""
@@ -3005,6 +4141,10 @@ msgstr ""
 msgid "Tamil"
 msgstr ""
 
+#: src/lib/clinicalApproaches.ts:52
+msgid "Targets, protocol phases, body reactions, resources and closure."
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:109
 msgid "Tatar"
 msgstr ""
@@ -3017,7 +4157,7 @@ msgstr ""
 msgid "Template"
 msgstr ""
 
-#: src/hooks/meeting-details/useTemplates.ts:36
+#: src/hooks/meeting-details/useTemplates.ts:52
 msgid "Template selected"
 msgstr ""
 
@@ -3025,8 +4165,36 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
+#: src/app/patient/page.tsx:285
+msgid "Text-only session"
+msgstr ""
+
+#: src/components/MeetingDetails/TextSessionPanel.tsx:63
+msgid "Text-only session: no audio. Write your notes, then generate the summary."
+msgstr ""
+
 #: src/components/LanguageSelection.tsx:47
 msgid "Thai"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:256
+msgid "The AI summarizes the last sessions you choose, to help you prepare the next one. It is a draft: read it before relying on it."
+msgstr ""
+
+#: src/components/ClinicalApproachPrompt.tsx:42
+msgid "The AI will write summaries and recaps from this perspective. You can change it any time in Settings, and choose a different one for each patient."
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:86
+msgid "The approach guides how the AI writes summaries and recaps. Each patient can use a different one (patient folder, AI settings)."
+msgstr ""
+
+#: src/hooks/useImportAudio.ts:131
+msgid "The audio was imported but could not be moved to the patient folder."
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:151
+msgid "The database is not encrypted yet. Close and reopen the app to finish the protection of your data."
 msgstr ""
 
 #: src/components/ParakeetModelManager.tsx:280
@@ -3034,11 +4202,15 @@ msgstr ""
 msgid "The download is still shutting down. Retry will be available when cleanup completes."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:435
+#: src/components/BackupSettings.tsx:437
 msgid "The file can be saved anywhere (computer, USB drive, Dropbox, Google Drive...). It stays unreadable without your master password, and the app never connects to those services."
 msgstr ""
 
-#: src/hooks/useImportAudio.ts:119
+#: src/components/Patients/PatientDialogs.tsx:78
+msgid "The folder was created, but the password could not be set: {error}"
+msgstr ""
+
+#: src/hooks/useImportAudio.ts:121
 msgid "The imported meeting was saved, but the default summary language was not applied."
 msgstr ""
 
@@ -3058,13 +4230,18 @@ msgstr ""
 msgid "The password"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:175
+#: src/services/appLockService.ts:15
+msgid "The password cannot be reset with the secret question on this installation. Use your password."
+msgstr ""
+
+#: src/components/Patients/PatientDialogs.tsx:131
+#: src/components/Patients/PatientDialogs.tsx:223
 msgid "The password locks this folder in the app. It does not yet encrypt the files on disk. If you forget it, this folder cannot be opened: there is no recovery."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:302
-#: src/components/Patients/PatientDialogs.tsx:135
-#: src/components/onboarding/steps/SecurityStep.tsx:38
+#: src/components/BackupSettings.tsx:303
+#: src/components/DataProtectionNotice.tsx:78
+#: src/components/Patients/PatientDialogs.tsx:58
 msgid "The password must have at least {MIN_PASSWORD_LENGTH} characters."
 msgstr ""
 
@@ -3072,25 +4249,74 @@ msgstr ""
 msgid "The patient folder was locked or no longer exists. You can move the session from the patient list."
 msgstr ""
 
+#: src/components/Patients/SessionPrice.tsx:36
+msgid "The price comes from the patient's Details tab."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:48
+msgid "The price is not valid. Use a number like 60 or 60,50."
+msgstr ""
+
 #: src/hooks/useTranscriptRecovery.ts:193
 msgid "The recovered meeting was saved, but the default summary language was not applied."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:540
+msgid "The right model is downloaded and activated automatically if needed, and I will tell you."
 msgstr ""
 
 #: src/hooks/useRecordingStop.ts:268
 msgid "The session was saved under \"No patient\""
 msgstr ""
 
-#: src/components/BackupSettings.tsx:306
+#: src/services/patientService.ts:170
+msgid "The sessions have no summary or transcript to use yet."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:491
+msgid "The structure of the summary for this patient's sessions. You can still change it in each session."
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:119
+msgid "The texts are instructions for the AI. General safety rules (no inventions, no diagnoses, risk reported faithfully) are always added."
+msgstr ""
+
+#: src/components/BackupSettings.tsx:307
+#: src/components/DataProtectionNotice.tsx:82
 #: src/components/LockScreen.tsx:59
-#: src/components/Patients/PatientDialogs.tsx:139
 msgid "The two passwords do not match."
+msgstr ""
+
+#: src/services/updateService.ts:59
+msgid "The update could not be installed. Your data is untouched."
+msgstr ""
+
+#: src/components/UpdateSettings.tsx:79
+msgid "The update is downloaded from GitHub, its signature is checked, and the app restarts. Your sessions, patients and settings are stored outside the app and are kept."
+msgstr ""
+
+#: src/components/ClinicalApproachSettings.tsx:78
+msgid "Therapeutic approaches"
+msgstr ""
+
+#: src/components/Patients/SessionWordButton.tsx:32
+msgid "There is nothing to export for this session yet."
 msgstr ""
 
 #: src/components/BetaSettings.tsx:26
 msgid "These features are still being tested. You may encounter issues, and we appreciate your feedback."
 msgstr ""
 
-#: src/services/patientService.ts:83
+#: src/components/Patients/PatientTabs.tsx:533
+msgid "They are added to the recap and to the summary of every session of this patient. The app does not add the patient's name to the text it sends to the model."
+msgstr ""
+
+#: src/app/patient/page.tsx:99
+msgid "This folder does not exist (anymore)."
+msgstr ""
+
+#: src/app/patient/page.tsx:298
+#: src/services/patientService.ts:166
 msgid "This folder is locked. Unlock it with its password first."
 msgstr ""
 
@@ -3099,19 +4325,61 @@ msgstr ""
 msgid "This may take a few minutes"
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:162
+#: src/components/MeetingDetails/SummaryPanel.tsx:164
 msgid "This meeting has no recording folder, so the preference cannot be written to meeting metadata."
+msgstr ""
+
+#: src/lib/dateRange.ts:46
+msgid "This month"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:259
+#: src/services/patientService.ts:169
+msgid "This patient has no sessions yet."
+msgstr ""
+
+#: src/lib/dateRange.ts:47
+msgid "This quarter"
+msgstr ""
+
+#: src/lib/dateRange.ts:49
+msgid "This year"
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:27
+msgid "Thoughts, emotions, behaviours, homework and measurable progress."
+msgstr ""
+
+#: src/services/patientService.ts:245
+msgid "Thursday"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:105
 msgid "Tibetan"
 msgstr ""
 
+#: src/app/stats/page.tsx:93
+#: src/components/Patients/PatientStatsView.tsx:141
+msgid "Time"
+msgstr ""
+
+#: src/components/BackupReminder.tsx:52
+msgid "Time for a backup?"
+msgstr ""
+
+#: src/components/Patients/DateRangePicker.tsx:47
+msgid "To"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:90
+msgid "To be paid"
+msgstr ""
+
 #: src/components/PermissionWarning.tsx:121
 msgid "To enable system audio on macOS:"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:367
+#: src/components/BackupSettings.tsx:369
 msgid "To open this backup you will need the master password you used today. Keep it in a safe place: without it the backup cannot be recovered."
 msgstr ""
 
@@ -3123,17 +4391,31 @@ msgstr ""
 msgid "Toggle Console"
 msgstr ""
 
+#: src/components/Patients/PatientStatsView.tsx:159
+msgid "Total"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:77
+msgid "Total time"
+msgstr ""
+
+#: src/app/stats/page.tsx:94
+#: src/components/Patients/PatientStatsView.tsx:80
+msgid "Total to date"
+msgstr ""
+
 #: src/components/TranscriptRecovery/TranscriptRecovery.tsx:208
 msgid "total)"
 msgstr ""
 
+#: src/app/_components/TranscriptPanel.tsx:80
+#: src/app/_components/TranscriptPanel.tsx:82
 #: src/components/MeetingDetails/MeetingDetailsSplitView.tsx:13
-#: src/components/SettingTabs.tsx:37
 msgid "Transcript"
 msgstr ""
 
 #: src/contexts/TranscriptContext.tsx:473
-#: src/hooks/meeting-details/useCopyOperations.ts:95
+#: src/hooks/meeting-details/useCopyOperations.ts:96
 msgid "Transcript copied to clipboard"
 msgstr ""
 
@@ -3145,11 +4427,16 @@ msgstr ""
 msgid "transcript segments (of"
 msgstr ""
 
-#: src/app/settings/page.tsx:22
+#: src/app/settings/page.tsx:23
 msgid "Transcription"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:359
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:592
+msgid "Transcription Engine"
+msgstr ""
+
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:424
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:447
 msgid "Transcription engine required"
 msgstr ""
 
@@ -3159,6 +4446,10 @@ msgstr ""
 
 #: src/components/LanguageSelection.tsx:160
 msgid "Transcription language set to {languageName}"
+msgstr ""
+
+#: src/lib/applyTranscriptionQuality.ts:63
+msgid "Transcription model active: {choice}"
 msgstr ""
 
 #: src/hooks/useRecordingStart.ts:140
@@ -3179,13 +4470,21 @@ msgstr ""
 msgid "Transcription will be optimized for"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:402
+#: src/components/Patients/PatientTabs.tsx:538
+msgid "Transcription: accuracy or speed"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:404
 msgid "Transcripts"
+msgstr ""
+
+#: src/components/Patients/ExportWordDialog.tsx:20
+msgid "Transcripts and written texts"
 msgstr ""
 
 #: src/components/About.tsx:22
 #: src/components/LockScreen.tsx:82
-#: src/components/Logo.tsx:26
+#: src/components/Logo.tsx:24
 msgid "Trascrivi Seduta"
 msgstr ""
 
@@ -3201,13 +4500,13 @@ msgstr ""
 msgid "Trascrivi Seduta needs access to your microphone to record meetings. No microphone devices were detected."
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:50
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:51
 msgid "Trascrivi Seduta requires that you download the Transcription & Summarization AI models for the software to work."
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:455
-#: src/components/MeetingDetails/RetranscribeDialog.tsx:414
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:483
+#: src/components/ImportAudio/ImportAudioDialog.tsx:466
+#: src/components/MeetingDetails/RetranscribeDialog.tsx:427
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:572
 msgid "Try Again"
 msgstr ""
 
@@ -3215,8 +4514,12 @@ msgstr ""
 msgid "Try different backends to find which works best for your system."
 msgstr ""
 
-#: src/components/AISummary/index.tsx:654
+#: src/components/AISummary/index.tsx:661
 msgid "Try generating a new summary."
+msgstr ""
+
+#: src/services/patientService.ts:245
+msgid "Tuesday"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:26
@@ -3225,6 +4528,10 @@ msgstr ""
 
 #: src/components/LanguageSelection.tsx:99
 msgid "Turkmen"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:455
+msgid "Turn it off to generate the summary only when you ask for it."
 msgstr ""
 
 #: src/components/AISummary/Block.tsx:254
@@ -3247,11 +4554,22 @@ msgstr ""
 msgid "Unable to start recording. Please check your audio device settings and try again."
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:265
+#: src/components/Patients/PatientStatsView.tsx:56
+msgid "Under 30 min"
+msgstr ""
+
+#: src/hooks/useRecordingStop.ts:363
+#: src/hooks/useRecordingStop.ts:365
+#: src/hooks/useRecordingStop.ts:379
+msgid "Unknown error"
+msgstr ""
+
+#: src/app/patient/page.tsx:301
+#: src/components/Patients/PatientDialogs.tsx:313
 msgid "Unlock"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:248
+#: src/components/Patients/PatientDialogs.tsx:296
 msgid "Unlock folder"
 msgstr ""
 
@@ -3259,8 +4577,20 @@ msgstr ""
 msgid "Unlock to edit"
 msgstr ""
 
+#: src/components/LockScreen.tsx:114
+msgid "Unlocking and opening your protected data. It can take a few seconds."
+msgstr ""
+
 #: src/components/RecordingControls.tsx:123
 msgid "Update Audio Device Selection"
+msgstr ""
+
+#: src/services/updateService.ts:55
+msgid "Update installed. Restarting..."
+msgstr ""
+
+#: src/components/UpdateSettings.tsx:48
+msgid "Updates"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:48
@@ -3271,11 +4601,15 @@ msgstr ""
 msgid "US compliance required"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:339
+msgid "Use a concise, neutral tone."
+msgstr ""
+
 #: src/components/About.tsx:43
 msgid "Use Any Model"
 msgstr ""
 
-#: src/components/Patients/PatientDialogs.tsx:69
+#: src/components/Patients/PatientDialogs.tsx:95
 msgid "Use the name or an initials code, as you prefer."
 msgstr ""
 
@@ -3284,24 +4618,36 @@ msgstr ""
 msgid "Using"
 msgstr ""
 
-#: src/hooks/meeting-details/useTemplates.ts:37
+#: src/hooks/meeting-details/useTemplates.ts:53
 msgid "Using \"{templateName}\" template for summary generation"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:353
+#: src/hooks/meeting-details/useSummaryGeneration.ts:380
 msgid "Using {v1}/{v2}"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:33
+#: src/hooks/meeting-details/useSummaryGeneration.ts:39
 msgid "Using Auto for this generation."
 msgstr ""
 
-#: src/components/MeetingDetails/SummaryPanel.tsx:129
+#: src/components/MeetingDetails/SummaryPanel.tsx:131
 msgid "Using Auto until meeting metadata can be read."
 msgstr ""
 
 #: src/components/ModelSettingsModal.tsx:653
 msgid "Using:"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:74
+msgid "Usual day"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:68
+msgid "Usual day and time of the sessions, price, contacts and a short note."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:88
+msgid "Usual time"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:95
@@ -3312,27 +4658,45 @@ msgstr ""
 msgid "Validating speech recognition..."
 msgstr ""
 
-#: src/components/ImportAudio/ImportAudioDialog.tsx:310
+#: src/components/ImportAudio/ImportAudioDialog.tsx:315
 msgid "Validating..."
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:57
+msgid "Values, acceptance, defusion and committed action."
+msgstr ""
+
+#: src/components/UpdateChecker.tsx:22
+#: src/components/UpdateSettings.tsx:64
+msgid "Version {version} is available"
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:360
+msgid "very slow, top quality"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:36
 msgid "Vietnamese"
 msgstr ""
 
-#: src/components/PreferenceSettings.tsx:187
+#: src/app/page.tsx:131
+msgid "View"
+msgstr ""
+
+#: src/components/PreferenceSettings.tsx:190
 msgid "View and access where Trascrivi Seduta stores your data"
 msgstr ""
 
-#: src/app/page.tsx:133
+#: src/app/record/page.tsx:133
+#: src/hooks/useRecordingStop.ts:342
 msgid "View Meeting"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:572
+#: src/hooks/meeting-details/useSummaryGeneration.ts:619
 msgid "Waiting for the latest result."
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:423
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:512
 msgid "Waiting..."
 msgstr ""
 
@@ -3346,6 +4710,14 @@ msgstr ""
 
 #: src/app/feedback/page.tsx:38
 msgid "We kindly invite you to take part and collaborate: every suggestion, report or translation proposal is valuable."
+msgstr ""
+
+#: src/services/patientService.ts:245
+msgid "Wednesday"
+msgstr ""
+
+#: src/components/Patients/PatientStatsView.tsx:108
+msgid "week of {day}"
 msgstr ""
 
 #: src/components/DatabaseImport/LegacyDatabaseImport.tsx:123
@@ -3369,7 +4741,7 @@ msgstr ""
 msgid "What makes Trascrivi Seduta different"
 msgstr ""
 
-#: src/components/BackupSettings.tsx:399
+#: src/components/BackupSettings.tsx:401
 msgid "What to include"
 msgstr ""
 
@@ -3377,8 +4749,28 @@ msgstr ""
 msgid "When disabled, beta features will be hidden. Your existing meetings remain unaffected."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:416
+#: src/components/ClinicalApproachPrompt.tsx:40
+msgid "Which approach do you work with?"
+msgstr ""
+
+#: src/components/BackupSettings.tsx:418
 msgid "Which patients and sessions"
+msgstr ""
+
+#: src/components/ImportAudio/PreferredModelNotice.tsx:30
+msgid "Whisper large-v3 is ready."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:49
+msgid "Whisper large-v3 quantized: a good balance between quality and speed."
+msgstr ""
+
+#: src/lib/transcriptionChoice.ts:40
+msgid "Whisper large-v3-turbo: very accurate, also in Italian."
+msgstr ""
+
+#: src/lib/clinicalApproaches.ts:82
+msgid "Who attended, each person's position, interaction cycle and tasks."
 msgstr ""
 
 #: src/components/BluetoothPlaybackWarning.tsx:78
@@ -3389,8 +4781,18 @@ msgstr ""
 msgid "with a size of"
 msgstr ""
 
+#: src/components/Patients/PatientTabs.tsx:301
+msgid "With many sessions each one is shortened to fit the model: the recap will be less detailed."
+msgstr ""
+
 #: src/components/onboarding/steps/SecurityStep.tsx:155
 msgid "Without a password the app opens directly. If you forget it and also lose the secret answer, you will no longer be able to unlock the app."
+msgstr ""
+
+#: src/app/_components/TranscriptPanel.tsx:88
+#: src/components/AISummary/index.tsx:703
+#: src/components/MeetingDetails/SummaryUpdaterButtonGroup.tsx:75
+msgid "Word"
 msgstr ""
 
 #: src/components/About.tsx:51
@@ -3405,31 +4807,46 @@ msgstr ""
 msgid "Would you like to import your previous meetings, transcripts, and summaries?"
 msgstr ""
 
+#: src/components/DataProtectionNotice.tsx:86
 #: src/components/onboarding/steps/SecurityStep.tsx:41
 msgid "Write a secret question (at least 5 characters)."
 msgstr ""
 
+#: src/components/DataProtectionNotice.tsx:90
 #: src/components/onboarding/steps/SecurityStep.tsx:42
 msgid "Write the answer to the secret question."
 msgstr ""
 
+#: src/components/MeetingDetails/TextSessionPanel.tsx:74
+msgid "Write the notes of this session here..."
+msgstr ""
+
+#: src/components/Patients/PatientTabs.tsx:208
+msgid "Write your notes here..."
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:66
 #: src/components/LockScreen.tsx:67
 msgid "Wrong answer."
 msgstr ""
 
-#: src/components/BackupSettings.tsx:75
-#: src/services/patientService.ts:84
+#: src/components/BackupSettings.tsx:76
+#: src/services/patientService.ts:167
 msgid "Wrong password."
 msgstr ""
 
 #: src/components/LockScreen.tsx:34
-#: src/components/Patients/PatientDialogs.tsx:130
-#: src/components/Patients/PatientDialogs.tsx:235
+#: src/components/Patients/PatientDialogs.tsx:178
+#: src/components/Patients/PatientDialogs.tsx:283
 msgid "Wrong password. After a few mistakes the wait gets longer."
 msgstr ""
 
 #: src/components/DatabaseImport/HomebrewDatabaseDetector.tsx:130
 msgid "Yes, Import"
+msgstr ""
+
+#: src/components/Patients/PatientDialogs.tsx:124
+msgid "Yes, protect it with its own password"
 msgstr ""
 
 #: src/components/LanguageSelection.tsx:93
@@ -3440,28 +4857,40 @@ msgstr ""
 msgid "Yoruba"
 msgstr ""
 
-#: src/components/onboarding/steps/SetupOverviewStep.tsx:75
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:108
 msgid "You can also use Ollama to generate summaries, from the settings."
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:530
+#: src/components/onboarding/steps/SetupOverviewStep.tsx:85
+msgid "You can change this later in Settings."
+msgstr ""
+
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:621
 msgid "You can continue while this finishes"
 msgstr ""
 
-#: src/hooks/meeting-details/useSummaryGeneration.ts:545
-#: src/hooks/meeting-details/useSummaryGeneration.ts:567
+#: src/hooks/meeting-details/useSummaryGeneration.ts:592
+#: src/hooks/meeting-details/useSummaryGeneration.ts:614
 msgid "You can generate a new summary anytime"
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:375
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:463
 msgid "You can start using the app. Recording will be available once speech recognition is ready."
 msgstr ""
 
-#: src/components/onboarding/steps/DownloadProgressStep.tsx:494
+#: src/components/onboarding/steps/DownloadProgressStep.tsx:583
 msgid "You can start using Trascrivi Seduta after downloading the Transcription Engine."
 msgstr ""
 
-#: src/app/layout.tsx:130
+#: src/components/Patients/PatientTabs.tsx:103
+msgid "You had written: \"{text}\". Check day and time above and save."
+msgstr ""
+
+#: src/components/UpdateSettings.tsx:60
+msgid "You have the latest version."
+msgstr ""
+
+#: src/app/layout.tsx:135
 msgid "You need to finish onboarding before you can start recording."
 msgstr ""
 
@@ -3473,11 +4902,35 @@ msgstr ""
 msgid "Your data & AI processing workflow can now stay within your premise. No cloud, no leaks."
 msgstr ""
 
+#: src/components/DataProtectionNotice.tsx:160
+msgid "Your data is not encrypted."
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:178
+msgid "Your data is now encrypted"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:99
+msgid "Your data is now encrypted."
+msgstr ""
+
 #: src/components/onboarding/steps/WelcomeStep.tsx:14
 msgid "Your data never leaves your device"
 msgstr ""
 
 #: src/components/PermissionWarning.tsx:103
 msgid "Your microphone is connected and powered on"
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:48
+msgid "Your recordings are now protected."
+msgstr ""
+
+#: src/components/DataProtectionNotice.tsx:128
+msgid "Your sessions and recordings are not encrypted yet. Choose a master password: it will encrypt the database and the recordings. If you forget both the password and the secret answer, your data cannot be recovered."
+msgstr ""
+
+#: src/components/UpdateChecker.tsx:23
+msgid "Your sessions and settings are kept when you update."
 msgstr ""
 

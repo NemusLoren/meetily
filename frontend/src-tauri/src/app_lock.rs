@@ -1,7 +1,7 @@
 //! Blocco di avvio con password master (facoltativa).
 //!
-//! IMPORTANTE: in questa versione la password **blocca l'accesso all'interfaccia**,
-//! ma NON cifra ancora i file di database e audio. La cifratura vera è prevista in una fase successiva.
+//! La password master blocca l'accesso all'interfaccia **e** protegge la chiave con cui sono cifrati
+//! database e file delle sedute (vedi `keystore.rs` e `data_protection.rs`).
 //!
 //! Password e risposta alla domanda segreta sono salvate solo come hash Argon2id
 //! (mai in chiaro) in `app-lock.json` nella cartella dati dell'app.
@@ -9,6 +9,7 @@
 use argon2::password_hash::rand_core::OsRng;
 use argon2::password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString};
 use argon2::Argon2;
+use crate::{data_protection, keystore};
 use log::{info, warn};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
@@ -197,7 +198,14 @@ pub async fn app_lock_question<R: Runtime>(app: AppHandle<R>) -> Result<Option<S
     Ok(read_lock(&app)?.map(|l| l.question))
 }
 
+fn app_dir<R: Runtime>(app: &AppHandle<R>) -> Result<PathBuf, String> {
+    app.path()
+        .app_data_dir()
+        .map_err(|_| "Impossibile trovare la cartella dei dati dell'app.".to_string())
+}
+
 /// Imposta la password master e la domanda segreta. Rifiutato se un blocco esiste già.
+/// Crea anche la chiave dati: dopo questo passo database e file della sedute sono cifrati.
 #[tauri::command]
 pub async fn app_lock_setup<R: Runtime>(
     app: AppHandle<R>,
@@ -212,27 +220,34 @@ pub async fn app_lock_setup<R: Runtime>(
     validate_password(&password)?;
     let (question, answer) = validate_question_answer(&question, &answer)?;
 
-    let (password_hash, answer_hash) = tokio::task::spawn_blocking(move || {
-        Ok::<_, String>((hash_secret(&password)?, hash_secret(&answer)?))
-    })
-    .await
-    .map_err(|_| "Errore interno durante la protezione della password.".to_string())??;
+    let (password_hash, answer_hash, keys, keyfile) = {
+        let (pw, ans) = (password.clone(), answer.clone());
+        tokio::task::spawn_blocking(move || {
+            let keys = keystore::DataKeys::generate();
+            let keyfile = keystore::create_keyfile(&keys, &pw, Some(&ans))
+                .map_err(|_| "Errore interno durante la protezione dei dati.".to_string())?;
+            Ok::<_, String>((hash_secret(&pw)?, hash_secret(&ans)?, keys, keyfile))
+        })
+        .await
+        .map_err(|_| "Errore interno durante la protezione della password.".to_string())??
+    };
 
-    write_lock(
-        &app,
-        &LockFile {
-            version: 1,
-            password_hash,
-            question,
-            answer_hash,
-        },
-    )?;
+    // Prima il blocco, poi la chiave: se l'app si chiude in mezzo, al prossimo sblocco la chiave
+    // viene creata e i dati convertiti (mai dati cifrati senza chiave).
+    write_lock(&app, &LockFile { version: 1, password_hash, question, answer_hash })?;
+    let dir = app_dir(&app)?;
+    keystore::write_keyfile(&dir, &keyfile).map_err(|_| "Impossibile salvare la chiave dei dati.".to_string())?;
+    let keys = keystore::install(keys);
+    if let Err(e) = data_protection::finish_unlock(&app, &keys).await {
+        // non si annulla l'impostazione: la conversione riprende al prossimo sblocco
+        warn!("Protezione dei dati da completare: {e}");
+    }
     register_success(&state); // dopo l'impostazione la sessione corrente resta sbloccata
-    info!("Password master impostata");
+    info!("Password master impostata e dati protetti");
     Ok(())
 }
 
-/// Verifica la password. `Ok(true)` sblocca la sessione.
+/// Verifica la password. `Ok(true)` sblocca la sessione e apre i dati cifrati.
 #[tauri::command]
 pub async fn app_lock_verify<R: Runtime>(
     app: AppHandle<R>,
@@ -240,20 +255,63 @@ pub async fn app_lock_verify<R: Runtime>(
     password: String,
 ) -> Result<bool, String> {
     let lock = read_lock(&app)?.ok_or("Nessuna password master impostata.".to_string())?;
+    let dir = app_dir(&app)?;
+    let keyfile = keystore::read_keyfile(&dir).map_err(|_| "Il file delle chiavi non è valido.".to_string())?;
     throttle(&state).await;
-    let ok = tokio::task::spawn_blocking(move || verify_secret(&password, &lock.password_hash))
+
+    if let Some(kf) = keyfile {
+        // la password è giusta se riesce ad aprire la chiave dati
+        let pw = password.clone();
+        let unlocked = tokio::task::spawn_blocking(move || keystore::unlock_with_password(&kf, &pw))
+            .await
+            .map_err(|_| "Errore interno durante la verifica.".to_string())?;
+        return match unlocked {
+            Ok(keys) => {
+                let keys = keystore::install(keys);
+                data_protection::finish_unlock(&app, &keys).await?;
+                register_success(&state);
+                Ok(true)
+            }
+            Err(keystore::KeyError::Wrong) => {
+                register_failure(&state);
+                warn!("Tentativo di sblocco non riuscito");
+                Ok(false)
+            }
+            Err(_) => Err("Il file delle chiavi non è valido.".to_string()),
+        };
+    }
+
+    // Installazione precedente alla cifratura: la password si controlla con l'hash; se è giusta si crea
+    // subito la chiave dati e si convertono i dati esistenti.
+    let (pw, hash) = (password.clone(), lock.password_hash.clone());
+    let ok = tokio::task::spawn_blocking(move || verify_secret(&pw, &hash))
         .await
         .map_err(|_| "Errore interno durante la verifica.".to_string())?;
-    if ok {
-        register_success(&state);
-    } else {
+    if !ok {
         register_failure(&state);
         warn!("Tentativo di sblocco non riuscito");
+        return Ok(false);
     }
-    Ok(ok)
+    let pw = password.clone();
+    let (keys, keyfile) = tokio::task::spawn_blocking(move || {
+        let keys = keystore::DataKeys::generate();
+        keystore::create_keyfile(&keys, &pw, None)
+            .map(|kf| (keys, kf))
+            .map_err(|_| "Errore interno durante la protezione dei dati.".to_string())
+    })
+    .await
+    .map_err(|_| "Errore interno durante la protezione dei dati.".to_string())??;
+    keystore::write_keyfile(&dir, &keyfile).map_err(|_| "Impossibile salvare la chiave dei dati.".to_string())?;
+    let keys = keystore::install(keys);
+    if let Err(e) = data_protection::finish_unlock(&app, &keys).await {
+        warn!("Protezione dei dati da completare: {e}");
+    }
+    register_success(&state);
+    info!("Dati esistenti protetti con la password master");
+    Ok(true)
 }
 
-/// Reimposta la password rispondendo alla domanda segreta. I dati non vengono toccati.
+/// Reimposta la password rispondendo alla domanda segreta. I dati restano cifrati con la stessa chiave.
 #[tauri::command]
 pub async fn app_lock_reset<R: Runtime>(
     app: AppHandle<R>,
@@ -263,25 +321,99 @@ pub async fn app_lock_reset<R: Runtime>(
 ) -> Result<bool, String> {
     let mut lock = read_lock(&app)?.ok_or("Nessuna password master impostata.".to_string())?;
     validate_password(&new_password)?;
+    let dir = app_dir(&app)?;
+    let keyfile = keystore::read_keyfile(&dir).map_err(|_| "Il file delle chiavi non è valido.".to_string())?;
     throttle(&state).await;
+    let answer = normalize_answer(&answer);
 
+    let Some(kf) = keyfile else {
+        // installazione precedente alla cifratura: nessun dato cifrato, basta l'hash della risposta
+        let answer_hash = lock.answer_hash.clone();
+        let ok = tokio::task::spawn_blocking(move || verify_secret(&answer, &answer_hash))
+            .await
+            .map_err(|_| "Errore interno durante la verifica.".to_string())?;
+        if !ok {
+            register_failure(&state);
+            warn!("Risposta segreta errata");
+            return Ok(false);
+        }
+        lock.password_hash = tokio::task::spawn_blocking(move || hash_secret(&new_password))
+            .await
+            .map_err(|_| "Errore interno durante la protezione della password.".to_string())??;
+        write_lock(&app, &lock)?;
+        info!("Password master reimpostata con la domanda segreta");
+        return Ok(true);
+    };
+
+    if !keystore::has_answer(&kf) {
+        return Err("RESET_UNAVAILABLE".to_string());
+    }
+    let new_pw = new_password.clone();
+    let result = tokio::task::spawn_blocking(move || {
+        let keys = keystore::unlock_with_answer(&kf, &answer)?;
+        let next = keystore::rewrap_password(&kf, &keys, &new_pw)?;
+        Ok::<_, keystore::KeyError>((keys, next))
+    })
+    .await
+    .map_err(|_| "Errore interno durante la verifica.".to_string())?;
+    let (keys, next) = match result {
+        Ok(v) => v,
+        Err(keystore::KeyError::Wrong) => {
+            register_failure(&state);
+            warn!("Risposta segreta errata");
+            return Ok(false);
+        }
+        Err(_) => return Err("Il file delle chiavi non è valido.".to_string()),
+    };
+
+    let np = new_password.clone();
+    lock.password_hash = tokio::task::spawn_blocking(move || hash_secret(&np))
+        .await
+        .map_err(|_| "Errore interno durante la protezione della password.".to_string())??;
+    // prima la chiave (la password nuova apre i dati), poi l'hash
+    keystore::write_keyfile(&dir, &next).map_err(|_| "Impossibile salvare la nuova password.".to_string())?;
+    write_lock(&app, &lock)?;
+    let keys = keystore::install(keys);
+    data_protection::finish_unlock(&app, &keys).await?;
+    register_success(&state);
+    info!("Password master reimpostata con la domanda segreta");
+    Ok(true)
+}
+
+/// Per chi aveva già una password prima della cifratura: conferma la risposta segreta e abilita
+/// la reimpostazione della password senza perdere i dati.
+#[tauri::command]
+pub async fn data_protection_set_answer<R: Runtime>(
+    app: AppHandle<R>,
+    state: State<'_, AppLockState>,
+    answer: String,
+) -> Result<bool, String> {
+    if !*state.unlocked.lock().unwrap_or_else(|e| e.into_inner()) {
+        return Err("Sblocca prima l'app.".to_string());
+    }
+    let lock = read_lock(&app)?.ok_or("Nessuna password master impostata.".to_string())?;
+    let dir = app_dir(&app)?;
+    let kf = keystore::read_keyfile(&dir)
+        .map_err(|_| "Il file delle chiavi non è valido.".to_string())?
+        .ok_or("La protezione dei dati non è attiva.".to_string())?;
+    let keys = keystore::current().ok_or("Sblocca prima l'app.".to_string())?;
+    throttle(&state).await;
     let answer = normalize_answer(&answer);
     let answer_hash = lock.answer_hash.clone();
-    let ok = tokio::task::spawn_blocking(move || verify_secret(&answer, &answer_hash))
+    let a2 = answer.clone();
+    let ok = tokio::task::spawn_blocking(move || verify_secret(&a2, &answer_hash))
         .await
         .map_err(|_| "Errore interno durante la verifica.".to_string())?;
     if !ok {
         register_failure(&state);
-        warn!("Risposta segreta errata");
         return Ok(false);
     }
-
-    lock.password_hash = tokio::task::spawn_blocking(move || hash_secret(&new_password))
+    let next = tokio::task::spawn_blocking(move || keystore::set_answer(&kf, &keys, &answer))
         .await
-        .map_err(|_| "Errore interno durante la protezione della password.".to_string())??;
-    write_lock(&app, &lock)?;
-    register_success(&state);
-    info!("Password master reimpostata con la domanda segreta");
+        .map_err(|_| "Errore interno durante la protezione dei dati.".to_string())?
+        .map_err(|_| "Errore interno durante la protezione dei dati.".to_string())?;
+    keystore::write_keyfile(&dir, &next).map_err(|_| "Impossibile salvare la chiave dei dati.".to_string())?;
+    *state.failed_attempts.lock().unwrap_or_else(|e| e.into_inner()) = 0;
     Ok(true)
 }
 

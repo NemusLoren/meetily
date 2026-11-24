@@ -46,7 +46,15 @@ pub mod ollama;
 pub mod onboarding;
 pub mod app_lock;
 pub mod backup;
+pub mod data_protection;
+pub mod keystore;
+pub mod patient_recap;
+pub mod patient_export;
+pub mod patient_highlights;
+pub mod patient_stats;
+pub mod secure_file;
 pub mod patients;
+pub mod updates;
 pub mod parakeet_engine;
 pub mod state;
 pub mod summary;
@@ -243,9 +251,9 @@ mod onnx_runtime_tests {
     }
 }
 
-// Global language preference storage (default to "auto-translate" for automatic translation to English)
+// Lingua di trascrizione in uso: italiano finché l'interfaccia non ne sincronizza un'altra
 static LANGUAGE_PREFERENCE: std::sync::LazyLock<StdMutex<String>> =
-    std::sync::LazyLock::new(|| StdMutex::new("auto-translate".to_string()));
+    std::sync::LazyLock::new(|| StdMutex::new("it".to_string()));
 
 #[derive(Debug, Deserialize)]
 struct RecordingArgs {
@@ -394,7 +402,8 @@ fn get_transcription_status() -> TranscriptionStatus {
 
 #[tauri::command]
 fn read_audio_file(file_path: String) -> Result<Vec<u8>, String> {
-    match std::fs::read(&file_path) {
+    // i file delle sedute possono essere cifrati: si restituiscono sempre in chiaro
+    match secure_file::read_all(std::path::Path::new(&file_path)) {
         Ok(data) => Ok(data),
         Err(e) => Err(format!("Failed to read audio file: {}", e)),
     }
@@ -568,6 +577,7 @@ pub fn run() {
         .plugin(tauri_plugin_log::Builder::new().skip_logger().build())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(whisper_engine::parallel_commands::ParallelProcessorState::new())
         .manage(Arc::new(RwLock::new(
             None::<notifications::manager::NotificationManager<tauri::Wry>>,
@@ -903,7 +913,32 @@ pub fn run() {
             app_lock::app_lock_setup,
             app_lock::app_lock_verify,
             app_lock::app_lock_reset,
+            updates::updates_open_download_page,
+            app_lock::data_protection_set_answer,
+            data_protection::data_protection_status,
             patients::patients_list,
+            patients::patient_get_profile,
+            patients::patient_update_details,
+            patients::meeting_set_price,
+            patients::meeting_set_paid,
+            patients::text_session_create,
+            patients::text_session_get,
+            patients::text_session_set,
+            patients::patient_set_ai_options,
+            patients::meeting_patient_ai_settings,
+            patient_stats::patient_stats,
+            patient_stats::stats_overview,
+            patients::patient_set_clinical_notes,
+            patients::patient_set_ai_prompt,
+            patients::meeting_patient_ai_prompt,
+            patient_recap::patient_ai_recap,
+            patient_export::patient_export_word,
+            patient_export::export_word_document,
+            patient_highlights::patient_highlights_list,
+            patient_highlights::patient_highlight_delete,
+            patient_highlights::patient_highlights_generate,
+            patient_export::meeting_export_word,
+            patient_export::patient_export_statement,
             patients::patient_create,
             patients::patient_update,
             patients::patient_set_archived,

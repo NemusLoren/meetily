@@ -557,7 +557,21 @@ fn write_backup<R: Runtime>(
     for (i, (id, path)) in audio_plan.iter().enumerate() {
         emit(app, "audio", i as u64, total);
         let name = path.file_name().and_then(|n| n.to_str()).ok_or("Nome file non valido")?;
-        tar.append_path_with_name(path, format!("audio/{id}/{name}"))
+        // i file audio sono cifrati sul disco: nel backup entrano decifrati (il backup è cifrato a sua volta)
+        let size = crate::secure_file::plain_len(path).map_err(|e| format!("Impossibile leggere un file audio: {e}"))?;
+        let reader = crate::secure_file::open_reader(path).map_err(|e| format!("Impossibile leggere un file audio: {e}"))?;
+        let mut header = tar::Header::new_gnu();
+        header.set_size(size);
+        header.set_mode(0o644);
+        header.set_mtime(
+            fs::metadata(path)
+                .and_then(|m| m.modified())
+                .ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map(|d| d.as_secs())
+                .unwrap_or(0),
+        );
+        tar.append_data(&mut header, format!("audio/{id}/{name}"), reader)
             .map_err(|e| format!("Impossibile aggiungere un file audio: {e}"))?;
     }
     emit(app, "finalizing", 0, 1);
@@ -802,6 +816,12 @@ fn extract_backup<R: Runtime>(
                         .open(folder.join(file_name))
                         .map_err(|e| format!("Impossibile scrivere un file audio: {e}"))?;
                     std::io::copy(&mut entry, &mut out).map_err(|e| io_message(&e))?;
+                    drop(out);
+                    // il file ripristinato viene cifrato con la chiave di questo computer
+                    if crate::secure_file::encryption_active() {
+                        crate::secure_file::encrypt_file_in_place(&folder.join(file_name))
+                            .map_err(|e| format!("Impossibile proteggere un file audio: {e}"))?;
+                    }
                     audio_files += 1;
                     emit(app, "audio", audio_files as u64, 0);
                 }

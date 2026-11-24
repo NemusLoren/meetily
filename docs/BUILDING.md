@@ -381,6 +381,7 @@ The application will be built with Metal GPU acceleration automatically.
 - **pnpm:** Install version 9.15.9 with `npm install -g pnpm@9.15.9`.
 - **Visual Studio Build Tools:** Install the "Desktop development with C++" workload from the Visual Studio Installer.
 - **CMake:** Download and install from [cmake.org](https://cmake.org/download/).
+- **Perl** (e NASM): servono per compilare OpenSSL incluso in SQLCipher (database cifrato). Su Windows installa [Strawberry Perl](https://strawberryperl.com/) e [NASM](https://www.nasm.us/). Su macOS e Linux Perl e `make` sono già presenti.
 
 ### 2. Build and Run
 

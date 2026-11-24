@@ -96,7 +96,7 @@ export function TranscriptRecovery({
   const handleDelete = async () => {
     if (!selectedMeetingId) return;
 
-    if (!confirm('Are you sure you want to delete this meeting? This cannot be undone.')) {
+    if (!confirm(t("Are you sure you want to delete this meeting? This cannot be undone."))) {
       return;
     }
 

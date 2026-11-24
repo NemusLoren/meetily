@@ -4,6 +4,7 @@ import { BlockNoteSummaryViewRef } from '@/components/AISummary/BlockNoteSummary
 import { toast } from 'sonner';
 import Analytics from '@/lib/analytics';
 import { invoke as invokeTauri } from '@tauri-apps/api/core';
+import { exportToWord } from '@/lib/exportWord';
 import { hasVisibleSummaryContent } from '@/lib/summary-content';
 
 import { t } from '@/i18n';
@@ -65,7 +66,7 @@ export function useCopyOperations({
     const allTranscripts = await fetchAllTranscripts(meeting.id);
 
     if (!allTranscripts.length) {
-      const error_msg = 'No transcripts available to copy';
+      const error_msg = t("No transcripts available to copy");
       console.log(error_msg);
       toast.error(error_msg);
       return;
@@ -106,34 +107,29 @@ export function useCopyOperations({
     });
   }, [meeting, meetingTitle, fetchAllTranscripts]);
 
-  // Copy summary to clipboard
-  const handleCopySummary = useCallback(async () => {
-    if (!hasVisibleSummaryContent(aiSummary)) {
-      toast.error(t("No summary content available to copy"));
-      return;
-    }
-    try {
+  // Testo del riassunto in Markdown (dall'editor, o dai dati salvati)
+  const getSummaryMarkdown = useCallback(async (): Promise<string> => {
       let summaryMarkdown = '';
 
-      console.log('🔍 Copy Summary - Starting...');
+      // console.log('🔍 Copy Summary - Starting...');
 
       // Try to get markdown from BlockNote editor first
       if (blockNoteSummaryRef.current?.getMarkdown) {
-        console.log('📝 Trying to get markdown from ref...');
+        // console.log('📝 Trying to get markdown from ref...');
         summaryMarkdown = await blockNoteSummaryRef.current.getMarkdown();
-        console.log('📝 Got markdown from ref, length:', summaryMarkdown.length);
+        // console.log('📝 Got markdown from ref, length:', summaryMarkdown.length);
       }
 
       // Fallback: Check if aiSummary has markdown property
       if (!summaryMarkdown && aiSummary && typeof aiSummary.markdown === 'string') {
-        console.log('📝 Using markdown from aiSummary');
+        // console.log('📝 Using markdown from aiSummary');
         summaryMarkdown = aiSummary.markdown;
-        console.log('📝 Markdown from aiSummary, length:', summaryMarkdown.length);
+        // console.log('📝 Markdown from aiSummary, length:', summaryMarkdown.length);
       }
 
       // Fallback: Check for legacy format
       if (!summaryMarkdown && aiSummary) {
-        console.log('📝 Converting legacy format to markdown');
+        // console.log('📝 Converting legacy format to markdown');
         const sections = Object.entries(aiSummary)
           .filter(([key]) => {
             // Skip non-section keys
@@ -152,8 +148,20 @@ export function useCopyOperations({
           .filter(s => s.trim())
           .join('\n\n');
         summaryMarkdown = sections;
-        console.log('📝 Converted legacy format, length:', summaryMarkdown.length);
+        // console.log('📝 Converted legacy format, length:', summaryMarkdown.length);
       }
+
+      return summaryMarkdown;
+  }, [aiSummary, blockNoteSummaryRef]);
+
+  // Copy summary to clipboard
+  const handleCopySummary = useCallback(async () => {
+    if (!hasVisibleSummaryContent(aiSummary)) {
+      toast.error(t("No summary content available to copy"));
+      return;
+    }
+    try {
+      const summaryMarkdown = await getSummaryMarkdown();
 
       // If still no summary content, show message
       if (!summaryMarkdown.trim()) {
@@ -193,10 +201,37 @@ export function useCopyOperations({
       console.error('❌ Failed to copy summary:', error);
       toast.error(t("Failed to copy summary"));
     }
-  }, [aiSummary, meetingTitle, meeting, blockNoteSummaryRef]);
+  }, [aiSummary, meetingTitle, meeting, getSummaryMarkdown]);
+
+  const handleExportSummaryWord = useCallback(async () => {
+    if (!hasVisibleSummaryContent(aiSummary)) {
+      toast.error(t("No summary content available to copy"));
+      return;
+    }
+    const markdown = (await getSummaryMarkdown()).trim();
+    if (!markdown) {
+      toast.error(t("No summary content available to copy"));
+      return;
+    }
+    const title = meetingTitle ?? meeting?.title ?? '';
+    await exportToWord(title, [{ markdown }], title || 'Riassunto');
+  }, [aiSummary, meetingTitle, meeting, getSummaryMarkdown]);
+
+  const handleExportTranscriptWord = useCallback(async () => {
+    const all = await fetchAllTranscripts(meeting.id);
+    if (!all.length) {
+      toast.error(t("No transcript available"));
+      return;
+    }
+    const title = meetingTitle ?? meeting?.title ?? '';
+    const text = all.map((row) => row.text.trim()).filter(Boolean).join('\n');
+    await exportToWord(title, [{ heading: t("Transcript"), text }], `${title || 'Trascrizione'}`);
+  }, [meeting, meetingTitle, fetchAllTranscripts]);
 
   return {
     handleCopyTranscript,
     handleCopySummary,
+    handleExportSummaryWord,
+    handleExportTranscriptWord,
   };
 }

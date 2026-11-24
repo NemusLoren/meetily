@@ -7,7 +7,7 @@
 //! mai salvata né registrata nei log. Il throttling dei tentativi è lo stesso di `app_lock.rs`.
 
 use crate::app_lock::{hash_secret, throttle_delay, validate_password, verify_secret};
-use crate::database::repositories::patient::{PatientRow, PatientsRepository, PatientsTree};
+use crate::database::repositories::patient::{PatientProfile, PatientRow, PatientsRepository, PatientsTree};
 use crate::state::AppState;
 use log::{info, warn};
 use serde::Serialize;
@@ -158,6 +158,202 @@ pub async fn patient_update(
 ) -> Result<(), String> {
     ensure_open(state.db_manager.pool(), &lock, &id).await?;
     PatientsRepository::update(state.db_manager.pool(), &id, &name, notes).await
+}
+
+/// Scheda completa (dettagli, note, impostazioni AI, ultimo riepilogo). Solo a cartella aperta.
+#[tauri::command]
+pub async fn patient_get_profile(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    id: String,
+) -> Result<PatientProfile, String> {
+    let pool = state.db_manager.pool();
+    ensure_open(pool, &lock, &id).await?;
+    PatientsRepository::get_profile(pool, &id)
+        .await
+        .map_err(|_| "Errore del database.".to_string())?
+        .ok_or_else(|| "Paziente non trovato.".to_string())
+}
+
+#[tauri::command]
+pub async fn patient_update_details(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    id: String,
+    email: Option<String>,
+    phone: Option<String>,
+    usual_weekday: Option<i64>,
+    usual_time: Option<String>,
+    default_price_cents: Option<i64>,
+    notes: Option<String>,
+) -> Result<(), String> {
+    let pool = state.db_manager.pool();
+    ensure_open(pool, &lock, &id).await?;
+    PatientsRepository::update_details(pool, &id, email, phone, usual_weekday, usual_time, default_price_cents, notes).await
+}
+
+/// Prezzo di una singola seduta, in centesimi (None = vale il prezzo predefinito del paziente).
+#[tauri::command]
+pub async fn meeting_set_price(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    meeting_id: String,
+    price_cents: Option<i64>,
+) -> Result<(), String> {
+    let pool = state.db_manager.pool();
+    ensure_meeting_open(pool, &lock, &meeting_id).await?;
+    PatientsRepository::set_meeting_price(pool, &meeting_id, price_cents).await
+}
+
+/// Note con formattazione: blocchi dell'editor serializzati in JSON (vuoto = cancella).
+#[tauri::command]
+pub async fn patient_set_clinical_notes(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    id: String,
+    notes: Option<String>,
+) -> Result<(), String> {
+    let pool = state.db_manager.pool();
+    ensure_open(pool, &lock, &id).await?;
+    PatientsRepository::set_clinical_notes(pool, &id, notes).await
+}
+
+#[tauri::command]
+pub async fn patient_set_ai_prompt(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    id: String,
+    prompt: Option<String>,
+) -> Result<(), String> {
+    let pool = state.db_manager.pool();
+    ensure_open(pool, &lock, &id).await?;
+    PatientsRepository::set_ai_prompt(pool, &id, prompt).await
+}
+
+#[tauri::command]
+pub async fn patient_set_ai_options(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    id: String,
+    prompt: Option<String>,
+    auto_summary: Option<bool>,
+    summary_provider: Option<String>,
+    summary_model: Option<String>,
+    transcription_quality: Option<String>,
+    template: Option<String>,
+    approach: Option<String>,
+) -> Result<(), String> {
+    let pool = state.db_manager.pool();
+    ensure_open(pool, &lock, &id).await?;
+    PatientsRepository::set_ai_options(pool, &id, prompt, auto_summary, summary_provider, summary_model, transcription_quality, template, approach).await
+}
+
+/// Crea una seduta solo testo (senza audio) e ne restituisce l'id.
+#[tauri::command]
+pub async fn text_session_create(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    title: String,
+    patient_id: Option<String>,
+    session_date: Option<String>,
+) -> Result<String, String> {
+    let pool = state.db_manager.pool();
+    if let Some(pid) = patient_id.as_deref() {
+        ensure_open(pool, &lock, pid).await?;
+    }
+    PatientsRepository::create_text_session(pool, &title, patient_id.as_deref(), session_date.as_deref()).await
+}
+
+/// Testo di una seduta solo testo; `None` se la seduta ha un audio.
+#[tauri::command]
+pub async fn text_session_get(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    meeting_id: String,
+) -> Result<Option<String>, String> {
+    let pool = state.db_manager.pool();
+    ensure_meeting_open(pool, &lock, &meeting_id).await?;
+    PatientsRepository::text_session_text(pool, &meeting_id).await
+}
+
+#[tauri::command]
+pub async fn text_session_set(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    meeting_id: String,
+    text: String,
+) -> Result<(), String> {
+    let pool = state.db_manager.pool();
+    ensure_meeting_open(pool, &lock, &meeting_id).await?;
+    PatientsRepository::set_text_session_text(pool, &meeting_id, &text).await
+}
+
+/// Segna una seduta come pagata o non pagata.
+#[tauri::command]
+pub async fn meeting_set_paid(
+    state: State<'_, AppState>,
+    meeting_id: String,
+    paid: bool,
+) -> Result<(), String> {
+    PatientsRepository::set_meeting_paid(state.db_manager.pool(), &meeting_id, paid).await
+}
+
+/// Impostazioni AI del paziente della seduta: servono al riassunto automatico e al modello da usare.
+#[derive(Debug, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MeetingAiSettings {
+    pub auto_summary: Option<bool>,
+    pub summary_provider: Option<String>,
+    pub summary_model: Option<String>,
+    pub template: Option<String>,
+    pub approach: Option<String>,
+}
+
+#[tauri::command]
+pub async fn meeting_patient_ai_settings(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    meeting_id: String,
+) -> Result<MeetingAiSettings, String> {
+    let none = MeetingAiSettings { auto_summary: None, summary_provider: None, summary_model: None, template: None, approach: None };
+    let pool = state.db_manager.pool();
+    let Some(pid) = PatientsRepository::patient_of_meeting(pool, &meeting_id)
+        .await
+        .map_err(|_| "Errore del database.".to_string())?
+    else {
+        return Ok(none);
+    };
+    if ensure_open(pool, &lock, &pid).await.is_err() {
+        return Ok(none);
+    }
+    Ok(match PatientsRepository::get_profile(pool, &pid).await.map_err(|_| "Errore del database.".to_string())? {
+        Some(p) => MeetingAiSettings { auto_summary: p.ai_auto_summary, summary_provider: p.ai_summary_provider, summary_model: p.ai_summary_model, template: p.ai_template, approach: p.ai_approach },
+        None => none,
+    })
+}
+
+/// Istruzioni AI del paziente a cui appartiene la seduta (None se senza paziente, senza istruzioni
+/// o cartella bloccata): servono a precompilare il contesto del riassunto della singola seduta.
+#[tauri::command]
+pub async fn meeting_patient_ai_prompt(
+    state: State<'_, AppState>,
+    lock: State<'_, PatientLockState>,
+    meeting_id: String,
+) -> Result<Option<String>, String> {
+    let pool = state.db_manager.pool();
+    let Some(pid) = PatientsRepository::patient_of_meeting(pool, &meeting_id)
+        .await
+        .map_err(|_| "Errore del database.".to_string())?
+    else {
+        return Ok(None);
+    };
+    if ensure_open(pool, &lock, &pid).await.is_err() {
+        return Ok(None);
+    }
+    Ok(PatientsRepository::get_profile(pool, &pid)
+        .await
+        .map_err(|_| "Errore del database.".to_string())?
+        .and_then(|p| p.ai_prompt))
 }
 
 #[tauri::command]

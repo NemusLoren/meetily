@@ -2,7 +2,8 @@ import { VirtualizedTranscriptView } from '@/components/VirtualizedTranscriptVie
 import { PermissionWarning } from '@/components/PermissionWarning';
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
-import { Copy, GlobeIcon } from 'lucide-react';
+import { Copy, FileDown, GlobeIcon } from 'lucide-react';
+import { exportToWord } from '@/lib/exportWord';
 import { useTranscripts } from '@/contexts/TranscriptContext';
 import { useConfig } from '@/contexts/ConfigContext';
 import { useRecordingState } from '@/contexts/RecordingStateContext';
@@ -68,6 +69,23 @@ export function TranscriptPanel({
                     <Copy />
                     <span className='hidden md:inline'>{t("Copy")}
                     </span>
+                  </Button>
+                )}
+                {transcripts?.length > 0 && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      void exportToWord(
+                        t("Transcript"),
+                        [{ text: transcripts.map((row: { text: string }) => row.text.trim()).filter(Boolean).join('\n') }],
+                        t("Transcript"),
+                      )
+                    }
+                    title={t("Export to Word")}
+                  >
+                    <FileDown />
+                    <span className='hidden md:inline'>{t("Word")}</span>
                   </Button>
                 )}
                 {transcriptModelConfig.provider === "localWhisper" &&

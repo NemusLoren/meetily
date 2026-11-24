@@ -78,7 +78,7 @@ export const MODEL_DISPLAY_CONFIG: Record<string, ModelDisplayInfo> = {
 // Source: https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx
 export const PARAKEET_MODEL_CONFIGS: Record<string, Partial<ParakeetModelInfo>> = {
   'parakeet-tdt-0.6b-v3-int8': {
-    description: 'Real time on M4 Max, optimized for speed',
+    description: t("Real time on M4 Max, optimized for speed"),
     size_mb: 670, // Actual download: 652MB encoder + 18.2MB decoder + 0.2MB extras
     accuracy: 'High',
     speed: 'Ultra Fast',
@@ -145,11 +145,11 @@ export function isQuantizedModel(modelName: string): boolean {
 export function getModelPerformanceBadge(quantization: QuantizationType): { label: string; color: string } {
   switch (quantization) {
     case 'FP32':
-      return { label: 'Full Precision', color: 'blue' };
+      return { label: t("Full Precision"), color: 'blue' };
     case 'Int8':
-      return { label: 'Int8 Quantized', color: 'green' };
+      return { label: t("Int8 Quantized"), color: 'green' };
     default:
-      return { label: 'Standard', color: 'gray' };
+      return { label: t("Standard"), color: 'gray' };
   }
 }
 
@@ -164,6 +164,7 @@ export function getRecommendedModel(systemSpecs?: { ram: number; cores: number }
 
 // Tauri command wrappers for Parakeet backend
 import { invoke } from '@tauri-apps/api/core';
+import { t } from '@/i18n';
 
 export class ParakeetAPI {
   static async init(): Promise<void> {

@@ -71,8 +71,6 @@ pub(crate) fn create_transcript_segments(transcripts: &[(String, f64, f64)]) -> 
 /// Write transcripts.json to a meeting folder (atomic write with temp file)
 pub(crate) fn write_transcripts_json(folder: &Path, segments: &[TranscriptSegment]) -> Result<()> {
     let transcript_path = folder.join("transcripts.json");
-    let temp_path = folder.join(".transcripts.json.tmp");
-
     let json = serde_json::json!({
         "version": "1.0",
         "last_updated": chrono::Utc::now().to_rfc3339(),
@@ -91,8 +89,8 @@ pub(crate) fn write_transcripts_json(folder: &Path, segments: &[TranscriptSegmen
     });
 
     let json_string = serde_json::to_string_pretty(&json)?;
-    std::fs::write(&temp_path, &json_string)?;
-    std::fs::rename(&temp_path, &transcript_path)?;
+    // cifrato se la protezione dei dati è attiva (scrittura atomica)
+    crate::secure_file::write_atomic(&transcript_path, json_string.as_bytes())?;
 
     info!(
         "Wrote transcripts.json with {} segments to {}",

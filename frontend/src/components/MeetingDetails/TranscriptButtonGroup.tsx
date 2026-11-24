@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
-import { Copy, FolderOpen, RefreshCw } from 'lucide-react';
+import { Copy, FileDown, FolderOpen, RefreshCw } from 'lucide-react';
 import Analytics from '@/lib/analytics';
 import { RetranscribeDialog } from './RetranscribeDialog';
 import { useConfig } from '@/contexts/ConfigContext';
@@ -13,6 +13,7 @@ import { t } from '@/i18n';
 interface TranscriptButtonGroupProps {
   transcriptCount: number;
   onCopyTranscript: () => void;
+  onExportWord?: () => Promise<void>;
   onOpenMeetingFolder: () => Promise<void>;
   meetingId?: string;
   meetingFolderPath?: string | null;
@@ -23,6 +24,7 @@ interface TranscriptButtonGroupProps {
 export function TranscriptButtonGroup({
   transcriptCount,
   onCopyTranscript,
+  onExportWord,
   onOpenMeetingFolder,
   meetingId,
   meetingFolderPath,
@@ -55,6 +57,20 @@ export function TranscriptButtonGroup({
           <Copy />
           <span className="hidden @[22rem]:inline">{t("Copy")}</span>
         </Button>
+
+        {onExportWord && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="px-2 @[22rem]:px-3"
+            onClick={() => void onExportWord()}
+            disabled={transcriptCount === 0}
+            title={t("Export to Word")}
+          >
+            <FileDown />
+            <span className="hidden @[22rem]:inline">{t("Word")}</span>
+          </Button>
+        )}
 
         <Button
           size="sm"

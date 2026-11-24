@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { listen, UnlistenFn } from '@tauri-apps/api/event';
 import Analytics from '@/lib/analytics';
+import { takeImportTarget } from '@/lib/importTarget';
+import { patientService } from '@/services/patientService';
 import { applyPinnedSummaryLanguageToMeeting } from '@/lib/summary-language-preferences';
 import { toast } from 'sonner';
 
@@ -118,6 +120,16 @@ export function useImportAudio({
             toast.warning(t("Could not apply default summary language"), {
               description: t("The imported meeting was saved, but the default summary language was not applied."),
             });
+          }
+          // importato dalla scheda di un paziente: la seduta va nella sua cartella, nel giorno scelto
+          const importTarget = takeImportTarget();
+          if (importTarget?.patientId) {
+            try {
+              await patientService.assignMeeting(event.payload.meeting_id, importTarget.patientId, importTarget.day);
+            } catch (error) {
+              console.warn('Failed to assign imported meeting to patient:', error);
+              toast.warning(t("The audio was imported but could not be moved to the patient folder."));
+            }
           }
           onCompleteRef.current?.(event.payload);
         }

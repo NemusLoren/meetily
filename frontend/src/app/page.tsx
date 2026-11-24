@@ -1,262 +1,266 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { RecordingControls } from '@/components/RecordingControls';
-import { useSidebar } from '@/components/Sidebar/SidebarProvider';
-import { usePermissionCheck } from '@/hooks/usePermissionCheck';
-import { useRecordingState, RecordingStatus } from '@/contexts/RecordingStateContext';
-import { useTranscripts } from '@/contexts/TranscriptContext';
-import { useConfig } from '@/contexts/ConfigContext';
-import { StatusOverlays } from '@/app/_components/StatusOverlays';
-import Analytics from '@/lib/analytics';
-import { SettingsModals } from './_components/SettingsModal';
-import { TranscriptPanel } from './_components/TranscriptPanel';
-import { useModalState } from '@/hooks/useModalState';
-import { useRecordingStateSync } from '@/hooks/useRecordingStateSync';
-import { useRecordingStart } from '@/hooks/useRecordingStart';
-import { useRecordingStop } from '@/hooks/useRecordingStop';
-import { useTranscriptRecovery } from '@/hooks/useTranscriptRecovery';
-import { TranscriptRecovery } from '@/components/TranscriptRecovery';
-import { PatientPicker } from '@/components/Patients/PatientPicker';
-import { indexedDBService } from '@/services/indexedDBService';
-import { toast } from 'sonner';
+import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-
+import { LayoutGrid, List, Mic, Search, UserPlus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { useSidebar } from '@/components/Sidebar/SidebarProvider';
+import { useRecordingState } from '@/contexts/RecordingStateContext';
+import { PatientNameDialog, PatientUnlockDialog } from '@/components/Patients/PatientDialogs';
+import { PatientFolderCard, PatientListRow, lastDayOf } from '@/components/Patients/PatientFolderCard';
+import { formatDay, writeRecordingChoice, type PatientFolder } from '@/services/patientService';
 import { t } from '@/i18n';
-export default function Home() {
-  // Local page state (not moved to contexts)
-  const [isRecording, setIsRecordingState] = useState(false);
-  const [barHeights, setBarHeights] = useState(['58%', '76%', '58%']);
-  const [showRecoveryDialog, setShowRecoveryDialog] = useState(false);
 
-  // Use contexts for state management
-  const { meetingTitle } = useTranscripts();
-  const { transcriptModelConfig, selectedDevices } = useConfig();
-  const recordingState = useRecordingState();
-
-  // Extract status from global state
-  const { status, isStopping, isProcessing, isSaving } = recordingState;
-
-  // Hooks
-  const { hasMicrophone } = usePermissionCheck();
-  const { setIsMeetingActive, isCollapsed: sidebarCollapsed, refetchMeetings } = useSidebar();
-  const { modals, messages, showModal, hideModal } = useModalState(transcriptModelConfig);
-  const { isRecordingDisabled, setIsRecordingDisabled } = useRecordingStateSync(isRecording, setIsRecordingState, setIsMeetingActive);
-  const { handleRecordingStart } = useRecordingStart(isRecording, setIsRecordingState, showModal);
-
-  // Get handleRecordingStop function and setIsStopping (state comes from global context)
-  const { handleRecordingStop, setIsStopping } = useRecordingStop(
-    setIsRecordingState,
-    setIsRecordingDisabled
-  );
-
-  // Recovery hook
-  const {
-    recoverableMeetings,
-    isLoading: isLoadingRecovery,
-    isRecovering,
-    checkForRecoverableTranscripts,
-    recoverMeeting,
-    loadMeetingTranscripts,
-    deleteRecoverableMeeting
-  } = useTranscriptRecovery();
-
+/** Home: una cartellina per ogni paziente. Aprendola si gestiscono le sedute per data. */
+export default function HomePage() {
   const router = useRouter();
-
-  useEffect(() => {
-    // Track page view
-    Analytics.trackPageView('home');
-  }, []);
-
-  // Startup recovery check
-  useEffect(() => {
-    const performStartupChecks = async () => {
-      try {
-        // Skip recovery check if currently recording or processing stop
-        // This prevents the recovery dialog from showing when:
-        if (recordingState.isRecording ||
-          status === RecordingStatus.STOPPING ||
-          status === RecordingStatus.PROCESSING_TRANSCRIPTS ||
-          status === RecordingStatus.SAVING) {
-          console.log('Skipping recovery check - recording in progress or processing');
-          return;
-        }
-
-        // 1. Clean up old meetings (7+ days)
-        try {
-          await indexedDBService.deleteOldMeetings(7);
-        } catch (error) {
-          console.warn('⚠️ Failed to clean up old meetings:', error);
-        }
-
-        // 2. Clean up saved meetings (24+ hours after save)
-        try {
-          await indexedDBService.deleteSavedMeetings(24);
-        } catch (error) {
-          console.warn('⚠️ Failed to clean up saved meetings:', error);
-        }
-
-        // 3. Always check for recoverable meetings on startup
-        // Don't skip based on sessionStorage - we need to check every time
-        await checkForRecoverableTranscripts();
-      } catch (error) {
-        console.error('Failed to perform startup checks:', error);
-      }
-    };
-
-    performStartupChecks();
-  }, [checkForRecoverableTranscripts, recordingState.isRecording, status]);
-
-  // Watch for recoverable meetings changes and show dialog once per session
-  useEffect(() => {
-    // Only show dialog if we have meetings and haven't shown it yet this session
-    if (recoverableMeetings.length > 0) {
-      const shownThisSession = sessionStorage.getItem('recovery_dialog_shown');
-      if (!shownThisSession) {
-        setShowRecoveryDialog(true);
-        sessionStorage.setItem('recovery_dialog_shown', 'true');
-      }
-    }
-  }, [recoverableMeetings]);
-
-  // Handle recovery with toast notifications and navigation
-  const handleRecovery = async (meetingId: string) => {
+  const { patientsTree, refetchPatients, showArchivedPatients, setShowArchivedPatients, searchTranscripts, searchResults, isSearching, setCurrentMeeting } = useSidebar();
+  const { isRecording } = useRecordingState();
+  const [query, setQuery] = useState('');
+  const [view, setViewState] = useState<'grid' | 'list'>(() => {
     try {
-      const result = await recoverMeeting(meetingId);
-
-      if (result.success) {
-        toast.success(t("Meeting recovered successfully!"), {
-          description: result.audioRecoveryStatus?.status === 'success'
-            ? 'Transcripts and audio recovered'
-            : 'Transcripts recovered (no audio available)',
-          action: result.meetingId ? {
-            label: t("View Meeting"),
-            onClick: () => {
-              router.push(`/meeting-details?id=${result.meetingId}`);
-            }
-          } : undefined,
-          duration: 10000,
-        });
-
-        // Refresh sidebar to show the newly recovered meeting
-        await refetchMeetings();
-
-        // If no more recoverable meetings, clear session flag so dialog can show again
-        if (recoverableMeetings.length === 0) {
-          sessionStorage.removeItem('recovery_dialog_shown');
-        }
-
-        // Auto-navigate after a short delay
-        if (result.meetingId) {
-          setTimeout(() => {
-            router.push(`/meeting-details?id=${result.meetingId}`);
-          }, 2000);
-        }
-      }
-    } catch (error) {
-      toast.error(t("Failed to recover meeting"), {
-        description: error instanceof Error ? error.message : 'Unknown error occurred',
-      });
-      throw error;
+      return localStorage.getItem('patientsView') === 'list' ? 'list' : 'grid';
+    } catch {
+      return 'grid';
+    }
+  });
+  const setView = (v: 'grid' | 'list') => {
+    setViewState(v);
+    try {
+      localStorage.setItem('patientsView', v);
+    } catch {
+      // la scelta vale solo per questa apertura
     }
   };
+  const [creating, setCreating] = useState(false);
+  const [unlocking, setUnlocking] = useState<PatientFolder | null>(null);
 
-  // Handle dialog close - clear session flag if no meetings left
-  const handleDialogClose = () => {
-    setShowRecoveryDialog(false);
-    // If user closes dialog and there are no more meetings, clear the flag
-    // This allows the dialog to show again next session if new meetings appear
-    if (recoverableMeetings.length === 0) {
-      sessionStorage.removeItem('recovery_dialog_shown');
+  const matchedMeetingIds = useMemo(() => new Set(searchResults.map((r: { id: string }) => r.id)), [searchResults]);
+  const q = query.trim().toLowerCase();
+
+  const patients = useMemo(() => {
+    const all = patientsTree?.patients ?? [];
+    if (!q) return all;
+    return all.filter((p) => {
+      if (p.name.toLowerCase().includes(q)) return true;
+      // le cartelle bloccate non mostrano il contenuto: la ricerca non lo guarda
+      return p.days.some((d) => d.sessions.some((s) => s.title.toLowerCase().includes(q) || matchedMeetingIds.has(s.id)));
+    });
+  }, [patientsTree, q, matchedMeetingIds]);
+
+  // Sedute trovate nel testo (trascrizioni), con il paziente a cui appartengono
+  const foundSessions = useMemo(() => {
+    if (!q || searchResults.length === 0 || !patientsTree) return [];
+    const byId = new Map<string, { owner: string; day: string; title: string }>();
+    for (const p of patientsTree.patients) {
+      for (const d of p.days) for (const s of d.sessions) byId.set(s.id, { owner: p.name, day: d.date, title: s.title });
     }
+    for (const d of patientsTree.unassigned) for (const s of d.sessions) byId.set(s.id, { owner: t("No patient"), day: d.date, title: s.title });
+    const seen = new Set<string>();
+    const out: Array<{ id: string; owner: string; day: string; title: string; context: string }> = [];
+    for (const r of searchResults as Array<{ id: string; matchContext: string }>) {
+      const info = byId.get(r.id);
+      if (!info || seen.has(r.id)) continue;
+      seen.add(r.id);
+      out.push({ id: r.id, ...info, context: r.matchContext });
+    }
+    return out;
+  }, [q, searchResults, patientsTree]);
+
+  const unassignedCount = patientsTree?.unassignedCount ?? 0;
+  const showUnassigned = !q || t("No patient").toLowerCase().includes(q);
+
+  const onSearch = (value: string) => {
+    setQuery(value);
+    void searchTranscripts(value);
   };
 
-  useEffect(() => {
-    if (recordingState.isRecording) {
-      const interval = setInterval(() => {
-        setBarHeights(prev => {
-          const newHeights = [...prev];
-          newHeights[0] = Math.random() * 20 + 10 + 'px';
-          newHeights[1] = Math.random() * 20 + 10 + 'px';
-          newHeights[2] = Math.random() * 20 + 10 + 'px';
-          return newHeights;
-        });
-      }, 300);
+  const openPatient = (p: PatientFolder) => {
+    if (p.locked) setUnlocking(p);
+    else router.push(`/patient?id=${encodeURIComponent(p.id)}`);
+  };
 
-      return () => clearInterval(interval);
+  const startWithoutPatient = () => {
+    writeRecordingChoice(null, null);
+    try {
+      sessionStorage.setItem('autoStartRecording', 'true');
+    } catch {
+      // senza sessionStorage la registrazione si avvia dal pulsante nella pagina
     }
-  }, [recordingState.isRecording]);
-
-  // Computed values using global status
-  const isProcessingStop = status === RecordingStatus.PROCESSING_TRANSCRIPTS || isProcessing;
+    router.push('/record');
+  };
 
   return (
-    <div className="flex flex-col h-screen bg-gray-50">
-      {/* All Modals supported*/}
-      <SettingsModals
-        modals={modals}
-        messages={messages}
-        onClose={hideModal}
-      />
-
-      {/* Recovery Dialog */}
-      <TranscriptRecovery
-        isOpen={showRecoveryDialog}
-        onClose={handleDialogClose}
-        recoverableMeetings={recoverableMeetings}
-        onRecover={handleRecovery}
-        onDelete={deleteRecoverableMeeting}
-        onLoadPreview={loadMeetingTranscripts}
-      />
-      <div className="flex flex-1 overflow-hidden">
-        <TranscriptPanel
-          isProcessingStop={isProcessingStop}
-          isStopping={isStopping}
-          showModal={showModal}
-        />
-
-        {/* Recording controls - only show when permissions are granted or already recording and not showing status messages */}
-        {(hasMicrophone || isRecording) &&
-          status !== RecordingStatus.PROCESSING_TRANSCRIPTS &&
-          status !== RecordingStatus.SAVING && (
-            <div className="fixed bottom-12 left-0 right-0 z-10">
-              <div
-                className="flex justify-center pl-8 transition-[margin] duration-300"
-                style={{
-                  marginLeft: sidebarCollapsed ? '4rem' : '16rem'
-                }}
-              >
-                <div className="w-2/3 max-w-[750px] flex flex-col items-center gap-2">
-                  <PatientPicker />
-                  <div className="bg-white rounded-full shadow-lg flex items-center">
-                    <RecordingControls
-                      isRecording={recordingState.isRecording}
-                      onRecordingStop={(callApi = true) => handleRecordingStop(callApi)}
-                      onRecordingStart={handleRecordingStart}
-                      onTranscriptReceived={() => { }} // Not actually used by RecordingControls
-                      onStopInitiated={() => setIsStopping(true)}
-                      barHeights={barHeights}
-                      onTranscriptionError={(message) => {
-                        showModal('errorAlert', message);
-                      }}
-                      isRecordingDisabled={isRecordingDisabled}
-                      isParentProcessing={isProcessingStop}
-                      selectedDevices={selectedDevices}
-                      meetingName={meetingTitle}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-        {/* Status Overlays - Processing and Saving */}
-        <StatusOverlays
-          isProcessing={status === RecordingStatus.PROCESSING_TRANSCRIPTS && !recordingState.isRecording}
-          isSaving={status === RecordingStatus.SAVING}
-          sidebarCollapsed={sidebarCollapsed}
-        />
+    <div className="h-screen overflow-y-auto">
+    <div className="mx-auto w-full max-w-5xl p-6 pb-16">
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        <h1 className="flex-1 text-2xl font-semibold text-gray-900">{t("Patients")}</h1>
+        <Button variant="outline" onClick={startWithoutPatient}>
+          <Mic className="h-4 w-4" />
+          {t("Record without a patient")}
+        </Button>
+        <Button onClick={() => setCreating(true)}>
+          <UserPlus className="h-4 w-4" />
+          {t("New patient")}
+        </Button>
       </div>
+
+      {isRecording && (
+        <button
+          type="button"
+          onClick={() => router.push('/record')}
+          className="mb-4 flex w-full items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-left text-sm text-red-800 hover:bg-red-100"
+        >
+          <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" aria-hidden="true" />
+          {t("A recording is in progress. Click to go back to it.")}
+        </button>
+      )}
+
+      <div className="mb-5 flex flex-wrap items-center gap-4">
+        <div className="relative min-w-[220px] flex-1">
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" aria-hidden="true" />
+          <Input
+            value={query}
+            onChange={(e) => onSearch(e.target.value)}
+            placeholder={t("Search patients and sessions...")}
+            aria-label={t("Search patients and sessions...")}
+            className="pl-8"
+          />
+        </div>
+        <div className="flex overflow-hidden rounded-md border border-gray-300" role="group" aria-label={t("View")}>
+          <button
+            type="button"
+            onClick={() => setView('grid')}
+            aria-pressed={view === 'grid'}
+            title={t("Folders")}
+            className={`p-2 ${view === 'grid' ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
+          >
+            <LayoutGrid className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('list')}
+            aria-pressed={view === 'list'}
+            title={t("List")}
+            className={`p-2 ${view === 'list' ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'}`}
+          >
+            <List className="h-4 w-4" />
+          </button>
+        </div>
+        <label className="flex items-center gap-2 text-sm text-gray-600">
+          <input type="checkbox" checked={showArchivedPatients} onChange={(e) => setShowArchivedPatients(e.target.checked)} />
+          {t("Show archived")}
+        </label>
+      </div>
+
+      {patientsTree && patientsTree.patients.length === 0 && unassignedCount === 0 && (
+        <div className="rounded-lg border border-dashed border-gray-300 bg-white p-8 text-center">
+          <p className="text-gray-700">{t("No patient folders yet.")}</p>
+          <p className="mt-1 text-sm text-gray-500">{t("Create the first folder: you can protect it with its own password.")}</p>
+          <Button className="mt-4" onClick={() => setCreating(true)}>
+            <UserPlus className="h-4 w-4" />
+            {t("New patient")}
+          </Button>
+        </div>
+      )}
+
+      {view === 'grid' ? (
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {patients.map((p) => (
+            <PatientFolderCard
+              key={p.id}
+              name={p.name}
+              sessionCount={p.sessionCount}
+              lastDay={lastDayOf(p)}
+              protectedFolder={p.protected}
+              locked={p.locked}
+              archived={p.archived}
+              onOpen={() => openPatient(p)}
+            />
+          ))}
+          {showUnassigned && unassignedCount > 0 && (
+            <PatientFolderCard
+              neutral
+              name={t("No patient")}
+              sessionCount={unassignedCount}
+              lastDay={patientsTree?.unassigned[0]?.date ?? null}
+              onOpen={() => router.push('/patient?id=none')}
+            />
+          )}
+        </div>
+      ) : (
+        <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+          {patients.map((p) => (
+            <PatientListRow
+              key={p.id}
+              name={p.name}
+              sessionCount={p.sessionCount}
+              lastDay={lastDayOf(p)}
+              protectedFolder={p.protected}
+              locked={p.locked}
+              archived={p.archived}
+              onOpen={() => openPatient(p)}
+            />
+          ))}
+          {showUnassigned && unassignedCount > 0 && (
+            <PatientListRow
+              name={t("No patient")}
+              sessionCount={unassignedCount}
+              lastDay={patientsTree?.unassigned[0]?.date ?? null}
+              onOpen={() => router.push('/patient?id=none')}
+            />
+          )}
+        </div>
+      )}
+
+      {q && (foundSessions.length > 0 || isSearching) && (
+        <div className="mb-5 rounded-lg border border-gray-200 bg-white">
+          <h2 className="border-b border-gray-100 px-4 py-2 text-sm font-semibold text-gray-800">
+            {isSearching ? t("Searching...") : t("Sessions with this text")}
+          </h2>
+          <ul>
+            {foundSessions.map((f) => (
+              <li key={f.id}>
+                <button
+                  type="button"
+                  className="block w-full px-4 py-2 text-left hover:bg-gray-50"
+                  onClick={() => {
+                    setCurrentMeeting({ id: f.id, title: f.title });
+                    router.push(`/meeting-details?id=${f.id}`);
+                  }}
+                >
+                  <span className="block truncate text-sm text-gray-900">
+                    {f.owner} · {formatDay(f.day)}
+                  </span>
+                  <span className="block truncate text-xs text-gray-500">{f.context}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {q && patients.length === 0 && !(showUnassigned && unassignedCount > 0) && (
+        <p className="mt-6 text-center text-sm text-gray-500">{t("No folders found.")}</p>
+      )}
+
+      <PatientNameDialog
+        open={creating}
+        onClose={() => setCreating(false)}
+        onDone={(id) => {
+          void refetchPatients().then(() => router.push(`/patient?id=${encodeURIComponent(id)}`));
+        }}
+      />
+      <PatientUnlockDialog
+        open={!!unlocking}
+        patient={unlocking}
+        onClose={() => setUnlocking(null)}
+        onUnlocked={(id) => {
+          void refetchPatients().then(() => router.push(`/patient?id=${encodeURIComponent(id)}`));
+        }}
+      />
+    </div>
     </div>
   );
 }

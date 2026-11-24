@@ -99,6 +99,10 @@ impl IncrementalAudioSaver {
             1,  // mono
             &checkpoint_path
         )?;
+        // niente audio in chiaro sul disco durante la registrazione (se la protezione è attiva)
+        if crate::secure_file::encryption_active() {
+            crate::secure_file::encrypt_file_in_place(&checkpoint_path)?;
+        }
 
         let duration_seconds = audio_data.len() as f32 / self.sample_rate as f32;
         self.checkpoint_count += 1;
@@ -152,6 +156,8 @@ impl IncrementalAudioSaver {
         // Create concat list file for FFmpeg
         let list_file = self.checkpoints_dir.join("concat_list.txt");
         let mut list_content = String::new();
+        // copie in chiaro dei pezzi cifrati: esistono solo finché FFmpeg lavora, poi vengono cancellate
+        let mut plain_guards = Vec::new();
 
         for i in 0..self.checkpoint_count {
             let checkpoint_path = self.checkpoints_dir
@@ -162,9 +168,11 @@ impl IncrementalAudioSaver {
                 return Err(anyhow!("Checkpoint file missing: {}", checkpoint_path.display()));
             }
 
+            let plain = crate::secure_file::plain_for_read(&checkpoint_path)?;
             // Use absolute path for FFmpeg (required for safe mode)
-            let abs_path = checkpoint_path.canonicalize()?;
+            let abs_path = plain.path().canonicalize()?;
             list_content.push_str(&format!("file '{}'\n", abs_path.display()));
+            plain_guards.push(plain);
         }
 
         std::fs::write(&list_file, list_content)?;
@@ -206,6 +214,11 @@ impl IncrementalAudioSaver {
         // Verify output file was created
         if !output.exists() {
             return Err(anyhow!("Merged audio file was not created: {}", output.display()));
+        }
+        drop(plain_guards);
+        // il file finale è cifrato appena prodotto (se la protezione è attiva)
+        if crate::secure_file::encryption_active() {
+            crate::secure_file::encrypt_file_in_place(output)?;
         }
 
         info!("Successfully merged {} checkpoints", self.checkpoint_count);
@@ -290,10 +303,15 @@ pub async fn recover_audio_from_checkpoints(
     let concat_file_path = checkpoints_dir.join("concat_list.txt");
     let mut concat_content = String::new();
 
+    // i pezzi cifrati vengono decifrati in copie temporanee, cancellate a fine lavoro
+    let mut plain_guards = Vec::new();
     for entry in &checkpoint_files {
-        let path = entry.path().canonicalize()
+        let plain = crate::secure_file::plain_for_read(&entry.path())
+            .map_err(|e| format!("Failed to read checkpoint: {}", e))?;
+        let path = plain.path().canonicalize()
             .map_err(|e| format!("Failed to canonicalize path: {}", e))?;
         concat_content.push_str(&format!("file '{}'\n", path.display()));
+        plain_guards.push(plain);
     }
 
     std::fs::write(&concat_file_path, concat_content)
@@ -329,6 +347,10 @@ pub async fn recover_audio_from_checkpoints(
     }
 
     let ffmpeg_result = command.output();
+    drop(plain_guards);
+    if ffmpeg_result.as_ref().map(|o| o.status.success()).unwrap_or(false) && crate::secure_file::encryption_active() {
+        let _ = crate::secure_file::encrypt_file_in_place(&output_path);
+    }
 
     match ffmpeg_result {
         Ok(output) if output.status.success() => {

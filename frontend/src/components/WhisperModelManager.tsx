@@ -174,7 +174,7 @@ export function ModelManager({
         setInitialized(true);
       } catch (err) {
         console.error('Failed to initialize Whisper:', err);
-        setError(err instanceof Error ? err.message : 'Failed to load models');
+        setError(err instanceof Error ? err.message : t("Failed to load models"));
         toast.error(t("Failed to load transcription models"), {
           description: err instanceof Error ? err.message : 'Unknown error',
           duration: 5000

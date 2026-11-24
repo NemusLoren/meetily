@@ -400,6 +400,11 @@ pub fn decode_audio_file_with_progress(
 ) -> Result<DecodedAudio> {
     info!("Decoding audio file: {}", path.display());
 
+    // Un file cifrato viene decifrato in una copia temporanea, cancellata alla fine della decodifica.
+    let _plain_guard = crate::secure_file::plain_for_read(path)
+        .map_err(|e| anyhow::anyhow!("Impossibile leggere il file audio: {e}"))?;
+    let path = _plain_guard.path();
+
     // FFmpeg pre-conversion for unsupported formats (MKV, WebM, WMA).
     // If the file is in a format Symphonia can't decode, use ffmpeg to convert
     // it to a temporary WAV file first, then decode the WAV with Symphonia.

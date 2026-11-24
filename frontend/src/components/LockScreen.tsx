@@ -109,6 +109,11 @@ export function LockScreen({ onUnlocked }: LockScreenProps) {
                 {error}
               </p>
             )}
+            {busy && (
+              <p className="text-xs text-gray-500" aria-live="polite">
+                {t("Unlocking and opening your protected data. It can take a few seconds.")}
+              </p>
+            )}
             <Button
               type="submit"
               disabled={busy || password.length === 0}

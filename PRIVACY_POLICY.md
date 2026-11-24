@@ -16,13 +16,14 @@ Il software può collegarsi a internet nei casi seguenti:
 
 - **Scaricare i modelli** di trascrizione e di riassunto, la prima volta o quando li scegli.
 - **Ollama (facoltativo)**: se lo usi per i riassunti, il testo va al server Ollama indicato nelle impostazioni, di norma sul tuo stesso computer. Non indicare server di altre persone.
+- **Avviso di nuove versioni**: all'avvio (al massimo una volta al giorno) l'app chiede a GitHub qual è l'ultima release pubblicata. Si legge solo il numero di versione; nessun dato su di te, sulle sedute o sul computer viene inviato, ma GitHub vede come per ogni richiesta web l'indirizzo IP. Si disattiva in **Impostazioni → Preferenze → Aggiornamenti**.
 - **Nessuna statistica d'uso**, nessun provider di riassunto o trascrizione in cloud, nessuna icona scaricata da internet.
 
-Non ci sono aggiornamenti automatici: nessuna verifica periodica di nuove versioni.
+L'aggiornamento si scarica e si installa solo se lo confermi, e solo se la firma è valida ([docs/AGGIORNAMENTI.md](docs/AGGIORNAMENTI.md)).
 
 ## Cifratura e protezione
 
-**Attenzione: nella versione attuale i dati NON sono cifrati dall'app.** La password master (facoltativa) blocca l'apertura dell'app, ma non protegge i file sul disco: chi accede direttamente alla cartella dei dati può leggerli. La cifratura dell'archivio è in sviluppo. Nel frattempo attiva la cifratura del disco (FileVault su Mac, BitLocker su Windows) e proteggi l'accesso al computer.
+Con la password master, **database e registrazioni sono cifrati sul disco** (SQLCipher per il database; XChaCha20-Poly1305 per audio e file delle sedute). La chiave dati è protetta dalla password e dalla risposta segreta, e sta in memoria solo dopo lo sblocco. **Se perdi sia la password sia la risposta segreta i dati non si recuperano.** Alcune copie temporanee esistono in chiaro per pochi secondi durante l'uso e il testo di una trascrizione in corso è tenuto anche dal motore web finché la seduta non è salvata: i dettagli e i limiti sono in [docs/CIFRATURA.md](docs/CIFRATURA.md). Tieni attiva anche la cifratura del disco (FileVault su Mac, BitLocker su Windows) e proteggi l'accesso al computer.
 
 ## Pazienti e cartelle
 

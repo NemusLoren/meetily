@@ -1,6 +1,6 @@
 [package]
 name = "meetily"
-version = "0.5.0"
+version = "0.7.1"
 description = "A Tauri App for meeting minutes"
 authors = ["Sujith S"]
 license = "MIT"
@@ -64,6 +64,7 @@ sha2 = "0.10"
 
 [dependencies]
 serde_json = "1.0"
+zip = { version = "2.2", default-features = false, features = ["deflate"] }  # scrittura dei documenti Word (.docx)
 serde = { version = "1.0", features = ["derive"] }
 anyhow = "1.0"
 once_cell = "1.17.1"
@@ -151,6 +152,9 @@ whatlang = "0.16.4"
 ffmpeg-sidecar = { git = "https://github.com/nathanbabcock/ffmpeg-sidecar", branch = "main" }
 
 sqlx = { version = "0.8", features = [ "runtime-tokio", "sqlite", "chrono"] }
+# SQLite cifrato (SQLCipher) compilato dentro l'app, con OpenSSL incluso: stessa libreria su macOS e Windows.
+# La versione deve restare quella usata da sqlx-sqlite (0.30.x).
+libsqlite3-sys = { version = "0.30", features = ["bundled-sqlcipher-vendored-openssl"] }
 
 # Common Tauri configuration
 tauri = { version = "2.6.2", features = [ "macos-private-api", "tray-icon"] }
@@ -159,6 +163,8 @@ tauri-plugin-dialog = "2.3.0"
 tauri-plugin-store = "2.4.0"
 tauri-plugin-notification = "2.3.1"
 tauri-plugin-process = "2.3.0"
+# Aggiornamento automatico da GitHub (solo desktop): scarica, verifica la firma e installa
+tauri-plugin-updater = "2"
 
 # Desktop-only single instance guard
 [target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]

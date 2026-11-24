@@ -12,6 +12,7 @@ import { usePaginatedTranscripts } from "@/hooks/usePaginatedTranscripts";
 import { parseSummaryContent } from "@/lib/summary-content";
 
 import { t } from '@/i18n';
+import { patientService } from '@/services/patientService';
 interface MeetingDetailsResponse {
   id: string;
   title: string;
@@ -75,9 +76,16 @@ function MeetingDetailsContent() {
       return;
     }
 
-    // Respect user's auto-summary toggle preference
-    if (!isAutoSummary) {
-      console.log('Auto-summary is disabled in settings');
+    // Il paziente può avere deciso diversamente dall'impostazione generale
+    let patientAuto: boolean | null = null;
+    try {
+      patientAuto = (await patientService.meetingAiSettings(meetingId || '')).autoSummary;
+    } catch {
+      patientAuto = null;
+    }
+    const autoEnabled = patientAuto ?? isAutoSummary;
+    if (!autoEnabled) {
+      console.log('Auto-summary is disabled (patient or general settings)');
       setHasCheckedAutoGen(true);
       return;
     }
@@ -117,7 +125,7 @@ function MeetingDetailsContent() {
     }
 
     setHasCheckedAutoGen(true);
-  }, [hasCheckedAutoGen, checkForGemmaModel, source, isAutoSummary]);
+  }, [hasCheckedAutoGen, checkForGemmaModel, source, isAutoSummary, meetingId]);
 
   // Sync meeting metadata from pagination hook to meeting details state
   useEffect(() => {

@@ -160,8 +160,8 @@ pub async fn import_and_initialize_database(
             format!("Failed to import database: {}", e)
         })?;
 
-    // Update app state with the new manager
-    app.manage(AppState { db_manager });
+    // Aggancia il database allo stato dell'app (creato all'avvio)
+    app.state::<AppState>().db_manager.attach_from(&db_manager);
 
     info!("Legacy database imported and initialized successfully");
 
@@ -184,8 +184,8 @@ pub async fn initialize_fresh_database(app: AppHandle) -> Result<(), String> {
             format!("Failed to initialize database: {}", e)
         })?;
 
-    // Update app state with the new manager
-    app.manage(AppState { db_manager: db_manager.clone() });
+    // Aggancia il database allo stato dell'app (creato all'avvio)
+    app.state::<AppState>().db_manager.attach_from(&db_manager);
 
     // Set default model configuration for fresh installs
     let pool = db_manager.pool();

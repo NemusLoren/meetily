@@ -2,6 +2,12 @@
 
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import {
+  DEFAULT_TRANSCRIPTION_CHOICE,
+  TRANSCRIPTION_CHOICES,
+  parseTranscriptionChoice,
+  type TranscriptionChoice,
+} from '@/lib/transcriptionChoice';
 import { listen } from '@tauri-apps/api/event';
 import type { PermissionStatus, OnboardingPermissions } from '@/types/onboarding';
 import { resolveOnboardingSummaryModelStatus } from '@/lib/onboarding-summary-model';
@@ -62,9 +68,14 @@ interface OnboardingContextType {
   setPermissionStatus: (permission: keyof OnboardingPermissions, status: PermissionStatus) => void;
   setPermissionsSkipped: (skipped: boolean) => void;
   completeOnboarding: () => Promise<void>;
+  /** Motore di trascrizione scelto: 'accuracy' = Whisper large-v3 (consigliato), 'realtime' = Parakeet */
+  transcriptionChoice: TranscriptionChoice;
+  setTranscriptionChoice: (choice: TranscriptionChoice) => void;
   startBackgroundDownloads: (options: StartBackgroundDownloadsOptions) => Promise<void>;
   retryParakeetDownload: () => Promise<void>;
 }
+
+const TRANSCRIPTION_CHOICE_KEY = 'trascrivi-seduta.transcription-choice';
 
 interface StartBackgroundDownloadsOptions {
   includeParakeet: boolean;
@@ -78,6 +89,24 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
   const [currentStep, setCurrentStep] = useState(1);
   const [completed, setCompleted] = useState(false);
   const [parakeetDownloaded, setParakeetDownloaded] = useState(false);
+  const [transcriptionChoice, setTranscriptionChoiceState] = useState<TranscriptionChoice>(DEFAULT_TRANSCRIPTION_CHOICE);
+  useEffect(() => {
+    // la scelta resta anche se l'app viene chiusa a metà della configurazione
+    try {
+      const saved = parseTranscriptionChoice(window.localStorage.getItem(TRANSCRIPTION_CHOICE_KEY));
+      if (saved) setTranscriptionChoiceState(saved);
+    } catch {
+      // senza localStorage vale il valore predefinito
+    }
+  }, []);
+  const setTranscriptionChoice = (choice: TranscriptionChoice) => {
+    setTranscriptionChoiceState(choice);
+    try {
+      window.localStorage.setItem(TRANSCRIPTION_CHOICE_KEY, choice);
+    } catch {
+      // ignorato: la scelta vale solo per questa sessione
+    }
+  };
   const [parakeetProgress, setParakeetProgress] = useState(0);
   const [parakeetProgressInfo, setParakeetProgressInfo] = useState<ParakeetProgressInfo>({
     percent: 0,
@@ -497,6 +526,8 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
       // Onboarding always uses builtin-ai with selected model
       await invoke('complete_onboarding', {
         model: modelToSave,
+        transcriptionEngine: TRANSCRIPTION_CHOICES[transcriptionChoice].engine,
+        whisperModel: TRANSCRIPTION_CHOICES[transcriptionChoice].model,
       });
       setCompleted(true);
       console.log('[OnboardingContext] Onboarding completed with model:', modelToSave);
@@ -634,6 +665,8 @@ export function OnboardingProvider({ children }: { children: React.ReactNode }) 
         setPermissionStatus,
         setPermissionsSkipped,
         completeOnboarding,
+        transcriptionChoice,
+        setTranscriptionChoice,
         startBackgroundDownloads,
         retryParakeetDownload,
       }}

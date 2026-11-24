@@ -267,11 +267,9 @@ impl RecordingSaver {
     /// Write metadata.json to disk (atomic write with temp file)
     fn write_metadata(&self, folder: &PathBuf, metadata: &MeetingMetadata) -> Result<()> {
         let metadata_path = folder.join("metadata.json");
-        let temp_path = folder.join(".metadata.json.tmp");
-
         let json_string = serde_json::to_string_pretty(metadata)?;
-        std::fs::write(&temp_path, json_string)?;
-        std::fs::rename(&temp_path, &metadata_path)?;  // Atomic
+        // cifrato se la protezione dei dati è attiva (scrittura atomica con file temporaneo)
+        crate::secure_file::write_atomic(&metadata_path, json_string.as_bytes())?;
 
         Ok(())
     }
@@ -289,8 +287,6 @@ impl RecordingSaver {
         info!("Writing {} transcript segments to JSON", segments_clone.len());
 
         let transcript_path = folder.join("transcripts.json");
-        let temp_path = folder.join(".transcripts.json.tmp");
-
         // Create JSON structure
         let json = serde_json::json!({
             "version": "1.0",
@@ -306,24 +302,11 @@ impl RecordingSaver {
                 anyhow::anyhow!("JSON serialization failed: {}", e)
             })?;
 
-        // Write to temp file with error handling
-        std::fs::write(&temp_path, &json_string)
+        // Scrittura atomica; cifrata se la protezione dei dati è attiva
+        crate::secure_file::write_atomic(&transcript_path, json_string.as_bytes())
             .map_err(|e| {
-                error!("Failed to write transcript temp file");
-                anyhow::anyhow!("Failed to write temp file: {}", e)
-            })?;
-
-        // Verify temp file was written correctly
-        if !temp_path.exists() {
-            error!("Temp transcript file does not exist after write");
-            return Err(anyhow::anyhow!("Temp file verification failed"));
-        }
-
-        // Atomic rename
-        std::fs::rename(&temp_path, &transcript_path)
-            .map_err(|e| {
-                error!("Failed to replace transcript file");
-                anyhow::anyhow!("Failed to rename transcript file: {}", e)
+                error!("Failed to write transcript file");
+                anyhow::anyhow!("Failed to write transcript file: {}", e)
             })?;
 
         info!("✅ Successfully wrote transcripts.json with {} segments", segments_clone.len());

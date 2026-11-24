@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
-import { Copy, Save, Loader2 } from 'lucide-react';
+import { Copy, FileDown, Save, Loader2 } from 'lucide-react';
 import Analytics from '@/lib/analytics';
 
 import { t } from '@/i18n';
@@ -11,6 +11,7 @@ interface SummaryUpdaterButtonGroupProps {
   isDirty: boolean;
   onSave: () => Promise<void>;
   onCopy: () => Promise<void>;
+  onExportWord?: () => Promise<void>;
 }
 
 export function SummaryUpdaterButtonGroup({
@@ -18,6 +19,7 @@ export function SummaryUpdaterButtonGroup({
   isDirty,
   onSave,
   onCopy,
+  onExportWord,
 }: SummaryUpdaterButtonGroupProps) {
   return (
     <ButtonGroup>
@@ -60,6 +62,19 @@ export function SummaryUpdaterButtonGroup({
         <Copy />
         <span className="hidden @[40rem]:inline">{t("Copy")}</span>
       </Button>
+
+      {onExportWord && (
+        <Button
+          variant="outline"
+          size="sm"
+          title={t("Export to Word")}
+          onClick={() => void onExportWord()}
+          className="cursor-pointer"
+        >
+          <FileDown />
+          <span className="hidden @[40rem]:inline">{t("Word")}</span>
+        </Button>
+      )}
 
     </ButtonGroup>
   );

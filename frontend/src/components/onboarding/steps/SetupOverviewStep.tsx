@@ -3,6 +3,7 @@ import { Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { OnboardingContainer } from '../OnboardingContainer';
 import { useOnboarding } from '@/contexts/OnboardingContext';
+import { describeChoice } from '@/lib/transcriptionChoice';
 import {
   Tooltip,
   TooltipContent,
@@ -12,7 +13,7 @@ import {
 
 import { t } from '@/i18n';
 export function SetupOverviewStep() {
-  const { goNext } = useOnboarding();
+  const { goNext, transcriptionChoice, setTranscriptionChoice } = useOnboarding();
   const [isMac, setIsMac] = useState(false);
 
   useEffect(() => {
@@ -52,6 +53,38 @@ export function SetupOverviewStep() {
       totalSteps={isMac ? 4 : 3}
     >
       <div className="flex flex-col items-center space-y-10">
+        {/* Scelta del motore di trascrizione */}
+        <fieldset className="w-full max-w-md space-y-3">
+          <legend className="mb-1 text-sm font-medium text-gray-900">{t("How do you want to transcribe?")}</legend>
+          {(['max', 'medium', 'realtime'] as const).map((id) => ({ id, ...describeChoice(id) })).map((o) => (
+            <label
+              key={o.id}
+              className={`flex cursor-pointer gap-3 rounded-lg border p-4 transition-colors ${
+                transcriptionChoice === o.id ? 'border-blue-500 bg-blue-50' : 'border-gray-200 bg-white hover:bg-gray-50'
+              }`}
+            >
+              <input
+                type="radio"
+                name="transcription-engine"
+                value={o.id}
+                checked={transcriptionChoice === o.id}
+                onChange={() => setTranscriptionChoice(o.id)}
+                className="mt-1"
+              />
+              <span className="space-y-1">
+                <span className="flex items-center gap-2 font-medium text-gray-900">
+                  {o.title}
+                  {o.badge && <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-normal text-white">{o.badge}</span>}
+                </span>
+                {o.lines.map((l) => (
+                  <span key={l} className="block text-sm text-gray-600">{l}</span>
+                ))}
+              </span>
+            </label>
+          ))}
+          <p className="text-xs text-gray-500">{t("You can change this later in Settings.")}</p>
+        </fieldset>
+
         {/* Steps Card */}
         <div className="w-full max-w-md bg-white rounded-lg border border-gray-200 p-4">
           <div className="space-y-4">

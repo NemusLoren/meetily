@@ -163,7 +163,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
 
   // Update current meeting when on home page
   useEffect(() => {
-    if (pathname === '/') {
+    if (pathname === '/' || pathname === '/record') {
       setCurrentMeeting({ id: 'intro-call', title: t("+ New Call") });
     }
     setSidebarItems(baseItems);
@@ -177,8 +177,8 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
   // Function to handle recording toggle from sidebar
   const handleRecordingToggle = () => {
     if (!isRecording) {
-      // Check if already on home page
-      if (pathname === '/') {
+      // La registrazione sta in /record (la home è l'elenco delle cartelle paziente)
+      if (pathname === '/record') {
         // Already on home - trigger recording directly via custom event
         console.log('Triggering recording from sidebar (already on home page)');
         window.dispatchEvent(new CustomEvent('start-recording-from-sidebar'));
@@ -186,7 +186,7 @@ export function SidebarProvider({ children }: { children: React.ReactNode }) {
         // Not on home - navigate and use auto-start mechanism
         console.log('Navigating to home page with auto-start flag');
         sessionStorage.setItem('autoStartRecording', 'true');
-        router.push('/');
+        router.push('/record');
       }
 
       // Track recording initiation from sidebar

@@ -172,8 +172,12 @@ pub async fn complete_onboarding<R: Runtime>(
     app: AppHandle<R>,
     state: tauri::State<'_, AppState>,
     model: String,
+    transcription_engine: Option<String>,
+    whisper_model: Option<String>,
 ) -> Result<(), String> {
     info!("Completing onboarding with builtin-ai model: {}", model);
+    // "whisper" = massima precisione (Whisper large-v3); altrimenti Parakeet (tempo reale)
+    let use_whisper = transcription_engine.as_deref() == Some("whisper");
 
     // Step 1: Save model configuration to SQLite database FIRST
     let pool = state.db_manager.pool();
@@ -191,16 +195,22 @@ pub async fn complete_onboarding<R: Runtime>(
     }
     info!("Saved builtin-ai model config: model={}", model);
 
-    // Save transcription model config (parakeet provider) - always parakeet
-    if let Err(e) = SettingsRepository::save_transcript_config(
-        pool,
-        "parakeet",
-        crate::config::DEFAULT_PARAKEET_MODEL,
-    ).await {
+    // Motore di trascrizione scelto all'installazione
+    // Modelli Whisper proponibili all'installazione (massima precisione / precisione media)
+    let whisper_choice = match whisper_model.as_deref() {
+        Some(m @ ("large-v3-turbo" | "large-v3-q5_0")) => m,
+        _ => "large-v3-turbo",
+    };
+    let (provider, transcript_model) = if use_whisper {
+        ("localWhisper", whisper_choice)
+    } else {
+        ("parakeet", crate::config::DEFAULT_PARAKEET_MODEL)
+    };
+    if let Err(e) = SettingsRepository::save_transcript_config(pool, provider, transcript_model).await {
         error!("Failed to save transcription model config: {}", e);
         return Err(format!("Failed to save transcription model config: {}", e));
     }
-    info!("Saved transcription model config: provider=parakeet, model={}", crate::config::DEFAULT_PARAKEET_MODEL);
+    info!("Saved transcription model config: provider={}, model={}", provider, transcript_model);
 
     // Step 2: Only NOW mark onboarding as complete (after DB operations succeed)
     let mut status = load_onboarding_status(&app)
@@ -209,7 +219,7 @@ pub async fn complete_onboarding<R: Runtime>(
 
     status.completed = true;
     status.current_step = 4; // Max step (4 on macOS with permissions, 3 on other platforms)
-    status.model_status.parakeet = "downloaded".to_string();
+    status.model_status.parakeet = if use_whisper { "not_downloaded" } else { "downloaded" }.to_string();
     status.model_status.summary = "downloaded".to_string();
     status.model_status.selected_summary_model = Some(model.clone());
 

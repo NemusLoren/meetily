@@ -33,4 +33,8 @@ pub const WHISPER_MODEL_CATALOG: &[(&str, &str, u32, &str, &str, &str)] = &[
     ("medium-q5_0", "ggml-medium-q5_0.bin", 514, "High", "Medium", "Quantized medium model, professional quality"),
     ("large-v3-turbo-q5_0", "ggml-large-v3-turbo-q5_0.bin", 547, "High", "Medium", "Quantized large model, best balance"),
     ("large-v3-q5_0", "ggml-large-v3-q5_0.bin", 1031, "High", "Slow", "Quantized large model, high accuracy"),
+
+    // Sperimentale: BuzzASR Italian (large-v3 affinato sull'italiano, licenza MIT), convertito in GGML q5_0.
+    // Non ha un indirizzo di download: il file va copiato a mano nella cartella dei modelli.
+    ("buzz-italian-q5_0", "ggml-buzz-italian-q5_0.bin", 1031, "High", "Slow", "Experimental: BuzzASR Italian (Italian only), copy the file by hand"),
 ];

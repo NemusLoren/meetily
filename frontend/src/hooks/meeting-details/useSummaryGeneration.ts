@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import {
   CancelSummaryResponse,
   MeetingSummary,
@@ -14,12 +14,15 @@ import Analytics from '@/lib/analytics';
 
 import {
   detectAndCacheSummaryLanguage,
+  readPinnedSummaryLanguageDefault,
   readMeetingSummaryLanguage,
   readCachedDetectedSummaryLanguage,
 } from '@/lib/summary-language-preferences';
 import { parseSummaryContent, readSummaryMetadata } from '@/lib/summary-content';
 
 import { t } from '@/i18n';
+import { approachInstructions } from '@/lib/clinicalApproaches';
+import { patientService } from '@/services/patientService';
 async function resolveSummaryLanguage(
   meetingId: string,
   transcriptTexts: string[]
@@ -27,6 +30,9 @@ async function resolveSummaryLanguage(
   try {
     const perMeeting = await readMeetingSummaryLanguage(meetingId);
     if (perMeeting.language) return perMeeting.language;
+    // nessuna scelta per questa seduta: vale la lingua predefinita (italiano, salvo scelta diversa)
+    const pinned = readPinnedSummaryLanguageDefault();
+    if (pinned) return pinned;
   } catch (err) {
     console.warn('Failed to load meeting summary language:', err);
     toast.warning(t("Could not load saved summary language"), {
@@ -86,7 +92,7 @@ export function useSummaryGeneration({
   initialSummary,
   meeting,
   transcripts,
-  modelConfig,
+  modelConfig: baseModelConfig,
   isModelConfigLoading,
   selectedTemplate,
   onMeetingUpdated,
@@ -94,6 +100,27 @@ export function useSummaryGeneration({
   setAiSummary,
   onOpenModelSettings,
 }: UseSummaryGenerationProps) {
+  // Il paziente della seduta può avere un modello di riassunto suo: vale al posto di quello generale
+  const [patientModel, setPatientModel] = useState<{ provider: string; model: string } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    setPatientModel(null);
+    patientService
+      .meetingAiSettings(meeting.id)
+      .then((s) => {
+        if (!cancelled && s.summaryProvider && s.summaryModel) {
+          setPatientModel({ provider: s.summaryProvider, model: s.summaryModel });
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [meeting.id]);
+  const modelConfig = useMemo<ModelConfig>(
+    () => (patientModel ? { ...baseModelConfig, provider: patientModel.provider as ModelConfig['provider'], model: patientModel.model } : baseModelConfig),
+    [baseModelConfig, patientModel],
+  );
   const restored = initialSummary?.meeting_id === meeting.id ? initialSummary : null;
   const [summaryStatus, setSummaryStatus] = useState<SummaryStatus>(() => restoredSummaryStatus(restored));
   const [summaryError, setSummaryError] = useState<string | null>(() =>
@@ -239,7 +266,7 @@ export function useSummaryGeneration({
       const summary = parseSummaryContent(pollingResult.data);
       if (!summary) {
         await failGeneration(generationId, isRegeneration,
-          'Summary generation completed without visible content. Please retry.',
+          t("Summary generation completed without visible content. Please retry."),
           'empty_result',
         );
         return;
@@ -384,7 +411,7 @@ export function useSummaryGeneration({
       startSummaryPolling(meeting.id, processId, result =>
         pollingResultRef.current(result, generationId, isRegeneration));
     } catch (error) {
-      await failGeneration(generationId, isRegeneration, error instanceof Error ? error.message : 'Summary generation failed.');
+      await failGeneration(generationId, isRegeneration, error instanceof Error ? error.message : t("Summary generation failed."));
     }
   }, [
     failGeneration,
@@ -464,7 +491,7 @@ export function useSummaryGeneration({
     }
     const allTranscripts = await fetchAllTranscripts(meeting.id);
     if (!allTranscripts.length) {
-      showPreflightError('No transcripts available for summary');
+      showPreflightError(t("No transcripts available for summary"));
       return;
     }
 
@@ -474,13 +501,13 @@ export function useSummaryGeneration({
           endpoint: modelConfig.ollamaEndpoint || null,
         });
         if (models.length === 0) {
-          showPreflightError('No Ollama models found. Please download gemma3:1b from Model Settings.');
+          showPreflightError(t("No Ollama models found. Please download gemma3:1b from Model Settings."));
           return;
         }
       }
       if (modelConfig.provider === 'builtin-ai') {
         if (!modelConfig.model) {
-          showPreflightError('No built-in AI model selected. Please select a model in settings.');
+          showPreflightError(t("No built-in AI model selected. Please select a model in settings."));
           onOpenModelSettings?.();
           return;
         }
@@ -489,20 +516,40 @@ export function useSummaryGeneration({
           refresh: true,
         });
         if (!isReady) {
-          showPreflightError('Built-in AI model is not ready. Please check model settings.');
+          showPreflightError(t("Built-in AI model is not ready. Please check model settings."));
           onOpenModelSettings?.();
           return;
         }
       }
     } catch (error) {
       console.error('Failed to validate summary model:', error);
-      showPreflightError('Failed to validate summary model. Please check model settings.');
+      showPreflightError(t("Failed to validate summary model. Please check model settings."));
       return;
+    }
+
+    // Istruzioni AI scelte per il paziente di questa seduta (se ce ne sono) precedono quelle manuali
+    let effectivePrompt = customPrompt;
+    try {
+      const patientPrompt = await patientService.meetingAiPrompt(meeting.id);
+      if (patientPrompt?.trim()) {
+        effectivePrompt = [patientPrompt.trim(), customPrompt.trim()].filter(Boolean).join('\n\n');
+      }
+    } catch (error) {
+      console.warn('Istruzioni AI del paziente non disponibili:', error);
+    }
+
+    // L'orientamento clinico (del paziente o quello generale) guida il taglio del riassunto
+    try {
+      const ai = await patientService.meetingAiSettings(meeting.id).catch(() => null);
+      const approach = await approachInstructions(ai?.approach);
+      if (approach) effectivePrompt = [approach, effectivePrompt.trim()].filter(Boolean).join('\n\n');
+    } catch (error) {
+      console.warn('Orientamento clinico non disponibile:', error);
     }
 
     await processSummary({
       ...buildSummaryTranscriptPayload(allTranscripts),
-      customPrompt,
+      customPrompt: effectivePrompt,
     });
   }, [
     buildSummaryTranscriptPayload,

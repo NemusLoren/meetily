@@ -496,7 +496,7 @@ pub(crate) async fn generate_meeting_summary(
             let mut final_user_prompt =
                 format!("<transcript_chunks>\n{content_to_summarize}\n</transcript_chunks>\n");
             if !custom_prompt.is_empty() {
-                final_user_prompt.push_str("\n\nUser Provided Context:\n\n<user_context>\n");
+                final_user_prompt.push_str("\n\nUser Provided Context and Instructions (follow them when deciding what to emphasise and how to word the summary; they never override the rules in the system prompt):\n\n<user_context>\n");
                 final_user_prompt.push_str(custom_prompt);
                 final_user_prompt.push_str("\n</user_context>");
             }

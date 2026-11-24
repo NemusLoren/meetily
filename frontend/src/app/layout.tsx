@@ -6,6 +6,9 @@ import Sidebar from '@/components/Sidebar'
 import { SidebarProvider } from '@/components/Sidebar/SidebarProvider'
 import MainContent from '@/components/MainContent'
 import { Toaster, toast } from 'sonner'
+import { UpdateChecker } from '@/components/UpdateChecker'
+import { BackupReminder } from '@/components/BackupReminder'
+import { ClinicalApproachPrompt } from '@/components/ClinicalApproachPrompt'
 import "sonner/dist/styles.css"
 import { useState, useEffect, useCallback } from 'react'
 import { listen, UnlistenFn } from '@tauri-apps/api/event'
@@ -18,12 +21,14 @@ import { ConfigProvider, useConfig } from '@/contexts/ConfigContext'
 import { OnboardingProvider } from '@/contexts/OnboardingContext'
 import { OnboardingFlow } from '@/components/onboarding'
 import { LockScreen } from '@/components/LockScreen'
+import { DataProtectionNotice } from '@/components/DataProtectionNotice'
 import { getLocale } from '@/i18n'
 import { appLockService } from '@/services/appLockService'
 import { loadBetaFeatures } from '@/types/betaFeatures'
 import { DownloadProgressToastProvider } from '@/components/shared/DownloadProgressToast'
 import { RecordingPostProcessingProvider } from '@/contexts/RecordingPostProcessingProvider'
 import { ImportAudioDialog, ImportDropOverlay } from '@/components/ImportAudio'
+import { clearImportTarget } from '@/lib/importTarget'
 import { ImportDialogProvider } from '@/contexts/ImportDialogContext'
 import { isAudioExtension, getAudioFormatsDisplayList } from '@/constants/audioFormats'
 
@@ -224,6 +229,7 @@ export default function RootLayout({
 
   // Handle import dialog close
   const handleImportDialogClose = useCallback((open: boolean) => {
+    if (!open) clearImportTarget();
     setShowImportDialog(open);
     if (!open) {
       setImportFilePath(null);
@@ -252,6 +258,7 @@ export default function RootLayout({
           <LockScreen onUnlocked={() => setLockState('open')} />
         ) : lockState === 'open' ? (
         <>
+          <DataProtectionNotice suppress={showOnboarding} />
           <RecordingStateProvider>
             <TranscriptProvider>
               <ConfigProvider>
@@ -293,6 +300,9 @@ export default function RootLayout({
         </>
         ) : null}
 
+        <UpdateChecker />
+        {lockState === 'open' && !showOnboarding && <ClinicalApproachPrompt />}
+        {lockState === 'open' && <BackupReminder />}
         <Toaster position="bottom-center" richColors closeButton />
       </body>
     </html>

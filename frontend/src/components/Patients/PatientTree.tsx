@@ -8,6 +8,7 @@ import {
 import { toast } from 'sonner';
 import {
   formatDay,
+  sessionDisplayTitle,
   patientErrorMessage,
   patientService,
   type PatientFolder,
@@ -139,7 +140,7 @@ export function PatientTree({
                   onClick={() => onOpenSession(s.id, s.title)}
                 >
                   <File className="mr-2 h-3.5 w-3.5 flex-shrink-0 text-gray-500" />
-                  <span className="flex-1 break-words">{s.title}</span>
+                  <span className="flex-1 break-words">{sessionDisplayTitle(s.title, day.date)}</span>
                   <div className="flex items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
                     <button
                       className={iconBtn}

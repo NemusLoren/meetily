@@ -24,7 +24,7 @@ L'app scarica un modello di trascrizione (alcune centinaia di MB): serve interne
 
 ## Aggiornare
 
-Non ci sono aggiornamenti automatici. Scarica la nuova versione dalla pagina **Releases** e installala sopra la precedente: i tuoi dati restano.
+L'app ti avvisa quando c'è una nuova versione (all'avvio, al massimo una volta al giorno; si disattiva in **Impostazioni → Preferenze → Aggiornamenti**, dove c'è anche «Controlla ora»). Con **Installa e riavvia** scarica, controlla la firma, installa e si riavvia (in alternativa scarica il `.dmg` dalla pagina **Releases**). I dati (sedute, pazienti, impostazioni) stanno fuori dall'app e restano.
 
 ## Problemi?
 

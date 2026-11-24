@@ -16,6 +16,8 @@
  * 3. Remove conditional checks - feature is now always-on
  */
 
+import { t } from '@/i18n';
+
 export interface BetaFeatures {
   /**
    * Import audio files and retranscribe existing meetings with different language settings
@@ -33,14 +35,14 @@ export const DEFAULT_BETA_FEATURES: BetaFeatures = {
  * Human-readable feature names for UI display
  */
 export const BETA_FEATURE_NAMES: Record<keyof BetaFeatures, string> = {
-  importAndRetranscribe: 'Import Audio & Retranscribe',
+  importAndRetranscribe: t("Import Audio & Retranscribe"),
 };
 
 /**
  * Feature descriptions for UI tooltips/help text
  */
 export const BETA_FEATURE_DESCRIPTIONS: Record<keyof BetaFeatures, string> = {
-  importAndRetranscribe: 'Import audio files to transcribe or retranscribe existing meetings with different language settings.',
+  importAndRetranscribe: t("Import audio files to transcribe or retranscribe existing sessions with a different language or model. Beta feature: check the result."),
 };
 
 /**
@@ -60,7 +62,7 @@ export function loadBetaFeatures(): BetaFeatures {
   }
 
   try {
-    const saved = localStorage.getItem('betaFeatures');
+    const saved = localStorage.getItem('betaFeatures.v2');
     if (saved) {
       const parsed = JSON.parse(saved) as Partial<BetaFeatures>;
       // Merge with defaults to handle missing keys (graceful degradation)
@@ -82,7 +84,7 @@ export function saveBetaFeatures(features: BetaFeatures): void {
   if (typeof window === 'undefined') return;
 
   try {
-    localStorage.setItem('betaFeatures', JSON.stringify(features));
+    localStorage.setItem('betaFeatures.v2', JSON.stringify(features));
   } catch (error) {
     console.error('[BetaFeatures] Failed to save to localStorage:', error);
   }

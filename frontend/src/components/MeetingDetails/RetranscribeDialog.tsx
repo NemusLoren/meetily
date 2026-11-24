@@ -22,6 +22,10 @@ import { toast } from 'sonner';
 import { useConfig } from '@/contexts/ConfigContext';
 import { LANGUAGES } from '@/constants/languages';
 import { useTranscriptionModels, ModelOption } from '@/hooks/useTranscriptionModels';
+import { IMPORT_WHISPER_MODEL } from '@/lib/transcriptionChoice';
+import { PreferredModelNotice } from '../ImportAudio/PreferredModelNotice';
+
+const PREFERRED_MODEL = { provider: 'whisper' as const, name: IMPORT_WHISPER_MODEL };
 import Analytics from '@/lib/analytics';
 
 import { t } from '@/i18n';
@@ -73,7 +77,7 @@ export function RetranscribeDialog({
     loadingModels,
     fetchModels,
     resetSelection,
-  } = useTranscriptionModels(transcriptModelConfig);
+  } = useTranscriptionModels(transcriptModelConfig, PREFERRED_MODEL);
 
   // Stable refs for callbacks to avoid listener re-registration
   const onCompleteRef = useRef(onComplete);
@@ -285,6 +289,7 @@ export function RetranscribeDialog({
             ) : (
               <>
                 <RefreshCw className="h-5 w-5 text-blue-600" />{t("Retranscribe Meeting")}
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">{t("Beta")}</span>
               </>
             )}
           </DialogTitle>
@@ -330,6 +335,14 @@ export function RetranscribeDialog({
                 </p>
               </div>
             )
+          )}
+
+          {!isProcessing && !error && (
+            <PreferredModelNotice
+              installed={availableModels.some((m) => m.provider === 'whisper' && m.name === IMPORT_WHISPER_MODEL)}
+              loading={loadingModels}
+              onInstalled={() => fetchModels()}
+            />
           )}
 
           {!isProcessing && !error && availableModels.length > 0 && (

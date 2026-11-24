@@ -729,12 +729,11 @@ fn write_retranscription_metadata(
     audio_filename: &str,
 ) -> Result<()> {
     let metadata_path = folder.join("metadata.json");
-    let temp_path = folder.join(".metadata.json.tmp");
     let now = chrono::Utc::now().to_rfc3339();
 
-    // Try to read existing metadata and update it
+    // Try to read existing metadata and update it (può essere cifrato)
     let json = if metadata_path.exists() {
-        let existing = std::fs::read_to_string(&metadata_path)?;
+        let existing = String::from_utf8(crate::secure_file::read_all(&metadata_path)?)?;
         let mut value: serde_json::Value = serde_json::from_str(&existing)?;
         if let Some(obj) = value.as_object_mut() {
             obj.insert("duration_seconds".to_string(), serde_json::json!(duration_seconds));
@@ -760,8 +759,7 @@ fn write_retranscription_metadata(
     };
 
     let json_string = serde_json::to_string_pretty(&json)?;
-    std::fs::write(&temp_path, &json_string)?;
-    std::fs::rename(&temp_path, &metadata_path)?;
+    crate::secure_file::write_atomic(&metadata_path, json_string.as_bytes())?;
 
     info!("Wrote metadata.json to {}", metadata_path.display());
     Ok(())

@@ -6,6 +6,7 @@ import { Section } from './Section';
 import { EditableTitle } from '../EditableTitle';
 import { ExclamationTriangleIcon, CheckCircleIcon, ClipboardDocumentCheckIcon } from '@heroicons/react/24/outline';
 
+import { exportToWord } from '@/lib/exportWord';
 import { t } from '@/i18n';
 interface Props {
   summary: Summary | null;
@@ -525,6 +526,12 @@ export const AISummary = ({ summary, status, error, onSummaryChange, onRegenerat
     setContextMenu(prev => ({ ...prev, visible: false }));
   }, [getSelectedBlocksContent]);
 
+  const handleExportBlocksWord = useCallback(() => {
+    const content = getSelectedBlocksContent();
+    setContextMenu(prev => ({ ...prev, visible: false }));
+    void exportToWord(t("Summary"), [{ markdown: content }], t("Summary"));
+  }, [getSelectedBlocksContent]);
+
   const handleDeleteBlocks = () => {
     handleDeleteSelectedBlocks();
     setContextMenu(prev => ({ ...prev, visible: false }));
@@ -687,6 +694,13 @@ export const AISummary = ({ summary, status, error, onSummaryChange, onRegenerat
           >
             <span className="text-gray-600">📋</span>
             <span>{t("Copy")} {selectedBlocks.length > 1 ? `${selectedBlocks.length} blocks` : 'block'}</span>
+          </button>
+          <button
+            className="w-full px-4 py-2 text-left hover:bg-gray-100 flex items-center space-x-2"
+            onClick={handleExportBlocksWord}
+          >
+            <span className="text-gray-600">📄</span>
+            <span>{t("Word")}</span>
           </button>
           <button
             className="w-full px-4 py-2 text-left hover:bg-gray-100 text-red-600 flex items-center space-x-2"

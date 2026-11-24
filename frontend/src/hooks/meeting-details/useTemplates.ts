@@ -2,9 +2,10 @@ import { useState, useEffect, useCallback } from 'react';
 import { invoke as invokeTauri } from '@tauri-apps/api/core';
 import { toast } from 'sonner';
 import Analytics from '@/lib/analytics';
+import { patientService } from '@/services/patientService';
 
 import { t } from '@/i18n';
-export function useTemplates() {
+export function useTemplates(meetingId?: string) {
   const [availableTemplates, setAvailableTemplates] = useState<Array<{
     id: string;
     name: string;
@@ -29,6 +30,21 @@ export function useTemplates() {
     };
     fetchTemplates();
   }, []);
+
+  // Il modello scelto per il paziente di questa seduta (se c'è) è quello di partenza
+  useEffect(() => {
+    if (!meetingId) return;
+    let cancelled = false;
+    patientService
+      .meetingAiSettings(meetingId)
+      .then((s) => {
+        if (!cancelled && s.template) setSelectedTemplate(s.template);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [meetingId]);
 
   // Handle template selection
   const handleTemplateSelection = useCallback((templateId: string, templateName: string) => {

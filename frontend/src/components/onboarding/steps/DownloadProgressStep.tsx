@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getSummaryModelSizeLabel, getSummaryModelSizeMb } from '@/lib/onboarding-summary-model';
 import type { ParakeetDownloadProgressEvent } from '@/lib/parakeet';
 
+import { TRANSCRIPTION_CHOICES } from '@/lib/transcriptionChoice';
 import { t } from '@/i18n';
 const PARAKEET_MODEL = 'parakeet-tdt-0.6b-v3-int8';
 
@@ -35,7 +36,13 @@ export function DownloadProgressStep() {
     setSummaryModelDownloaded,
     startBackgroundDownloads,
     completeOnboarding,
+    transcriptionChoice,
   } = useOnboarding();
+  // Massima precisione = Whisper large-v3; altrimenti Parakeet (tempo reale)
+  const choiceInfo = TRANSCRIPTION_CHOICES[transcriptionChoice];
+  const useWhisper = choiceInfo.engine === 'whisper';
+  const WHISPER_MODEL = choiceInfo.model ?? 'large-v3-turbo';
+  const WHISPER_SIZE_MB = choiceInfo.sizeMb;
 
   const [isMac, setIsMac] = useState(false);
 
@@ -46,6 +53,16 @@ export function DownloadProgressStep() {
     totalMb: 670,
     speedMbps: 0,
   });
+
+  const [whisperState, setWhisperState] = useState<DownloadState>({
+    status: 'waiting',
+    progress: 0,
+    downloadedMb: 0,
+    totalMb: WHISPER_SIZE_MB,
+    speedMbps: 0,
+  });
+  const whisperStartedRef = useRef(false);
+  const retryingWhisperRef = useRef(false);
 
   const [summaryState, setSummaryState] = useState<DownloadState>({
     status: summaryModelDownloaded ? 'completed' : 'waiting',
@@ -90,7 +107,7 @@ export function DownloadProgressStep() {
       setParakeetState((prev) => ({
         ...prev,
         status: 'error',
-        error: error instanceof Error ? error.message : 'Retry failed',
+        error: error instanceof Error ? error.message : t("Retry failed"),
       }));
 
       toast.error(t("Download retry failed"), {
@@ -103,6 +120,69 @@ export function DownloadProgressStep() {
       }, 2000);
     }
   };
+
+  // --- Whisper large-v3 (massima precisione) ---
+  const startWhisperDownload = async () => {
+    setWhisperState((prev) => ({ ...prev, status: 'downloading', error: undefined }));
+    try {
+      await invoke('whisper_init');
+      const models = await invoke<Array<{ name: string; status: unknown }>>('whisper_get_available_models');
+      const already = models.some((m) => m.name === WHISPER_MODEL && m.status === 'Available');
+      if (already) {
+        setWhisperState((prev) => ({ ...prev, status: 'completed', progress: 100, downloadedMb: WHISPER_SIZE_MB }));
+        return;
+      }
+      await invoke('whisper_download_model', { modelName: WHISPER_MODEL });
+    } catch (error) {
+      console.error('[DownloadProgressStep] Whisper download failed:', error);
+      setWhisperState((prev) => ({ ...prev, status: 'error', error: error instanceof Error ? error.message : String(error) }));
+    }
+  };
+
+  const handleRetryWhisper = async () => {
+    if (retryingWhisperRef.current) return;
+    retryingWhisperRef.current = true;
+    await startWhisperDownload();
+    setTimeout(() => {
+      retryingWhisperRef.current = false;
+    }, 2000);
+  };
+
+  useEffect(() => {
+    if (!useWhisper || whisperStartedRef.current) return;
+    whisperStartedRef.current = true;
+    void startWhisperDownload();
+  }, [useWhisper]);
+
+  useEffect(() => {
+    if (!useWhisper) return;
+    let cancelled = false;
+    const unlisten: Array<() => void> = [];
+    const track = (p: Promise<() => void>) => p.then((fn) => (cancelled ? fn() : unlisten.push(fn))).catch(console.error);
+    track(listen<{ modelName: string; progress: number }>('model-download-progress', ({ payload }) => {
+      if (payload.modelName !== WHISPER_MODEL) return;
+      setWhisperState((prev) => ({
+        ...prev,
+        status: 'downloading',
+        progress: payload.progress,
+        downloadedMb: (payload.progress / 100) * WHISPER_SIZE_MB,
+      }));
+    }));
+    track(listen<{ modelName: string }>('model-download-complete', ({ payload }) => {
+      if (payload.modelName !== WHISPER_MODEL) return;
+      setWhisperState((prev) => ({ ...prev, status: 'completed', progress: 100, downloadedMb: WHISPER_SIZE_MB, error: undefined }));
+    }));
+    track(listen<{ modelName: string; error: string }>('model-download-error', ({ payload }) => {
+      if (payload.modelName !== WHISPER_MODEL) return;
+      setWhisperState((prev) => ({ ...prev, status: 'error', error: payload.error }));
+    }));
+    return () => {
+      cancelled = true;
+      unlisten.forEach((fn) => fn());
+    };
+  }, [useWhisper]);
+
+  const engineReady = useWhisper ? whisperState.status === 'completed' : parakeetDownloaded;
 
   // Retry summary download handler
   const handleRetrySummaryDownload = async () => {
@@ -138,7 +218,7 @@ export function DownloadProgressStep() {
       setSummaryState((prev) => ({
         ...prev,
         status: 'error',
-        error: error instanceof Error ? error.message : 'Retry failed',
+        error: error instanceof Error ? error.message : t("Retry failed"),
       }));
 
       toast.error(t("Summary model download retry failed"), {
@@ -168,6 +248,7 @@ export function DownloadProgressStep() {
 
   // Start the required transcription model immediately; summary readiness must not block it.
   useEffect(() => {
+    if (useWhisper) return; // con Whisper il download del motore parte dal suo effetto
     if (parakeetDownloadStartedRef.current) return;
     parakeetDownloadStartedRef.current = true;
 
@@ -339,8 +420,15 @@ export function DownloadProgressStep() {
   };
 
   const handleContinue = async () => {
+    if (useWhisper && whisperState.status !== 'completed') {
+      toast.error(t("Transcription engine required"), {
+        description: t("Please retry the download before continuing."),
+      });
+      return;
+    }
     // Verify actual model availability (catches state drift)
     try {
+      if (useWhisper) throw new Error('skip-parakeet-check');
       await invoke('parakeet_init');
       const actuallyAvailable = await invoke<boolean>('parakeet_has_available_models');
 
@@ -366,7 +454,7 @@ export function DownloadProgressStep() {
     }
 
     // Check if downloads are complete for toast notification
-    const downloadsComplete = parakeetState.status === 'completed' &&
+    const downloadsComplete = (useWhisper ? whisperState.status === 'completed' : parakeetState.status === 'completed') &&
       summaryState.status === 'completed';
 
     // Show toast if downloads still in progress
@@ -401,6 +489,7 @@ export function DownloadProgressStep() {
   };
 
   const renderDownloadCard = (
+    kind: 'transcription' | 'summary',
     title: string,
     icon: React.ReactNode,
     state: DownloadState,
@@ -472,9 +561,9 @@ export function DownloadProgressStep() {
             {state.status === 'cancelled' ? t("Download cancelled") : t("Download Error")}
           </p>
           {state.error && <p className="text-xs text-red-500 mt-1">{state.error}</p>}
-          {(title === 'Transcription Engine' || title === 'Summary Engine') && (
+          {(
             <button
-              onClick={title === 'Transcription Engine' ? handleRetryDownload : handleRetrySummaryDownload}
+              onClick={kind === 'transcription' ? (useWhisper ? handleRetryWhisper : handleRetryDownload) : handleRetrySummaryDownload}
               className="mt-3 w-full h-9 px-4 bg-gray-900 hover:bg-gray-800 text-white text-sm font-medium rounded-md transition-colors flex items-center justify-center gap-2"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -499,14 +588,16 @@ export function DownloadProgressStep() {
         {/* Download Cards */}
         <div className="w-full max-w-lg space-y-4">
           {renderDownloadCard(
-            'Transcription Engine',
+            'transcription',
+            t("Transcription Engine"),
             <Mic className="w-5 h-5 text-gray-600" />,
-            parakeetState,
-            '~670 MB'
+            useWhisper ? whisperState : parakeetState,
+            choiceInfo.sizeLabel
           )}
 
           {renderDownloadCard(
-            'Summary Engine',
+            'summary',
+            t("Summary Engine"),
             <Sparkles className="w-5 h-5 text-gray-600" />,
             summaryState,
             getSummaryModelSizeLabel(selectedSummaryModel || recommendedSummaryModel),
@@ -516,7 +607,7 @@ export function DownloadProgressStep() {
 
         {/* Info Message - Only show when Parakeet is downloaded */}
         <AnimatePresence>
-          {parakeetDownloaded && !summaryModelDownloaded && (
+          {engineReady && !summaryModelDownloaded && (
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -540,13 +631,13 @@ export function DownloadProgressStep() {
         <div className="w-full max-w-xs">
           <Button
             onClick={handleContinue}
-            disabled={!parakeetDownloaded || isCompleting}
+            disabled={!engineReady || isCompleting}
             className="w-full h-11 bg-gray-900 hover:bg-gray-800 text-white disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {(isCompleting || !parakeetDownloaded) ? (
+            {(isCompleting || !engineReady) ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
             ) : (
-              'Continue'
+              t("Continue")
             )}
           </Button>
         </div>

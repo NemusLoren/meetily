@@ -1,6 +1,9 @@
 import { invoke } from '@tauri-apps/api/core';
 import { normaliseLanguageCode } from '@/lib/summary-languages';
 
+/** Lingua del riassunto predefinita: italiano */
+export const DEFAULT_SUMMARY_LANGUAGE = 'it';
+const AUTO_SUMMARY_LANGUAGE = 'auto';
 export const SUMMARY_LANGUAGE_RECENTS_KEY = 'summaryLanguageRecents';
 export const SUMMARY_LANGUAGE_DEFAULT_KEY = 'summaryLanguageDefault';
 const SUMMARY_LANGUAGE_FALLBACK_PREFIX = 'summaryLanguageFallback';
@@ -33,17 +36,20 @@ export interface SummaryLanguageDetectionResult {
 export function readPinnedSummaryLanguageDefault(): string | null {
   if (typeof window === 'undefined') return null;
   try {
-    return normaliseLanguageCode(window.localStorage.getItem(SUMMARY_LANGUAGE_DEFAULT_KEY));
+    const stored = window.localStorage.getItem(SUMMARY_LANGUAGE_DEFAULT_KEY);
+    // mai scelto = italiano; "auto" = scelta esplicita di far rilevare la lingua dalla trascrizione
+    if (stored === null) return DEFAULT_SUMMARY_LANGUAGE;
+    if (stored === AUTO_SUMMARY_LANGUAGE) return null;
+    return normaliseLanguageCode(stored);
   } catch {
-    return null;
+    return DEFAULT_SUMMARY_LANGUAGE;
   }
 }
 
 export function writePinnedSummaryLanguageDefault(value: string | null): void {
   if (typeof window === 'undefined') return;
   try {
-    if (value) window.localStorage.setItem(SUMMARY_LANGUAGE_DEFAULT_KEY, value);
-    else window.localStorage.removeItem(SUMMARY_LANGUAGE_DEFAULT_KEY);
+    window.localStorage.setItem(SUMMARY_LANGUAGE_DEFAULT_KEY, value ?? AUTO_SUMMARY_LANGUAGE);
   } catch {
     // Preference writes are non-critical; meeting-specific persistence happens separately.
   }

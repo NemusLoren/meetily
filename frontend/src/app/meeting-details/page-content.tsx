@@ -1,5 +1,7 @@
 "use client";
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { MeetingSummary, SummaryProcessResponse } from '@/types';
 import { useSidebar } from '@/components/Sidebar/SidebarProvider';
@@ -7,6 +9,8 @@ import Analytics from '@/lib/analytics';
 import { invoke } from '@tauri-apps/api/core';
 import { toast } from 'sonner';
 import { TranscriptPanel } from '@/components/MeetingDetails/TranscriptPanel';
+import { TextSessionPanel } from '@/components/MeetingDetails/TextSessionPanel';
+import { patientService } from '@/services/patientService';
 import { SummaryPanel } from '@/components/MeetingDetails/SummaryPanel';
 import { MeetingDetailsSplitView, type MeetingDetailsTab } from '@/components/MeetingDetails/MeetingDetailsSplitView';
 import { ModelConfig } from '@/components/ModelSettingsModal';
@@ -62,6 +66,27 @@ export default function PageContent({
   const isRecording = false;
   const [activeTab, setActiveTab] = useState<MeetingDetailsTab>('transcript');
 
+  // Seduta solo testo: il testo scritto a mano al posto della trascrizione (null = seduta con audio)
+  const [sessionText, setSessionText] = useState<string | null>(null);
+  const flushTextRef = useRef<(() => Promise<void>) | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    setSessionText(null);
+    patientService
+      .getSessionText(meeting.id)
+      .then((v) => !cancelled && setSessionText(v))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [meeting.id]);
+  const registerFlush = useCallback((fn: () => Promise<void>) => {
+    flushTextRef.current = fn;
+  }, []);
+  const handleTextSaved = useCallback(async () => {
+    await onRefetchTranscripts?.();
+  }, [onRefetchTranscripts]);
+
   // Ref to store the modal open function from SummaryGeneratorButtonGroup
   const openModelSettingsRef = useRef<(() => void) | null>(null);
   const autoSwitchedSummaryMeetingIdsRef = useRef(new Set<string>());
@@ -69,14 +94,15 @@ export default function PageContent({
   const autoGenerationStartedMeetingIdRef = useRef<string | null>(null);
 
   // Sidebar context
-  const { serverAddress } = useSidebar();
+  const { serverAddress, patientsTree } = useSidebar();
+  const router = useRouter();
 
   // Get model config from ConfigContext
   const { modelConfig, setModelConfig, isModelConfigLoading } = useConfig();
 
   // Custom hooks
   const meetingData = useMeetingData({ meeting, summaryData, onMeetingUpdated });
-  const templates = useTemplates();
+  const templates = useTemplates(meeting.id);
 
   // Callback to register the modal open function
   const handleRegisterModalOpen = (openFn: () => void) => {
@@ -193,6 +219,25 @@ export default function PageContent({
       transition={{ duration: 0.3, ease: 'easeOut' }}
       className="flex flex-col h-screen min-w-0 bg-gray-50"
     >
+      {(() => {
+        // La cartella a cui appartiene la seduta, per tornarci con un clic
+        const owner = patientsTree?.patients.find((p) => p.days.some((d) => d.sessions.some((s) => s.id === meeting.id)));
+        const inNone = !owner && !!patientsTree?.unassigned.some((d) => d.sessions.some((s) => s.id === meeting.id));
+        const target = owner ? `/patient?id=${encodeURIComponent(owner.id)}` : inNone ? '/patient?id=none' : '/';
+        const label = owner ? t("Back to {name}", { name: owner.name }) : inNone ? t("Back to \"No patient\"") : t("Back to patients");
+        return (
+          <div className="flex-shrink-0 border-b border-gray-200 bg-white px-4 py-2">
+            <button
+              type="button"
+              onClick={() => router.push(target)}
+              className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-sm text-gray-700 hover:bg-gray-100"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              {label}
+            </button>
+          </div>
+        );
+      })()}
       <div className="flex flex-1 min-w-0 overflow-hidden">
         <MeetingDetailsSplitView
           activeTab={activeTab}
@@ -201,11 +246,20 @@ export default function PageContent({
             setActiveTab(tab);
           }}
           transcript={
+            sessionText !== null ? (
+              <TextSessionPanel
+                meetingId={meeting.id}
+                initialText={sessionText}
+                onSaved={handleTextSaved}
+                registerFlush={registerFlush}
+              />
+            ) : (
             <TranscriptPanel
               transcripts={meetingData.transcripts}
               customPrompt={customPrompt}
               onPromptChange={setCustomPrompt}
               onCopyTranscript={copyOperations.handleCopyTranscript}
+              onExportWord={copyOperations.handleExportTranscriptWord}
               onOpenMeetingFolder={meetingOperations.handleOpenMeetingFolder}
               isRecording={isRecording}
               disableAutoScroll={true}
@@ -220,6 +274,7 @@ export default function PageContent({
               meetingFolderPath={meeting.folder_path}
               onRefetchTranscripts={onRefetchTranscripts}
             />
+            )
           }
           summary={
             <SummaryPanel
@@ -230,13 +285,17 @@ export default function PageContent({
               isSummaryDirty={meetingData.isSummaryDirty}
               onSaveAll={meetingData.saveAllChanges}
               onCopySummary={copyOperations.handleCopySummary}
+              onExportSummaryWord={copyOperations.handleExportSummaryWord}
               aiSummary={meetingData.aiSummary}
               summaryStatus={summaryGeneration.summaryStatus}
               transcripts={meetingData.transcripts}
               modelConfig={modelConfig}
               setModelConfig={setModelConfig}
               onSaveModelConfig={handleSaveModelConfig}
-              onGenerateSummary={summaryGeneration.handleGenerateSummary}
+              onGenerateSummary={async (...args: Parameters<typeof summaryGeneration.handleGenerateSummary>) => {
+                await flushTextRef.current?.();
+                return summaryGeneration.handleGenerateSummary(...args);
+              }}
               onStopGeneration={summaryGeneration.handleStopGeneration}
               customPrompt={customPrompt}
               onSaveSummary={meetingData.handleSaveSummary}

@@ -16,7 +16,9 @@ Le sedute non assegnate (per esempio quelle registrate prima di questa funzione)
 ## Dove si trova
 
 - **Barra laterale**: albero pazienti → giorni → sedute, comprimibile, con ricerca (nome del paziente, titolo della seduta, giorno, testo delle trascrizioni).
-- **Pazienti e sedute** (pulsante nella barra laterale): la stessa vista a tutta pagina.
+- **Home** (pagina iniziale): una **cartellina per ogni paziente**, con numero di sedute e ultima seduta; le protette mostrano un lucchetto. Da qui crei un paziente (la finestra chiede sempre se vuoi una password propria) o avvii una registrazione senza paziente.
+- **Cartella del paziente** (clic sulla cartellina): sedute raggruppate per data, pulsante **Nuova registrazione** (con scelta del giorno), e le azioni rinomina, password, blocca ora, archivia, elimina. Una cartella bloccata chiede prima la password.
+- La pagina di registrazione ora sta in `/record`; la barra laterale e la home vi portano da sole.
 
 ## Registrare una seduta
 
@@ -43,7 +45,7 @@ Ogni cartella può avere una password propria (almeno 8 caratteri, doppia confer
 - Per cambiare o togliere la password serve quella attuale.
 - **Non c'è un recupero**: se dimentichi la password di una cartella, non puoi aprirla dall'app.
 
-> ⚠️ **È un blocco di interfaccia, non una cifratura.** I dati sul disco (database e audio) non sono ancora cifrati: chi accede direttamente ai file può leggerli. La cifratura vera è prevista in una fase successiva. Nel frattempo attiva FileVault (Mac) o BitLocker (Windows).
+> ⚠️ **È un blocco di interfaccia, non una seconda cifratura.** I dati di tutti i pazienti sono cifrati sul disco con la password master (vedi [Cifratura](CIFRATURA.md)); la password della singola cartella impedisce solo di aprirla dall'app.
 
 ## Backup
 

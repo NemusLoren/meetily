@@ -11,6 +11,7 @@ import {
   todayIso,
   type PatientFolder,
 } from '@/services/patientService';
+import { toast } from 'sonner';
 import { t } from '@/i18n';
 
 function ErrorLine({ text }: { text: string | null }) {
@@ -32,6 +33,10 @@ export function PatientNameDialog({
 }) {
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
+  // Solo in creazione: la scelta sulla password viene sempre chiesta
+  const [usePassword, setUsePassword] = useState(false);
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -39,19 +44,40 @@ export function PatientNameDialog({
     if (open) {
       setName(patient?.name ?? '');
       setNotes(patient?.notes ?? '');
+      setUsePassword(false);
+      setPassword('');
+      setConfirmPassword('');
       setError(null);
     }
   }, [open, patient]);
 
   const save = async () => {
-    setBusy(true);
     setError(null);
+    if (!patient && usePassword) {
+      if (password.length < MIN_PATIENT_PASSWORD_LENGTH) {
+        setError(t("The password must have at least {MIN_PASSWORD_LENGTH} characters.", { MIN_PASSWORD_LENGTH: MIN_PATIENT_PASSWORD_LENGTH }));
+        return;
+      }
+      if (password !== confirmPassword) {
+        setError(t("The two passwords do not match."));
+        return;
+      }
+    }
+    setBusy(true);
     try {
       if (patient) {
         await patientService.update(patient.id, name, notes);
         onDone(patient.id);
       } else {
         const created = await patientService.create(name, notes);
+        if (usePassword) {
+          try {
+            await patientService.setPassword(created.id, password, null);
+          } catch (e) {
+            // la cartella esiste già: si segnala solo che la password non è stata impostata
+            toast.error(t("The folder was created, but the password could not be set: {error}", { error: patientErrorMessage(e) }));
+          }
+        }
         onDone(created.id);
       }
       onClose();
@@ -64,7 +90,7 @@ export function PatientNameDialog({
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[460px]">
         <DialogTitle>{patient ? t("Rename patient") : t("New patient")}</DialogTitle>
         <DialogDescription>{t("Use the name or an initials code, as you prefer.")}</DialogDescription>
         <div className="space-y-3">
@@ -86,11 +112,33 @@ export function PatientNameDialog({
             maxLength={2000}
             className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
+          {!patient && (
+            <fieldset className="space-y-2 rounded-md border border-gray-200 bg-gray-50 p-3">
+              <legend className="px-1 text-sm font-medium text-gray-800">{t("Do you want a password for this folder?")}</legend>
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input type="radio" name="folder-password" checked={!usePassword} onChange={() => setUsePassword(false)} />
+                {t("No, open it without a password")}
+              </label>
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input type="radio" name="folder-password" checked={usePassword} onChange={() => setUsePassword(true)} />
+                {t("Yes, protect it with its own password")}
+              </label>
+              {usePassword && (
+                <div className="space-y-2 pt-1">
+                  <Input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("Password")} aria-label={t("Password")} />
+                  <Input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder={t("Repeat the password")} aria-label={t("Repeat the password")} />
+                  <p className="text-xs text-gray-500">
+                    {t("The password locks this folder in the app. It does not yet encrypt the files on disk. If you forget it, this folder cannot be opened: there is no recovery.")}
+                  </p>
+                </div>
+              )}
+            </fieldset>
+          )}
           <ErrorLine text={error} />
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>{t("Cancel")}</Button>
-          <Button onClick={() => void save()} disabled={busy || !name.trim()}>{t("Save")}</Button>
+          <Button onClick={() => void save()} disabled={busy || !name.trim() || (!patient && usePassword && (!password || !confirmPassword))}>{patient ? t("Save") : t("Create folder")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

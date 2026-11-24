@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
+import { markBackupDone } from '@/components/BackupReminder';
 import { listen } from '@tauri-apps/api/event';
 import { Archive, ArchiveRestore, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
@@ -339,6 +340,7 @@ function CreateBackup({ onBack }: { onBack: () => void }) {
       });
       setResult(res);
       setPassword('');
+      void markBackupDone();
       toast.success(t("Backup created"));
     } catch (e) {
       const text = errorText(e);

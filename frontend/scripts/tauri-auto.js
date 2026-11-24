@@ -48,7 +48,9 @@ if (platform === 'linux' && feature === 'cuda') {
 }
 
 // Build the tauri command
-let tauriCmd = `tauri ${command}`;
+// argomenti in più (es. --bundles app) passati dopo il comando
+const extraArgs = process.argv.slice(3).filter((a) => a !== '--').join(' ');
+let tauriCmd = `tauri ${command}${extraArgs ? ' ' + extraArgs : ''}`;
 if (feature && feature !== 'none') {
   tauriCmd += ` -- --features ${feature}`;
   console.log(`🚀 Running: tauri ${command} with features: ${feature}`);

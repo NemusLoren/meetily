@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
-import { UserPlus, Users, ChevronDown, ChevronRight, File, Settings, ChevronLeftCircle, ChevronRightCircle, Calendar, StickyNote, Home, Trash2, Mic, Square, Plus, Search, Pencil, NotebookPen, SearchIcon, X, Upload } from 'lucide-react';
+import { getVersion } from '@tauri-apps/api/app';
+import { BarChart3, UserPlus, Users, ChevronDown, ChevronRight, File, Settings, ChevronLeftCircle, ChevronRightCircle, Calendar, StickyNote, Home, Trash2, Mic, Square, Plus, Search, Pencil, NotebookPen, SearchIcon, X, Upload } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useSidebar } from './SidebarProvider';
 import type { CurrentMeeting } from '@/components/Sidebar/SidebarProvider';
@@ -22,7 +23,9 @@ import {
   DialogContent,
   DialogFooter,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog"
+import { About } from "@/components/About";
 import { VisuallyHidden } from "@/components/ui/visually-hidden"
 
 import { MessageToast } from '../MessageToast';
@@ -42,6 +45,11 @@ interface SidebarItem {
 }
 
 const Sidebar: React.FC = () => {
+  // Versione vera dell'app (non scritta nel codice)
+  const [appVersion, setAppVersion] = React.useState('');
+  React.useEffect(() => {
+    getVersion().then(setAppVersion).catch(() => undefined);
+  }, []);
   const router = useRouter();
   const pathname = usePathname();
   const {
@@ -484,6 +492,21 @@ const Sidebar: React.FC = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <button
+                onClick={() => router.push('/stats')}
+                aria-label={t("Statistics")}
+                className={`p-2 rounded-lg transition-colors duration-150 ${pathname === '/stats' ? 'bg-gray-100' : 'hover:bg-gray-100'}`}
+              >
+                <BarChart3 className="w-5 h-5 text-gray-600" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="right">
+              <p>{t("Statistics")}</p>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
                 onClick={handleRecordingToggle}
                 disabled={isRecording}
                 className={`p-2 ${isRecording ? 'bg-red-500 cursor-not-allowed' : 'bg-red-500 hover:bg-red-600'} rounded-full transition-colors duration-150 shadow-sm`}
@@ -511,7 +534,7 @@ const Sidebar: React.FC = () => {
                 </button>
               </TooltipTrigger>
               <TooltipContent side="right">
-                <p>{t("Import Audio")}</p>
+                <p>{t("Import Audio")} ({t("Beta")})</p>
               </TooltipContent>
             </Tooltip>
           )}
@@ -699,30 +722,8 @@ const Sidebar: React.FC = () => {
           <div className="flex-1">
             {!isCollapsed && (
               <div className="p-3">
-                {/* <span className="text-lg text-center border rounded-full bg-blue-50 border-white font-semibold text-gray-700 mb-2 block items-center">
-                  <span>Trascrivi Seduta</span>
-                </span> */}
                 <Logo isCollapsed={isCollapsed} />
 
-                <div className="relative mb-1">
-                  <InputGroup >
-                    <InputGroupInput placeholder={t("Search patients and sessions...")} value={searchQuery}
-                      onChange={(e) => handleSearchChange(e.target.value)}
-                    />
-                    <InputGroupAddon>
-                      <SearchIcon />
-                    </InputGroupAddon>
-                    {searchQuery &&
-                      <InputGroupAddon align={'inline-end'}>
-                        <InputGroupButton
-                          onClick={() => handleSearchChange('')}
-                        >
-                          <X />
-                        </InputGroupButton>
-                      </InputGroupAddon>
-                    }
-                  </InputGroup>
-                </div>
               </div>
             )}
           </div>
@@ -741,59 +742,20 @@ const Sidebar: React.FC = () => {
                 <span>{t("Home")}</span>
               </div>
             )}
+            {!isCollapsed && (
+              <div
+                onClick={() => router.push('/stats')}
+                className={`p-3 text-lg font-semibold items-center hover:bg-gray-100 h-10 flex mx-3 mt-1 rounded-lg cursor-pointer ${pathname === '/stats' ? 'bg-gray-100' : ''}`}
+              >
+                <BarChart3 className="w-4 h-4 mr-2" />
+                <span>{t("Statistics")}</span>
+              </div>
+            )}
           </div>
 
           {/* Content area */}
           <div className="flex-1 flex flex-col min-h-0">
             {renderCollapsedIcons()}
-            {/* Cartelle per paziente: intestazione */}
-            {!isCollapsed && (
-              <div className="flex-shrink-0">
-                <div className="mx-3 mt-3 flex h-10 items-center rounded-lg p-3 text-lg font-semibold">
-                  <Users className="mr-2 h-4 w-4 text-gray-600" />
-                  <span className="flex-1 text-gray-700">{t("Patients")}</span>
-                  {searchQuery && isSearching && (
-                    <span className="mr-2 animate-pulse text-xs text-blue-500">{t("Searching...")}</span>
-                  )}
-                  <button
-                    onClick={() => setNewPatientOpen(true)}
-                    className="rounded-md p-1 text-gray-600 hover:bg-gray-100"
-                    aria-label={t("New patient")}
-                    title={t("New patient")}
-                  >
-                    <UserPlus className="h-4 w-4" />
-                  </button>
-                </div>
-                <label className="mx-6 mb-1 flex items-center gap-2 text-xs text-gray-500">
-                  <input type="checkbox" checked={showArchivedPatients} onChange={(e) => setShowArchivedPatients(e.target.checked)} />
-                  {t("Show archived")}
-                </label>
-              </div>
-            )}
-
-            {/* Pazienti > giorni > sedute */}
-            {!isCollapsed && (
-              <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar">
-                <div className="mx-3">
-                  <PatientTree
-                    tree={patientsTree}
-                    query={searchQuery}
-                    matchedIds={matchedIds}
-                    compact
-                    currentMeetingId={currentMeeting?.id}
-                    onOpenSession={(id, title) => {
-                      setCurrentMeeting({ id, title });
-                      router.push(`/meeting-details?id=${id}`);
-                    }}
-                    onRenameSession={handleEditStart}
-                    onDeleteSession={(id) => setDeleteModalState({ isOpen: true, itemId: id })}
-                    onChanged={refetchPatients}
-                    newPatientOpen={newPatientOpen}
-                    onNewPatientClose={() => setNewPatientOpen(false)}
-                  />
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
@@ -820,7 +782,7 @@ const Sidebar: React.FC = () => {
             </button>
 
             <button
-              onClick={() => router.push('/patients')}
+              onClick={() => router.push('/')}
               className="w-full flex items-center justify-center px-3 py-2 mt-1 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors shadow-sm"
             >
               <Users className="w-4 h-4 mr-2" />
@@ -845,9 +807,24 @@ const Sidebar: React.FC = () => {
               <span>{t("Settings")}</span>
             </button>
             <FeedbackLink isCollapsed={isCollapsed} />
-            <div className="w-full flex items-center justify-center px-3 py-1 text-xs text-gray-400">
-              v0.5.0
-            </div>
+            <Dialog>
+              <DialogTrigger asChild>
+                <button
+                  type="button"
+                  className="w-full flex items-center justify-center px-3 py-1 text-xs text-gray-400 hover:text-gray-600"
+                  aria-label={t("About Trascrivi Seduta")}
+                  title={t("About Trascrivi Seduta")}
+                >
+                  {appVersion ? `v${appVersion}` : t("About Trascrivi Seduta")}
+                </button>
+              </DialogTrigger>
+              <DialogContent>
+                <VisuallyHidden>
+                  <DialogTitle>{t("About Trascrivi Seduta")}</DialogTitle>
+                </VisuallyHidden>
+                <About />
+              </DialogContent>
+            </Dialog>
           </div>
         )}
       </div>
